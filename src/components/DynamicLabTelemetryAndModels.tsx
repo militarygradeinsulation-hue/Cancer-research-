@@ -117,7 +117,7 @@ export const DynamicLabTelemetryAndModels: React.FC<
           1
         )}% target reaction efficiency).`;
 
-  const shellColor = labEnv.highContrastCvd ? "#0072B2" : "#0284C7";
+  const shellColor = labEnv.highContrastCvd ? "#0072B2" : "#5cf08a";
   const hypColor = labEnv.highContrastCvd ? "#E69F00" : "#D97706";
   const necColor = labEnv.highContrastCvd ? "#009E73" : "#059669";
 
@@ -146,7 +146,7 @@ export const DynamicLabTelemetryAndModels: React.FC<
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           {/* Concentric Projected Spheroid Zone SVG */}
-          <div className="sm:col-span-5 bg-[#070C15] border border-slate-800 rounded-lg p-3">
+          <div className="sm:col-span-5 dk bg-[#070C15] border border-slate-800 rounded-lg p-3">
             <svg viewBox="0 0 180 155" className="w-full h-auto">
               {/* Outer Nutrient-Driven Expansion Frontier (180d) */}
               <circle

@@ -166,7 +166,7 @@ export const EvidenceVisualizationsPanel: React.FC<
               y={yToPx(100)}
               width={mapWidth}
               height={yToPx(80) - yToPx(100)}
-              fill="#F0F9FF"
+              fill="#10201a"
               opacity="0.55"
             />
             <text
@@ -205,7 +205,7 @@ export const EvidenceVisualizationsPanel: React.FC<
                     y1={py}
                     x2={mapRight}
                     y2={py}
-                    stroke="#E2E8F0"
+                    stroke="#27302d"
                     strokeDasharray={scoreTick === 20 ? undefined : "3 3"}
                   />
                   <text
@@ -230,7 +230,7 @@ export const EvidenceVisualizationsPanel: React.FC<
                     y1={mapTop}
                     x2={px}
                     y2={mapBottom}
-                    stroke="#E2E8F0"
+                    stroke="#27302d"
                     strokeDasharray={effTick === 0 ? undefined : "3 3"}
                   />
                   <text
@@ -349,7 +349,7 @@ export const EvidenceVisualizationsPanel: React.FC<
                       cy={cy}
                       r={14}
                       fill="none"
-                      stroke="#0284C7"
+                      stroke="#5cf08a"
                       strokeWidth={2}
                     />
                   )}
@@ -537,7 +537,7 @@ export const EvidenceVisualizationsPanel: React.FC<
               y1={115}
               x2={834}
               y2={115}
-              stroke="#CBD5E1"
+              stroke="#3a4541"
               strokeWidth={2}
             />
             <text
@@ -590,7 +590,7 @@ export const EvidenceVisualizationsPanel: React.FC<
                       cy={py}
                       r={12}
                       fill="none"
-                      stroke="#0284C7"
+                      stroke="#5cf08a"
                       strokeWidth={2}
                     />
                   )}

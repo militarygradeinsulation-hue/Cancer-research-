@@ -501,7 +501,7 @@ export const InteractiveScienceFloor: React.FC<InteractiveScienceFloorProps> = (
         {activeStation === "SYNTHESIS" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-1">
             {/* Left 6 Cols: Live Animated Molecular Antibody-Linker-Payload Assembly Diagram */}
-            <div className="lg:col-span-6 bg-[#070C15] border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-6 dk bg-[#070C15] border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between text-xs font-mono text-slate-300">
                 <span>MOLECULAR STOICHIOMETRY BENCH</span>
                 <span className="text-sky-400">
@@ -726,7 +726,7 @@ export const InteractiveScienceFloor: React.FC<InteractiveScienceFloorProps> = (
         {/* ===================================================================== */}
         {activeStation === "GENOMICS" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-1">
-            <div className="lg:col-span-7 bg-[#070C15] border border-slate-800 rounded-xl p-4">
+            <div className="lg:col-span-7 dk bg-[#070C15] border border-slate-800 rounded-xl p-4">
               <svg viewBox="0 0 600 320" className="w-full h-auto select-none">
                 {/* Causal Signaling Edges */}
                 {PATHWAY_NODES.map((node) =>

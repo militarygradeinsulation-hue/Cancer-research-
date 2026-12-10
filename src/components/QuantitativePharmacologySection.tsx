@@ -1291,7 +1291,7 @@ export const QuantitativePharmacologySection: React.FC<
                 </div>
 
                 {/* Interactive Dual-Axis 3-Analyte SVG Chart */}
-                <div className="border border-slate-200 rounded-lg p-3 bg-[#FCFDFF]">
+                <div className="border border-slate-200 rounded-lg p-3 bg-white">
                   <svg
                     viewBox={`0 0 ${svgW} ${svgH}`}
                     className="w-full h-auto cursor-crosshair select-none"
@@ -1307,7 +1307,7 @@ export const QuantitativePharmacologySection: React.FC<
                             y1={y}
                             x2={svgW - padR}
                             y2={y}
-                            stroke="#E2E8F0"
+                            stroke="#27302d"
                             strokeDasharray={frac === 0 ? undefined : "3 3"}
                           />
                           <text
@@ -1366,13 +1366,13 @@ export const QuantitativePharmacologySection: React.FC<
                     <path
                       d={tabPath}
                       fill="none"
-                      stroke="#0F172A"
+                      stroke="#e5ebe7"
                       strokeWidth={1.8}
                     />
                     <path
                       d={adcPath}
                       fill="none"
-                      stroke="#0284C7"
+                      stroke="#5cf08a"
                       strokeWidth={2.2}
                     />
                     <path
@@ -1391,20 +1391,20 @@ export const QuantitativePharmacologySection: React.FC<
                           y1={padT}
                           x2={xPos(inspectedPoint.day)}
                           y2={padT + plotH}
-                          stroke="#94A3B8"
+                          stroke="#75837c"
                           strokeDasharray="2 2"
                         />
                         <circle
                           cx={xPos(inspectedPoint.day)}
                           cy={yAbPos(inspectedPoint.totalAntibodyMgPerL)}
                           r={3.2}
-                          fill="#0F172A"
+                          fill="#e5ebe7"
                         />
                         <circle
                           cx={xPos(inspectedPoint.day)}
                           cy={yAbPos(inspectedPoint.intactAdcMgPerL)}
                           r={3.5}
-                          fill="#0284C7"
+                          fill="#5cf08a"
                         />
                         <circle
                           cx={xPos(inspectedPoint.day)}

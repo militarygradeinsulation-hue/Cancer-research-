@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { sendFormulaToLab, slideForCancer } from "../lab/labBridge";
 import {
   Loader2,
   Pause,
@@ -586,6 +587,7 @@ export const AutonomousCollectiveWorkspace: React.FC<
     "artesunate",
     "hyp-gpx4-protac-ferro",
   ]);
+  const [labSendNote, setLabSendNote] = useState<string>("");
   const [activeStrategy, setActiveStrategy] = useState<DosingStrategy>(
     "SEQUENTIAL_EVOLUTIONARY_TRAP"
   );
@@ -1982,6 +1984,28 @@ export const AutonomousCollectiveWorkspace: React.FC<
             </p>
           </div>
 
+          <div className="flex flex-col items-start lg:items-end gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const r = sendFormulaToLab({
+                  label: activeSelectedAgents.map((a) => a.name.split(" (")[0]).join(" + "),
+                  agents: activeSelectedAgents,
+                  slide: slideForCancer(activeCancer.name),
+                });
+                setLabSendNote(
+                  r.ok
+                    ? `Sent to live lab slide ${slideForCancer(activeCancer.name)}: ${r.mapped.map((m) => m.agent + " → " + m.compound.toUpperCase()).join(", ")}${r.unmapped.length ? ". No lab analog: " + r.unmapped.join(", ") : ""}`
+                    : `None of ${r.unmapped.join(", ")} has a mechanism analog on the live bench yet.`
+                );
+              }}
+              className="px-3 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Run regimen on live bench
+            </button>
+          </div>
+          {labSendNote && <p className="text-xs text-slate-600 max-w-md lg:text-right" role="status">{labSendNote}</p>}
           {/* Interactive Strategy Selector for Live Experiment Comparison */}
           <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start">
             {(
@@ -2005,6 +2029,7 @@ export const AutonomousCollectiveWorkspace: React.FC<
                 {label}
               </button>
             ))}
+          </div>
           </div>
         </div>
 

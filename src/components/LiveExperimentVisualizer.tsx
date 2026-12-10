@@ -282,7 +282,7 @@ export const LiveExperimentVisualizer: React.FC<
       };
     }
     return {
-      vsPrimary: "#0284C7",
+      vsPrimary: "#5cf08a",
       vsLight: "#38BDF8",
       vrPrimary: "#E11D48",
       vrRim: "#FDE047",
@@ -2561,7 +2561,7 @@ export const LiveExperimentVisualizer: React.FC<
       {/* Main Split Stage: 3D Microscope Viewport (7 Cols) + Dynamic Real-Time Data Dashboard (5 Cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-7 flex flex-col justify-between gap-3">
-          <div className="relative w-full h-[435px] sm:h-[470px] rounded-xl overflow-hidden border border-slate-800 bg-[#040810]">
+          <div className="relative w-full h-[435px] sm:h-[470px] rounded-xl overflow-hidden border border-slate-800 dk bg-[#040810]">
             <canvas
               ref={canvasRef}
               onPointerDown={handleCanvasPointerDown}
@@ -2714,7 +2714,7 @@ export const LiveExperimentVisualizer: React.FC<
                   y1="22"
                   x2="180"
                   y2="22"
-                  stroke="#E2E8F0"
+                  stroke="#27302d"
                   strokeDasharray="2 2"
                 />
                 <path
@@ -2739,7 +2739,7 @@ export const LiveExperimentVisualizer: React.FC<
                   y1="22"
                   x2="180"
                   y2="22"
-                  stroke="#E2E8F0"
+                  stroke="#27302d"
                   strokeDasharray="2 2"
                 />
                 <path
@@ -2822,7 +2822,7 @@ export const LiveExperimentVisualizer: React.FC<
                       y1={py}
                       x2={svgW - padR}
                       y2={py}
-                      stroke="#E2E8F0"
+                      stroke="#27302d"
                       strokeDasharray="2 2"
                     />
                     <text
@@ -2840,7 +2840,7 @@ export const LiveExperimentVisualizer: React.FC<
               <path
                 d={buildPath(trajectory, (p) => p.untreatedControlCm3)}
                 fill="none"
-                stroke="#94A3B8"
+                stroke="#75837c"
                 strokeWidth={1.2}
                 strokeDasharray="3 3"
               />
@@ -2874,7 +2874,7 @@ export const LiveExperimentVisualizer: React.FC<
                 y1={padT}
                 x2={dayToX(currentPoint.day)}
                 y2={padT + plotH}
-                stroke="#0F172A"
+                stroke="#e5ebe7"
                 strokeWidth={1.4}
               />
               {[0, 90, 180, 270, 365].map((dTick) => (

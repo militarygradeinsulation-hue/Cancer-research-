@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { AutonomousCollectiveWorkspace } from "./components/AutonomousCollectiveWorkspace";
 import { ResearchCommandCenter } from "./components/ResearchCommandCenter";
 import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboard";
+import { LiveLabSection } from "./components/LiveLabSection";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -52,19 +53,26 @@ export default function App() {
   const [scanTrigger, setScanTrigger] = useState<number>(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#0b0e0d] text-slate-900">
       {/* STRICT 3-ZONE TOP BAR CONTRACT */}
       <header className="sticky top-0 z-30 flex items-center justify-between gap-8 px-4 md:px-6 py-3.5 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#"
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
         >
+          <svg width="30" height="30" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#0b0e0d" stroke="#27302d"/><circle cx="16" cy="18" r="7" fill="none" stroke="#5cf08a" strokeWidth="2"/><circle cx="16" cy="18" r="3" fill="#7a9cff"/><ellipse cx="29" cy="27" rx="6" ry="3.6" fill="#ff7a59" opacity=".9"/><circle cx="27" cy="14" r="3.5" fill="#ff5fae"/></svg>
           OncoMatrix
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a
+            href="#live-lab"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Live Lab
+          </a>
           <a
             href="#experiment-sim"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -111,6 +119,9 @@ export default function App() {
 
       {/* MAIN SIMULATION, HIVE & EVIDENCE WORKSPACE */}
       <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-8 space-y-14">
+        <WorkspaceErrorBoundary>
+          <LiveLabSection />
+        </WorkspaceErrorBoundary>
         <WorkspaceErrorBoundary>
           <AutonomousCollectiveWorkspace
             isAutonomousActive={isAutonomousActive}

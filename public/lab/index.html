@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OncoMatrix live lab</title>
+<meta name="claude:search" content="An interactive virtual cell biology lab that simulates cancer cells, white blood cells and red blood cells on three live microscope slides. You pipette drugs and stains, switch between bright-field and fluorescence, tune pH and temperature, and watch simulated AI scientist agents screen drug combinations and log results. Graphite instrument interface with a depth-of-field microscope view, a 3D molecular viewer, live SVG dashboards, a searchable experiment log and a command console. Also called a virtual oncology lab, cell simulator or microscopy sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, instrument-grade, calm
+   IDEA: a research microscope workstation with its readouts beside the eyepiece
+   PICTURE: the live eyepiece field with depth, blur and moving cells fills the first screen
+   COLOUR and TYPE: graphite housing, fluorophore accents (GFP green, DAPI blue, Annexin magenta); IBM Plex Sans, Plex Mono for readouts
+   LAYOUT: calibration left, eyepiece centre, dashboard right; log, console and clipboard below */
+:root{color-scheme:dark;--bg:light-dark(#e9ece8,#0b0e0d);--pn:light-dark(#fff,#141918);--pn2:light-dark(#f3f5f2,#1a201f);--ln:light-dark(#d5dad3,#27302d);--ink:light-dark(#111614,#e5ebe7);--mut:light-dark(#56615b,#93a29b);--gfp:light-dark(#0d8f45,#5cf08a);--mag:light-dark(#b8186f,#ff5fae);--dapi:light-dark(#2b56d4,#7a9cff);--amb:light-dark(#a85400,#ffb347);--red:light-dark(#c23a24,#ff7a59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.hc{--gfp:#009E73;--mag:#CC79A7;--dapi:#56B4E9;--amb:#E69F00;--red:#D55E00;--ln:light-dark(#111,#eee);--mut:light-dark(#222,#ddd)}
+*{box-sizing:border-box;min-width:0}
+html.emb .disc{display:none}html.emb body{overflow:hidden}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn,.tog{min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);font-size:14px;font-weight:500}
+.tog[aria-pressed=true],.btn.on{background:var(--ink);color:var(--pn);border-color:var(--ink)}
+.btn:focus-visible,.tog:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:2px solid var(--gfp);outline-offset:2px}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.mut{color:var(--mut);font-size:13px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(2vw,12px) 6px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:clamp(22px,2.6vw,32px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:14px;max-width:62ch}
+.hctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.clock{font-family:"IBM Plex Mono",monospace;font-size:14px;padding:8px 10px;border-radius:9px;background:var(--pn);border:1px solid var(--ln);white-space:nowrap}
+.hctl select{min-height:38px;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);padding:0 6px;font-size:16px}
+.disc{margin:0 max(2vw,12px);font-size:13px;color:var(--mut)}
+.stations{display:flex;gap:8px;padding:10px max(2vw,12px) 0;overflow-x:auto}
+.stab{display:flex;gap:10px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);text-align:left;flex:none;min-height:44px}
+.stab canvas{width:112px;height:66px;border-radius:8px;background:#060807;display:block}
+.stab b{display:block;font-size:14px}.stab span{font-size:12px;color:var(--mut)}
+.stab[aria-selected=true]{border-color:var(--gfp);box-shadow:inset 0 0 0 1px var(--gfp)}
+</style>
+<header class="top">
+ <div class="brand">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#0b0e0d"/><circle cx="22" cy="22" r="17" fill="#101614"/><circle cx="16" cy="18" r="7" fill="none" stroke="#5cf08a" stroke-width="2"/><circle cx="16" cy="18" r="3" fill="#7a9cff"/><ellipse cx="29" cy="27" rx="6" ry="3.6" fill="#ff7a59" opacity=".9"/><circle cx="27" cy="14" r="3.5" fill="#ff5fae"/></svg>
+  <div><h1>OncoMatrix live lab</h1><p>Three live slides of carcinoma, leukocytes and erythrocytes. Pipette compounds, stain, calibrate and watch the AI agents screen formulas.</p></div>
+ </div>
+ <div class="hctl">
+  <span class="clock" id="clock">Day 0 · 00:00</span>
+  <select id="speed" aria-label="Simulation speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button class="tog" id="bPause" aria-pressed="false">Pause</button>
+  <button class="tog" id="bSound" aria-pressed="false">Sound</button>
+  <button class="tog" id="bHap" aria-pressed="false">Haptics</button>
+  <button class="tog" id="bHC" aria-pressed="false">High contrast</button>
+ </div>
+</header>
+<p class="disc">Simulation for exploration and teaching. Cell behavior, drug parameters and agent findings are modeled, not clinical or bench data.</p>
+<nav class="stations" id="stations" role="tablist" aria-label="Microscope stations"></nav>
+
+<style>
+.app{display:grid;grid-template-columns:260px minmax(0,1fr) 350px;gap:12px;padding:12px max(2vw,12px);align-items:start}
+.left{display:grid;gap:12px}
+.cal label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px;margin-bottom:10px}
+.cal input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gfp);height:28px}
+.cal output{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.fx{font-size:13px;color:var(--mut);border-top:1px solid var(--ln);padding-top:8px}
+.fx b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:99px;border:1px solid var(--ln);background:var(--pn2);font-size:13px;cursor:grab;user-select:none}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sub{font-size:12px;color:var(--mut);margin:10px 0 6px}
+.well{margin-top:10px;border:1px dashed var(--ln);border-radius:10px;padding:10px;font-size:13px;color:var(--mut);text-align:center}
+.well.over{border-color:var(--gfp);color:var(--ink)}
+.bars{display:grid;gap:5px;margin-top:8px}
+.bar{display:grid;grid-template-columns:76px 1fr 54px;gap:6px;align-items:center;font-size:12px}
+.bar div{height:7px;border-radius:4px;background:var(--pn2);overflow:hidden}.bar div i{display:block;height:100%}
+.bar span:last-child{text-align:right;font-family:"IBM Plex Mono",monospace}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.num{width:76px;min-height:36px;border-radius:8px;border:1px solid var(--ln);background:var(--pn2);padding:0 8px;font-size:16px}
+</style>
+<main class="app">
+<aside class="left">
+ <section class="panel cal" aria-labelledby="calH">
+  <h2 id="calH">Calibration · slide <span class="stId">A</span></h2>
+  <label>pH <output id="oPh"></output><input type="range" id="iPh" min="6" max="8" step=".05"></label>
+  <label>Temperature <output id="oTemp"></output><input type="range" id="iTemp" min="33" max="43" step=".1"></label>
+  <label>Glucose <output id="oGlu"></output><input type="range" id="iGlu" min="0" max="25" step=".5"></label>
+  <label>Oxygen <output id="oO2"></output><input type="range" id="iO2" min="1" max="21" step=".5"></label>
+  <label>Perfusion flow <output id="oFlow"></output><input type="range" id="iFlow" min="0" max="40" step="1"></label>
+  <div class="fx" id="fx"></div>
+ </section>
+ <section class="panel" aria-labelledby="rgH">
+  <h2 id="rgH">Reagents</h2>
+  <p class="mut" style="margin:0 0 8px">Drag onto the slide for a bolus, onto the well to mix through the fluid, or tap to load the pipette.</p>
+  <div class="sub">Compounds</div><div class="chips" id="cChips"></div>
+  <div class="sub">Stains and probes</div><div class="chips" id="sChips"></div>
+  <div class="row" style="margin-top:10px"><label class="mut">Stock µM <input class="num" id="stock" type="number" value="40" min="0.1" step="any"></label><label class="mut">Bolus µL <input class="num" id="vol" type="number" value="5" min="0.1" step="any"></label></div>
+  <div class="well" id="well">Fluid well: drop to mix into the whole slide</div>
+  <div class="sub">Fluid composition, mean µM</div><div class="bars" id="comp"></div>
+ </section>
+ <section class="panel" aria-labelledby="clH">
+  <h2 id="clH">Specimen cleanup</h2>
+  <label class="row" style="font-size:14px"><input type="checkbox" id="auto" checked> Auto flush at threshold</label>
+  <div class="row" style="margin-top:8px"><label class="mut">Tumor kill % <input class="num" id="thK" type="number" value="85" min="10" max="100"></label><label class="mut">Hemolysis % <input class="num" id="thH" type="number" value="40" min="5" max="100"></label></div>
+  <button class="btn" id="bFlush" style="margin-top:10px;width:100%">Flush and reset slide</button>
+ </section>
+</aside>
+
+<style>
+.center{display:grid;gap:12px}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--pn2)}
+.seg button{border:0;background:none;min-height:38px;padding:6px 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--pn)}
+.scope{position:relative;height:clamp(380px,64vh,700px);border-radius:16px;overflow:hidden;background:#030404;box-shadow:inset 0 0 0 1px #000,0 10px 30px rgb(0 0 0/.25);touch-action:none}
+.scope>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chan{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 24px)}
+.chan button{min-height:32px;border-radius:99px;border:1px solid #2c3532;background:rgb(10 14 13/.78);color:#dfe7e3;font-size:12px;padding:3px 10px;display:inline-flex;gap:6px;align-items:center}
+.chan button i{width:9px;height:9px;border-radius:50%}
+.chan button[aria-pressed=false]{opacity:.45}
+.card{position:absolute;right:12px;top:12px;width:min(280px,calc(100% - 24px));background:rgb(10 14 13/.9);color:#e3ebe7;border:1px solid #2c3532;border-radius:12px;padding:12px;font-size:13px;backdrop-filter:blur(6px)}
+.card h3{margin:0 0 6px;font-size:15px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.card dt{color:#93a29b}.card dd{margin:0;font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right}
+.card .row button{min-height:34px;border-radius:8px;border:1px solid #33403c;background:#1a2220;color:#e3ebe7;font-size:12px;padding:4px 10px}
+.molcap{position:absolute;left:12px;top:12px;max-width:min(360px,calc(100% - 24px));background:rgb(10 14 13/.85);color:#dfe7e3;border:1px solid #2c3532;border-radius:12px;padding:10px 12px;font-size:13px}
+.molcap .seg{margin-top:8px;background:#141a18;border-color:#33403c}.molcap .seg button{color:#dfe7e3;min-height:34px;font-size:12px}
+.molcap .seg button[aria-pressed=true]{background:#dfe7e3;color:#0b0e0d}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 14px}
+.sl label{display:grid;grid-template-columns:1fr auto;font-size:13px;color:var(--mut)}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--gfp);height:28px}
+.sl output{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.ag{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:10px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln);font-size:13px}
+.ag .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0b0e0d;font-size:13px;grid-row:span 2}
+.ag b{font-size:14px}.ag .st{grid-column:1/-1;color:var(--mut);font-size:12px;min-height:2.6em}
+.ag .best{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.pi{margin-top:10px;font-size:13px;padding:10px;border-radius:10px;background:var(--pn2);border:1px solid var(--ln);display:none}
+</style>
+<section class="center">
+ <div class="tbar">
+  <div class="seg" role="group" aria-label="Illumination"><button id="mBF" aria-pressed="true">Bright-field</button><button id="mFL" aria-pressed="false">Fluorescence</button></div>
+  <div class="seg" role="group" aria-label="Tool" id="tools"><button data-t="stage" aria-pressed="true">Stage</button><button data-t="pipette" aria-pressed="false">Pipette</button><button data-t="inspect" aria-pressed="false">Inspect</button><button data-t="note" aria-pressed="false">Note</button></div>
+  <button class="tog" id="bAR" aria-pressed="true">AR tracking</button>
+  <button class="tog" id="bZone" aria-pressed="false">Growth zones</button>
+  <button class="tog" id="bMol" aria-pressed="false">3D molecular</button>
+  <button class="tog" id="bRec" aria-pressed="false">Record time-lapse</button>
+ </div>
+ <div class="scope" id="scopeWrap">
+  <canvas id="scope" aria-label="Live microscope field of view"></canvas>
+  <div class="chan" id="chan" hidden></div>
+  <div class="card" id="card" hidden></div>
+  <div class="molcap" id="molcap" hidden></div>
+ </div>
+ <div class="sl">
+  <label>Magnification <output id="oZoom"></output><input type="range" id="iZoom" min="0.8" max="5" step="0.05" value="1.6"></label>
+  <label>Focal plane depth <output id="oFoc"></output><input type="range" id="iFoc" min="0" max="1" step="0.01" value="0.5"></label>
+  <label>Pipette flow <output id="oFlowP"></output><input type="range" id="iFlowP" min="0.5" max="20" step="0.5" value="4"></label>
+  <label>Pipette reagent <output id="oPip"></output><select id="sPip" style="grid-column:1/-1;min-height:36px;border-radius:8px;border:1px solid var(--ln);background:var(--pn2);font-size:16px"></select></label>
+ </div>
+ <section class="panel" aria-labelledby="agH">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="agH" style="margin:0">AI scientists</h2><div class="row"><label class="row mut"><input type="checkbox" id="agBench" checked> Allow on bench</label><button class="btn" id="bPI" hidden>Ask Claude to design an experiment</button></div></div>
+  <div class="agents" id="agents"></div>
+  <div class="pi" id="piOut"></div>
+ </section>
+</section>
+
+<style>
+.right{display:grid;gap:12px}
+.dash h2{display:flex;justify-content:space-between;gap:8px}
+.met{border-top:1px solid var(--ln);padding-top:10px;margin-top:10px}
+.met:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.mh b{font-size:20px;font-weight:600;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.mh em{font-style:normal;font-size:12px;color:var(--mut)}
+.fig{position:relative;height:118px;cursor:crosshair}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.notes{display:grid;gap:6px;max-height:260px;overflow:auto;margin:8px 0}
+.note{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--pn2);border:1px solid var(--ln)}
+.note small{display:block;color:var(--mut);font-size:12px}
+.nf{display:flex;gap:6px}.nf input{flex:1;min-height:40px;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);padding:0 10px;font-size:16px}
+.peers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.peer{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--pn2);border:1px solid var(--ln)}
+</style>
+<aside class="right">
+ <section class="panel dash" aria-labelledby="dH">
+  <h2 id="dH"><span>Slide <span class="stId">A</span> dashboard</span><span class="mut">click a chart to pin</span></h2>
+  <div class="met"><div class="mh"><span>Mutation rate, % of divisions</span><b id="vMut">0</b></div><div class="fig" data-c="mut"><svg id="cMut"></svg></div><div class="lg"><span><i style="background:var(--amb)"></i>mutation rate</span><span><i style="background:var(--mut)"></i>resistance index %</span><em class="mut">last 20 h</em></div></div>
+  <div class="met"><div class="mh"><span>Reaction efficiency, bound / delivered</span><b id="vEff">–</b></div><div class="fig" data-c="eff"><svg id="cEff"></svg></div><div class="lg" id="lgEff"></div></div>
+  <div class="met"><div class="mh"><span>Live cell counts</span><b id="vPop">0</b></div><div class="fig" data-c="pop"><svg id="cPop"></svg></div><div class="lg"><span><i style="background:var(--mag)"></i>tumor</span><span><i style="background:var(--dapi)"></i>leukocytes</span><span><i style="background:var(--red)"></i>erythrocytes ÷10</span></div></div>
+  <div class="met"><div class="mh"><span>Predicted tumor cells, +12 h</span><b id="vPred">0</b></div><div class="fig" data-c="pred"><svg id="cPred"></svg></div><div class="lg"><span><i style="background:var(--mag)"></i>observed</span><span><i style="background:var(--mag);opacity:.45"></i>logistic projection, 80% band</span></div><p class="mut" id="predTxt" style="margin:4px 0 0"></p></div>
+ </section>
+ <section class="panel" aria-labelledby="nH">
+  <h2 id="nH">Shared observations</h2>
+  <p class="mut" style="margin:0">Agents and everyone viewing this page post here. Notes also pin onto the slide.</p>
+  <div class="notes" id="notes"></div>
+  <form class="nf" id="nform"><input id="nin" maxlength="240" placeholder="Note on slide A" aria-label="Observation note"><button class="btn">Post</button></form>
+  <div class="sub">In the room</div><div class="peers" id="peers"></div>
+ </section>
+</aside>
+</main>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;padding:0 max(2vw,12px) 12px}
+.term{background:#090c0b;color:#cfe0d6;border-color:#1f2826}
+.term h2{color:#e6efe9}
+.tf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tf input{flex:1 1 180px;min-height:40px;border-radius:9px;border:1px solid #2a3532;background:#111614;color:#e6efe9;padding:0 10px;font-size:16px}
+.tf button{min-height:40px;border-radius:9px;border:1px solid #2a3532;background:#141b19;color:#cfe0d6;padding:4px 10px;font-size:13px}
+.tf button[aria-pressed=true]{background:#cfe0d6;color:#090c0b}
+.logl{font-family:"IBM Plex Mono",monospace;font-size:12.5px;height:320px;overflow:auto;line-height:1.55}
+.logl div{padding:2px 4px;border-bottom:1px solid #141b19;cursor:pointer;overflow-wrap:anywhere}
+.logl div:hover{background:#121917}
+.k-agent{color:#5cf08a}.k-user{color:#7a9cff}.k-system{color:#93a29b}.k-claude{color:#ffb347}.k-peer{color:#ff5fae}
+.cons{font-family:"IBM Plex Mono",monospace;font-size:12.5px;height:180px;overflow:auto;white-space:pre-wrap;margin:0 0 6px;color:#cfe0d6}
+.cons .err{color:#ff7a59}.cons .cmd{color:#7a9cff}
+.ci{display:flex;gap:6px}.ci input{flex:1;min-height:42px;border-radius:9px;border:1px solid #2a3532;background:#111614;color:#e6efe9;padding:0 10px;font:16px "IBM Plex Mono",monospace}
+.brief p{margin:0 0 8px;font-size:14px}
+.board{position:relative;min-height:280px;border-radius:12px;background:var(--pn2) radial-gradient(var(--ln) 1px,transparent 1px) 0 0/18px 18px;overflow:hidden}
+.pin{position:absolute;width:190px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 6px 16px rgb(0 0 0/.12);touch-action:none}
+.pin header{display:flex;justify-content:space-between;cursor:grab;font-weight:600;font-size:13px;gap:6px}
+.pin header button{border:0;background:none;color:var(--mut);min-width:28px;min-height:28px}
+.pin b{font:600 18px "IBM Plex Mono",monospace;display:block}
+.pin svg{width:100%;height:34px;display:block}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;z-index:9;padding:16px}
+.modal>div{background:var(--pn);border-radius:14px;padding:16px;width:min(560px,100%);border:1px solid var(--ln)}
+.modal video{width:100%;border-radius:10px;background:#000}
+@media(max-width:1280px){.app{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.center{order:-1}.lower{grid-template-columns:minmax(0,1fr)}.scope{height:clamp(340px,92vw,560px)}}
+</style>
+<section class="lower">
+ <section class="panel term" aria-labelledby="tH">
+  <div class="row" style="justify-content:space-between"><h2 id="tH">Research log</h2><span class="mut mono" id="logCount" style="color:#93a29b"></span></div>
+  <div class="tf"><input id="q" placeholder="Search formula, agent, slide, result…" aria-label="Search research log"><span id="kinds" class="row"></span><button id="bCsv">Export CSV</button><button id="bCopy">Copy</button></div>
+  <div class="logl" id="logl" role="log" aria-live="off"></div>
+ </section>
+ <div style="display:grid;gap:12px">
+  <section class="panel term" aria-labelledby="coH">
+   <h2 id="coH">Command console</h2>
+   <pre class="cons" id="cons"></pre>
+   <form class="ci" id="cform"><input id="cin" autocomplete="off" spellcheck="false" placeholder="inject cisplatin 8 all" aria-label="Console command"><button class="btn">Run</button></form>
+  </section>
+  <section class="panel brief" aria-labelledby="bH">
+   <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 id="bH" style="margin:0">Briefing for non-specialists</h2><button class="btn" id="bBrief" hidden>Claude briefing</button></div>
+   <div id="brief"></div>
+  </section>
+ </div>
+ <section class="panel" style="grid-column:1/-1" aria-labelledby="pH">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="pH" style="margin:0">Comparison clipboard</h2><span class="row"><span class="mut">Pinned data points, drag to arrange side by side</span><button class="btn" id="bClr">Clear</button></span></div>
+  <div class="board" id="board"><p class="mut" id="bEmpty" style="padding:16px;margin:0">Click any dashboard chart to pin that moment here.</p></div>
+ </section>
+</section>
+<div id="modal"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srand=s=>{s=(Math.abs(s|0)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+const W=1600,H=1000,GW=48,GH=30,CW=W/GW,CH=H/GH,UM=0.27,CAP=170;
+const CMP={
+ cis:{n:'Cisplatin',cls:'DNA crosslinker',ic:4,pot:.95,cyc:.8,tox:{rbc:.05,wbc:.32},mg:.6,c:'#7fd1ff'},
+ dox:{n:'Doxorubicin',cls:'Topoisomerase II poison, red autofluorescent',ic:1.2,pot:1,cyc:.5,tox:{rbc:.08,wbc:.4},mg:.5,c:'#ff5a3c'},
+ ptx:{n:'Paclitaxel',cls:'Microtubule stabilizer, mitotic arrest',ic:.5,pot:.75,cyc:1,tox:{rbc:.02,wbc:.28},mg:.1,c:'#ffd24a'},
+ tras:{n:'Trastuzumab',cls:'Anti-HER2 antibody, drives ADCC',ic:2,pot:.55,her2:1,tox:{rbc:0,wbc:.02},mg:0,c:'#9cff7a'},
+ pd1:{n:'Anti-PD-1',cls:'Checkpoint inhibitor, frees T cells',ic:2,pot:0,tox:{rbc:0,wbc:0},mg:0,c:'#c38bff'},
+ fu:{n:'5-Fluorouracil',cls:'Antimetabolite, S-phase',ic:6,pot:.6,cyc:.9,tox:{rbc:.03,wbc:.3},mg:.3,c:'#5ff0d0'}};
+const STN={dapi:{n:'DAPI',t:'nuclear DNA'},her2:{n:'Anti-HER2 FITC',t:'HER2 receptor on membranes'},cd45:{n:'Anti-CD45 TRITC',t:'leukocyte marker CD45'},annex:{n:'Annexin V',t:'phosphatidylserine flip, early apoptosis'},pi:{n:'Propidium iodide',t:'DNA in dead cells'}};
+const CK=Object.keys(CMP),SK=Object.keys(STN),KEYS=[...CK,...SK];
+const NM=k=>(CMP[k]||STN[k]||{n:k}).n;
+let HC=false;
+const PALN={dapi:'#4f7dff',her2:'#3dff6e',cd45:'#ff9a2e',annex:'#ff3dd2',pi:'#ff2b2b',dox:'#ff6a3d'};
+const PALC={dapi:'#56B4E9',her2:'#009E73',cd45:'#E69F00',annex:'#CC79A7',pi:'#D55E00',dox:'#F0E442'};
+const PAL=()=>HC?PALC:PALN;
+const SCOL={dapi:'#4f7dff',her2:'#3dff6e',cd45:'#ff9a2e',annex:'#ff3dd2',pi:'#ff2b2b'};
+const KC=k=>CMP[k]?CMP[k].c:(HC?PALC[k]:SCOL[k]);
+const AL={cisplatin:'cis',cis:'cis',doxorubicin:'dox',dox:'dox',paclitaxel:'ptx',taxol:'ptx',ptx:'ptx',trastuzumab:'tras',herceptin:'tras',tras:'tras','anti-pd-1':'pd1',antipd1:'pd1',pd1:'pd1','5fu':'fu','5-fu':'fu',fluorouracil:'fu',fu:'fu',dapi:'dapi',her2:'her2',fitc:'her2',cd45:'cd45',tritc:'cd45',annexin:'annex',annex:'annex',pi:'pi',propidium:'pi'};
+const ME=Math.random().toString(36).slice(2,9);
+
+/* ---------- fields ---------- */
+class Field{constructor(){this.a=new Float32Array(GW*GH);this.t=new Float32Array(GW*GH)}
+ splat(x,y,amt,rad){const gx=x/CW,gy=y/CH,rr=Math.max(.7,rad/CW),R=Math.ceil(rr*2.4),L=[];let ws=0;
+  for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const X=Math.floor(gx)+i,Y=Math.floor(gy)+j;if(X<0||Y<0||X>=GW||Y>=GH)continue;const w=Math.exp(-(((X+.5-gx)**2+(Y+.5-gy)**2)/(rr*rr)));ws+=w;L.push(Y*GW+X,w)}
+  if(ws)for(let k=0;k<L.length;k+=2)this.a[L[k]]+=amt*L[k+1]/ws}
+ idx(x,y){return clamp(y/CH|0,0,GH-1)*GW+clamp(x/CW|0,0,GW-1)}
+ at(x,y){return this.a[this.idx(x,y)]}
+ take(x,y,v){const i=this.idx(x,y),d=Math.min(this.a[i],v);this.a[i]-=d;return d}
+ add(v){for(let i=0;i<this.a.length;i++)this.a[i]+=v}
+ step(D,dec){const a=this.a,t=this.t;let lost=0,any=0;
+  for(let i=0;i<a.length;i++)if(a[i]>1e-4){any=1;break}
+  if(!any){a.fill(0);return 0}
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,c=a[i];const n=c+D*((x?a[i-1]:c)+(x<GW-1?a[i+1]:c)+(y?a[i-GW]:c)+(y<GH-1?a[i+GW]:c)-4*c);const k=n*dec;lost+=k;t[i]=n-k}
+  this.a=t;this.t=a;return lost}
+ mean(){let s=0;for(const v of this.a)s+=v;return s/this.a.length}
+ clear(){this.a.fill(0)}}
+
+/* ---------- genomes and topology ---------- */
+let CID=0;
+function genome(p){const res={};for(const k of CK)res[k]=(p.res&&p.res[k]||0)*(0.6+rnd(.8));return{drive:p.drive*(.85+rnd(.3)),her2:clamp(p.her2+rnd(-.15,.15),0,1),pdl1:clamp(p.pdl1+rnd(-.1,.1),0,1),res,mut:0,hash:(Math.random()*2e9)|0}}
+function cloneG(g){return{...g,res:{...g.res}}}
+function topo(c){const R=srand(c.g?c.g.hash:c.id*7919);const irr=c.type==='tum'?.05+Math.min(.2,c.g.mut*.022)+c.g.drive*.03:c.type==='wbc'?.07:.02;
+ c.sh=[];for(let k=2;k<8;k++)c.sh.push([k,irr*R()*1.3/(k*.5),R()*6.28,(R()-.5)*(c.type==='wbc'?2.2:.5)]);
+ c.nsh=[];for(let k=2;k<6;k++)c.nsh.push([k,(c.type==='tum'?irr*1.2+.03:.04)*R()/(k*.6),R()*6.28,0]);
+ c.nuc=[];const nn=c.type==='tum'?1+Math.round(R()*2+c.g.drive*.6):0;for(let i=0;i<nn;i++)c.nuc.push([(R()-.5)*.45,(R()-.5)*.45,.07+R()*.06]);
+ c.chr=[];for(let i=0;i<16;i++)c.chr.push([(R()-.5)*1.5,(R()-.5)*1.5,.025+R()*.04]);
+ c.gr=[];for(let i=0;i<18;i++)c.gr.push([R()*6.28,R()*.85]);
+ c.lobes=c.sub==='neut'?3+Math.round(R()):1;c.no=R()*6.28;c.hex=(c.g?c.g.hash:c.id*7919>>>0).toString(16).slice(-6).padStart(6,'0')}
+function mk(type,x,y,o={}){const c={id:++CID,type,x,y,z:.5,vx:0,vy:0,ang:rnd(6.28),spin:rnd(-.6,.6),phi:rnd(6.28),cyc:rnd(),mit:0,dmg:0,st:{dapi:0,her2:0,cd45:0,annex:0,pi:0},dox:0,state:'ok',t:0,trail:[],tt:0,arr:0,nb:0,lock:0,cd:0,...o};
+ if(type==='rbc'){c.r=13+rnd(2);c.z=o.z??rnd(.05,.95)}
+ else if(type==='wbc'){c.sub=o.sub||(Math.random()<.65?'lymph':'neut');c.r=c.sub==='lymph'?17+rnd(2):23+rnd(3);c.z=o.z??rnd(.4,.62);c.kills=0}
+ else{c.r=(30+rnd(12))*(1+c.g.drive*.04);c.z=o.z??rnd(.44,.56)}
+ topo(c);return c}
+
+/* ---------- pharmacology model (shared by live slides and in-silico assays) ---------- */
+function envFac(e){const glu=e.glu/(e.glu+3),phT=Math.exp(-(((e.ph-6.95)/.65)**2)),phI=Math.exp(-(((e.ph-7.4)/.45)**2));
+ const T=e.temp,q=T<=40?Math.pow(2,(T-37)/10):1.23*Math.max(.2,1-(T-40)*.25),hyp=e.o2<5?.7:1;
+ return{div:phT*q*glu*hyp,imm:phI*Math.min(1.2,Math.max(.2,q)),heat:Math.max(0,T-40.3)*.05,tenh:1+Math.max(0,T-37)*.12,ox:.55+.45*Math.min(1,e.o2/10),phT,phI,q,glu}}
+function hit(g,conc,f,cycling){let d=0;const ef={};
+ for(const k of CK){const C=conc[k];if(!(C>.005))continue;const m=CMP[k];let e=C/(C+m.ic*(1+8*(g.res[k]||0)));if(m.her2)e*=g.her2;ef[k]=e;if(!m.pot)continue;
+  let p=m.pot*e*(m.cyc?(1-m.cyc+m.cyc*cycling):1);if(k==='cis')p*=f.tenh;if(k==='cis'||k==='dox')p*=f.ox;d+=p}
+ return{d:d*.075+f.heat,ef}}
+function toxOf(conc){let r=0,w=0;for(const k of CK){const C=conc[k];if(!(C>.005))continue;const e=C/(C+CMP[k].ic);r+=e*CMP[k].tox.rbc;w+=e*CMP[k].tox.wbc}return{r,w}}
+function mutate(g,ef){const m=cloneG(g);m.mut++;m.hash=(Math.random()*2e9)|0;const u=Math.random();
+ let top=null,tv=0;for(const k in ef)if(CMP[k].pot&&ef[k]>tv){tv=ef[k];top=k}
+ if(u<.55){const k=top&&Math.random()<.8?top:CK[(Math.random()*CK.length)|0];m.res[k]=clamp((m.res[k]||0)+rnd(.08,.25),0,1)}
+ else if(u<.78)m.drive=clamp(m.drive+rnd(-.08,.2),.4,2.4);else if(u<.9)m.her2=clamp(m.her2+rnd(-.2,.2),0,1);else m.pdl1=clamp(m.pdl1+rnd(0,.15),0,1);return m}
+
+/* ---------- stations ---------- */
+const PRE=[
+ {id:'A',name:'HER2-positive breast carcinoma',drive:1,her2:.85,pdl1:.35,res:{},env:{ph:7.2,temp:37,glu:11,o2:18,flow:14}},
+ {id:'B',name:'KRAS-driven colorectal adenocarcinoma',drive:1.35,her2:.15,pdl1:.2,res:{fu:.2},env:{ph:6.9,temp:37,glu:14,o2:12,flow:10}},
+ {id:'C',name:'Hypoxic glioblastoma',drive:1.15,her2:.05,pdl1:.7,res:{cis:.3},env:{ph:6.7,temp:37,glu:8,o2:3,flow:6}}];
+let simT=0;
+class Station{
+ constructor(p){this.p=p;this.id=p.id;this.env={...p.env};this.f={};for(const k of KEYS)this.f[k]=new Field();this.hist=[];this.notes=[];this.part=[];for(let i=0;i<90;i++)this.part.push([rnd(W),rnd(H),Math.random()<.5?rnd(.02,.18):rnd(.82,.98),rnd(1,3.5)]);this.reset()}
+ reset(){this.cells=[];this.debris=[];for(const k of KEYS)this.f[k].clear();
+  const sd=[[rnd(330,620),rnd(300,700)],[rnd(950,1250),rnd(260,740)]];
+  for(let i=0;i<26;i++){const s=sd[i%2],a=rnd(6.28),d=rnd(150);this.cells.push(mk('tum',s[0]+Math.cos(a)*d,s[1]+Math.sin(a)*d,{g:genome(this.p)}))}
+  for(let i=0;i<12;i++)this.cells.push(mk('wbc',rnd(W),rnd(H)));
+  for(let i=0;i<85;i++)this.cells.push(mk('rbc',rnd(W),rnd(H)));
+  for(const c of this.cells){c.st.dapi=1;if(this.id==='A')c.st.her2=.9}
+  this.mutW=0;this.divW=0;this.deaths=0;this.hemo=0;this.wbcL=0;this.boundW=0;this.clrW=0;this.acc=0;this.immK=0;this.exp=null;this.flush=0;this.tip=null;
+  this.mutR=0;this.eff=0;this.act=.3;this.fac=envFac(this.env)}
+ count(t){let n=0;for(const c of this.cells)if(c.type===t&&c.state==='ok')n++;return n}
+ conc(x,y){const o={};for(const k of CK)o[k]=this.f[k].at(x,y);return o}
+ meanConc(){const o={};for(const k of CK)o[k]=this.f[k].mean();return o}
+ step(dt){const e=this.env,F=this.f,f=this.fac=envFac(e);
+  if(this.flush>0){this.flush+=dt;const wx=this.flush/2.6*(W+500)-250;const gx=Math.floor(wx/CW);for(const k of KEYS)for(let y=0;y<GH;y++)for(let x=0;x<Math.min(GW,gx);x++)F[k].a[y*GW+x]=0;
+   for(const c of this.cells)if(c.x<wx+60){c.vx+=900*dt;c.x+=c.vx*dt}this.cells=this.cells.filter(c=>c.x<W+80);this.debris=this.debris.filter(d=>d.x>wx);
+   if(this.flush>2.7){this.reset();log('system','Cleanup',`Slide ${this.id} flushed and reseeded with a fresh specimen (new membrane topologies).`,{st:this.id})}return}
+  for(const k of KEYS){const lost=F[k].step(Math.min(.22,3*dt),(STN[k]?.01:.035)*dt);if(CMP[k])this.clrW+=lost}
+  let tumN=0;for(const c of this.cells)if(c.type==='tum'&&c.state!=='gone')tumN++;
+  const tums=this.cells.filter(c=>c.type==='tum'&&c.state==='ok');
+  for(const c of this.cells){if(c.type==='tum')this.tum(c,dt,f,tumN);else if(c.type==='wbc')this.wbc(c,dt,f,tums);else this.rbc(c,dt,f);
+   if(c.type!=='tum'){c.tt+=dt;if(c.tt>.14){c.tt=0;c.trail.push(c.x,c.y);if(c.trail.length>60)c.trail.splice(0,2)}}}
+  const sol=this.cells.filter(c=>c.type!=='rbc'&&c.state!=='gone');for(const c of sol)c.nb=0;
+  for(let i=0;i<sol.length;i++){const a=sol[i];for(let j=i+1;j<sol.length;j++){const b=sol[j];const dx=b.x-a.x,dy=b.y-a.y,m=(a.r+b.r)*.92,d2=dx*dx+dy*dy;if(d2>m*m*1.5)continue;const d=Math.sqrt(d2)||.01;if(a.type==='tum'&&b.type==='tum'){a.nb++;b.nb++}if(d<m){const p=(m-d)/d*.5*Math.min(1,dt*8);a.x-=dx*p;a.y-=dy*p;b.x+=dx*p;b.y+=dy*p}}}
+  for(const d of this.debris){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.98;d.vy*=.98}
+  this.debris=this.debris.filter(d=>d.t<22);
+  this.cells=this.cells.filter(c=>c.state!=='gone');
+  let rb=0;for(const c of this.cells)if(c.type==='rbc')rb++;if(rb<85&&Math.random()<dt*3)this.cells.push(mk('rbc',-15,rnd(H)));
+  if(this.tip){this.tip.t+=dt;if(this.tip.t>3)this.tip=null}
+  this.acc+=dt;if(this.acc>=.5)this.sample();
+  if(this.exp&&simT-this.exp.t>14)this.finish()}
+ tum(c,dt,f,tumN){const F=this.f;
+  if(c.state==='apop'){c.t+=dt;c.vx*=.9;c.vy*=.9;if(c.t>3.4){c.state='gone';for(let i=0;i<4;i++)this.debris.push({x:c.x+rnd(-c.r,c.r)*.5,y:c.y+rnd(-c.r,c.r)*.5,r:c.r*rnd(.12,.22),t:0,vx:rnd(-8,8),vy:rnd(-8,8),z:c.z})}return}
+  const conc=this.conc(c.x,c.y),cyc=c.mit>0?1:.3+.7*c.cyc,h=hit(c.g,conc,f,cyc);
+  c.dmg+=h.d*dt;for(const k in h.ef){this.boundW+=F[k].take(c.x,c.y,h.ef[k]*.03*dt)}
+  c.dox+=((conc.dox>.01?Math.min(1,conc.dox/(conc.dox+1.5)):0)-c.dox)*dt*.8;
+  c.dmg=Math.max(0,c.dmg-.03*dt*(1-Math.min(1,c.dmg)));
+  for(const s of SK){const v=F[s].a[F[s].idx(c.x,c.y)];if(v>.01)c.st[s]=Math.min(1,c.st[s]+v*.2*dt)}
+  if(c.dmg>=1){c.state='apop';c.t=0;this.deaths++;sfx('apop');return}
+  const arrest=h.ef.ptx||0;
+  if(c.mit>0){if(arrest>.3&&c.mit>.42&&c.mit<.5){c.arr+=dt;c.dmg+=.06*arrest*dt*3;if(Math.random()<dt*.05*(1-arrest))c.mit=.5}else c.mit+=dt/2.4;if(c.mit>=1)this.divide(c,h.ef)}
+  else{const rate=(1/52)*c.g.drive*f.div*(c.dmg>.4?.25:1)*Math.max(.12,1-c.nb*.1)*(tumN>=CAP?0:1);c.cyc+=rate*dt;if(c.cyc>=1){c.cyc=0;c.mit=.001}}
+  c.vx+=rnd(-1,1)*10*dt;c.vy+=rnd(-1,1)*10*dt;c.vx*=.96;c.vy*=.96;c.x=clamp(c.x+c.vx*dt,30,W-30);c.y=clamp(c.y+c.vy*dt,30,H-30);c.ang+=dt*.02}
+ divide(c,ef){c.mit=0;c.cyc=0;const a=c.ang+rnd(-.4,.4),d=c.r*.55;let mg=0;for(const k in ef)mg+=CMP[k].mg*ef[k];
+  let g2=cloneG(c.g);if(Math.random()<.06*(1+mg*6)){g2=mutate(c.g,ef);this.mutW++}
+  const n=mk('tum',c.x+Math.cos(a)*d,c.y+Math.sin(a)*d,{g:g2,z:clamp(c.z+rnd(-.02,.02),.42,.58),cyc:0});n.dmg=c.dmg*.5;n.st={...c.st};n.ang=c.ang;
+  c.x-=Math.cos(a)*d*.6;c.y-=Math.sin(a)*d*.6;c.dmg*=.5;this.cells.push(n);this.divW++;sfx('div')}
+ wbc(c,dt,f,tums){if(c.state==='dead'){c.t+=dt;if(c.t>3)c.state='gone';return}
+  const conc=this.conc(c.x,c.y),tx=toxOf(conc);c.dmg+=tx.w*.3*dt;for(const s of SK){const v=this.f[s].at(c.x,c.y);if(v>.01)c.st[s]=Math.min(1,c.st[s]+v*.2*dt)}
+  if(c.dmg>=1){c.state='dead';c.t=0;this.wbcL++;return}
+  const pd=conc.pd1/(conc.pd1+CMP.pd1.ic||1)||0,act=f.imm*(1+pd*.4);c.cd-=dt;
+  if(c.sub==='neut'&&this.debris.length){let best=null,bd=1e9;for(const d of this.debris){const q=(d.x-c.x)**2+(d.y-c.y)**2;if(q<bd){bd=q;best=d}}if(best&&bd<300*300){this.go(c,best.x,best.y,26*act,dt);if(bd<(c.r+6)**2){best.t=99}c.x+=c.vx*dt;c.y+=c.vy*dt;return}}
+  if(!c.tg||c.tg.state!=='ok'||Math.random()<dt*.2){c.tg=null;let bd=430*430;for(const t of tums){const q=(t.x-c.x)**2+(t.y-c.y)**2;if(q<bd){bd=q;c.tg=t}}}
+  if(c.tg&&c.cd<=0){const t=c.tg,dd=Math.hypot(t.x-c.x,t.y-c.y);if(dd<c.r+t.r+4){c.vx*=.8;c.vy*=.8;c.lock+=dt;if(c.lock>1.6){c.lock=0;c.cd=2.5;
+     const prot=t.g.pdl1*(1-pd),tr=conc.tras>.01?conc.tras/(conc.tras+CMP.tras.ic)*t.g.her2:0;const p=.42*act*(1-prot*.9)*(1+tr*1.6)*(c.sub==='lymph'?1:.5);
+     if(Math.random()<p){t.dmg+=1.1;c.kills++;this.immK++;if(Math.random()<.25)log('system','Immune',`Slide ${this.id}: ${c.sub==='lymph'?'lymphocyte':'neutrophil'} #${c.id} killed tumor cell #${t.id}${tr>.1?' (antibody-dependent)':''}.`,{st:this.id})}c.tg=null}}
+   else this.go(c,t.x,t.y,22*act,dt)}
+  else{c.vx+=rnd(-1,1)*30*dt;c.vy+=rnd(-1,1)*30*dt;c.vx*=.97;c.vy*=.97}
+  c.x=clamp(c.x+c.vx*dt,10,W-10);c.y=clamp(c.y+c.vy*dt,10,H-10)}
+ go(c,x,y,sp,dt){const a=Math.atan2(y-c.y,x-c.x)+Math.sin(simT*2+c.id)*.5;c.vx+=(Math.cos(a)*sp-c.vx)*dt*2;c.vy+=(Math.sin(a)*sp-c.vy)*dt*2;c.ang=a}
+ rbc(c,dt,f){if(c.state==='lysed'){c.t+=dt;c.vx*=.99;c.x+=c.vx*dt*.4;if(c.t>4)c.state='gone';return}
+  const tx=toxOf(this.conc(c.x,c.y));c.dmg+=tx.r*.35*dt;if(c.dmg>=1){c.state='lysed';c.t=0;this.hemo++;return}
+  const yy=(c.y-H/2)/(H*.56),u=this.env.flow*3.7*Math.max(.15,1-yy*yy);c.vx+=(u-c.vx)*dt*2;c.vy+=rnd(-1,1)*24*dt;c.vy*=.95;c.x+=c.vx*dt;c.y=clamp(c.y+c.vy*dt,5,H-5);c.phi+=c.spin*dt*(1+u*.02);
+  if(c.x>W+20){c.x=-20;c.y=rnd(H);c.trail=[]}if(c.x<-30){c.x=W+10;c.trail=[]}}
+ sample(){const tum=this.count('tum'),wbc=this.count('wbc'),rbc=this.count('rbc'),hr=this.acc*20/60;
+  if(this.divW>0)this.mutR+=(100*this.mutW/this.divW-this.mutR)*.25;else this.mutR*=.98;
+  const tot=this.boundW+this.clrW;this.eff=tot>2e-3?this.eff+(100*this.boundW/tot-this.eff)*.3:this.eff*.9;
+  let rs=0,dm=0;const T=this.cells.filter(c=>c.type==='tum'&&c.state==='ok');for(const c of T){let m=0;for(const k of CK)m=Math.max(m,c.g.res[k]||0);rs+=m;dm+=c.dmg}
+  const ws=this.cells.filter(c=>c.type==='wbc'&&c.state==='ok').reduce((s,c)=>s+Math.hypot(c.vx,c.vy),0)/Math.max(1,wbc);
+  this.act+=(clamp((this.divW/Math.max(hr,.01))/14*.55+ws/30*.25+this.fac.div*.2,0,1)-this.act)*.3;
+  const effK={};for(const k of CK)effK[k]=this.f[k].mean();
+  this.hist.push({t:simT,tum,wbc,rbc,mut:this.mutR,eff:this.eff,res:T.length?100*rs/T.length:0,act:this.act,dmg:T.length?dm/T.length:0,ck:effK});if(this.hist.length>240)this.hist.shift();
+  this.divW=0;this.mutW=0;this.boundW=0;this.clrW=0;this.acc=0;
+  if(tum>=CAP&&$('#auto').checked&&!this.flush){this.flush=.001;log('system','Cleanup',`Slide ${this.id}: tumor overgrowth reached ${tum} cells. Automated flush protocol started.`,{st:this.id})}}
+ begin(who,mix,dose,meta={}){if(this.exp){this.exp.mix={...this.exp.mix,...mix};this.exp.who=this.exp.who===who?who:this.exp.who+' + '+who;return}
+  this.exp={t:simT,who,mix:{...mix},dose,tum0:Math.max(1,this.count('tum')),rbc0:Math.max(1,this.count('rbc')),wbc0:Math.max(1,this.count('wbc')),d0:this.deaths,h0:this.hemo,w0:this.wbcL,...meta}}
+ finish(){const x=this.exp;this.exp=null;const tumN=this.count('tum');
+  const kill=clamp(100*(this.deaths-x.d0)/x.tum0,0,100),hemo=clamp(100*(this.hemo-x.h0)/x.rbc0,0,100),wl=clamp(100*(this.wbcL-x.w0)/x.wbc0,0,100),growth=tumN/x.tum0;
+  const res={kill:+kill.toFixed(1),hemo:+hemo.toFixed(1),wbcl:+wl.toFixed(1),growth:+growth.toFixed(2),score:+(kill-1.6*hemo-.8*wl-10*Math.max(0,growth-1)).toFixed(1),mode:'bench'};
+  const F=x.F||{code:'manual',mix:x.mix,dose:x.dose};
+  if(x.envBak){Object.assign(this.env,x.envBak);if(this===S())syncCal()}
+  const who=x.agent?x.agent.name:x.who;
+  log(x.agent?'agent':(x.kind||'user'),who,`Bench result, slide ${this.id}: ${F.code} ${mixStr(F.mix)} @ ${(+F.dose).toFixed(1)} µM. Tumor kill ${res.kill}%, hemolysis ${res.hemo}%, leukocyte loss ${res.wbcl}%, growth ×${res.growth}. Score ${res.score}.`,{st:this.id,F,res});
+  if(x.agent){x.agent.onResult(F,res,this);addNote({who:x.agent.name,col:x.agent.col,st:this.id,x:x.px||W/2,y:x.py||H/2,text:`${F.code}: ${res.kill}% kill, ${res.hemo}% hemolysis. ${res.score>30?'Promising, escalating.':res.kill<15?'Weak response, dropping.':'Partial response.'}`},true)}
+  if($('#auto').checked&&(kill>=+$('#thK').value||hemo>=+$('#thH').value)){this.flush=.001;log('system','Cleanup',`Slide ${this.id}: threshold met (kill ${res.kill}%, hemolysis ${res.hemo}%). Flushing specimen.`,{st:this.id})}}
+}
+const ST=PRE.map(p=>new Station(p));let cur=0;const S=()=>ST[cur];
+function mixStr(m){return Object.entries(m||{}).filter(([k,v])=>CMP[k]&&v>0).map(([k,v])=>`${k.toUpperCase()} ${(+v).toFixed(2)}`).join(' · ')||'none'}
+
+/* ---------- in-silico micro-assay (fast, headless) ---------- */
+function assay(F,st){const env={...st.env};if(F.temp)env.temp=F.temp;if(F.ph)env.ph=F.ph;const f=envFac(env);
+ const pool=st.cells.filter(c=>c.type==='tum'&&c.state==='ok');const T=[];for(let i=0;i<40;i++){const g=pool.length?pool[(Math.random()*pool.length)|0].g:genome(st.p);T.push({g,dmg:0,cyc:Math.random(),a:1})}
+ let kills=0,born=0,rL=0,wL=0,mutN=0;
+ for(let s=0;s<60;s++){const dec=Math.exp(-.035*s),conc={};for(const k in F.mix)conc[k]=F.dose*F.mix[k]*dec;const tx=toxOf(conc);rL=1-(1-rL)*(1-tx.r*.012);wL=1-(1-wL)*(1-tx.w*.012);
+  const pd=conc.pd1?conc.pd1/(conc.pd1+2):0;const n=T.length;
+  for(let i=0;i<n;i++){const c=T[i];if(!c.a)continue;const h=hit(c.g,conc,f,.3+.7*c.cyc);c.dmg=Math.max(0,c.dmg+h.d-.03);
+   const tr=(h.ef.tras||0);if(Math.random()<.03*f.imm*(1-wL)*(1-c.g.pdl1*(1-pd)*.9)*(1+tr*1.6))c.dmg+=1.1;
+   if(c.dmg>=1){c.a=0;kills++;continue}
+   c.cyc+=(1/52)*c.g.drive*f.div*(c.dmg>.4?.25:1)*((h.ef.ptx||0)>.3?.3:1);if(c.cyc>=1&&T.length<160){c.cyc=0;born++;let g=c.g;let mg=0;for(const k in h.ef)mg+=CMP[k].mg*h.ef[k];if(Math.random()<.06*(1+mg*6)){g=mutate(g,h.ef);mutN++}T.push({g,dmg:c.dmg*.5,cyc:0,a:1})}}}
+ const alive=T.filter(c=>c.a).length,kill=100*kills/(40+born),hemo=100*rL,wbcl=100*wL,growth=alive/40;
+ return{kill:+kill.toFixed(1),hemo:+hemo.toFixed(1),wbcl:+wbcl.toFixed(1),growth:+growth.toFixed(2),mut:mutN,score:+(kill-1.6*hemo-.8*wbcl-10*Math.max(0,growth-1)).toFixed(1),mode:'assay'}}
+
+
+/* ---------- OncoMatrix bridge (parent page <-> lab) ---------- */
+const EMB=window.parent!==window;let VIS=true;
+if(EMB)document.documentElement.classList.add('emb');
+const ORG=location.origin&&location.origin!=='null'?location.origin:'*';
+function bridgeOut(type,payload){if(!EMB)return;try{window.parent.postMessage({type,...payload},ORG)}catch(e){}}
+/* ---------- research log (persistent, searchable) ---------- */
+let LOG=[],logDirty=1,saveT=0;
+try{const s=localStorage.getItem('onco.log.v1');if(s){const a=JSON.parse(s);if(Array.isArray(a))LOG=a.slice(-2000)}}catch(e){}
+const restored=LOG.length;
+function clockStr(t=simT){const m=t*20,d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=Math.floor(m%60);return`D${d} ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`}
+function log(kind,who,msg,data){const e={id:(LOG.length?LOG[LOG.length-1].id:0)+1,ts:Date.now(),sim:clockStr(),kind,who,msg,st:data&&data.st||'',data:data||null};LOG.push(e);if(LOG.length>2500)LOG.shift();logDirty=1;bridgeOut('oncolab:log',{entry:{id:e.id,ts:e.ts,sim:e.sim,kind:e.kind,who:e.who,msg:e.msg,st:e.st,res:data&&data.res||null,F:data&&data.F?{code:data.F.code,mix:data.F.mix,dose:data.F.dose,temp:data.F.temp||null,ph:data.F.ph||null}:null}});
+ clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('onco.log.v1',JSON.stringify(LOG.slice(-2000)))}catch(e){}},800);return e}
+let kindF='all';
+$('#kinds').innerHTML=['all','agent','user','claude','peer','system'].map(k=>`<button data-k="${k}" aria-pressed="${k==='all'}">${k}</button>`).join('');
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;kindF=b.dataset.k;$$('#kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b));logDirty=1};
+$('#q').oninput=()=>logDirty=1;
+function logMatches(){const q=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);return LOG.filter(e=>(kindF==='all'||e.kind===kindF)&&q.every(w=>(e.msg+' '+e.who+' '+e.kind+' slide '+e.st+' '+e.sim).toLowerCase().includes(w)))}
+function renderLog(){if(!logDirty)return;logDirty=0;const m=logMatches(),el=$('#logl'),atB=el.scrollHeight-el.scrollTop-el.clientHeight<30;
+ el.innerHTML=m.slice(-220).map(e=>`<div class="k-${esc(e.kind)}" data-id="${e.id}">#${e.id} ${esc(e.sim)} ${esc(String(e.who).toUpperCase())}${e.st?' ['+esc(e.st)+']':''} ${esc(e.msg)}</div>`).join('');
+ $('#logCount').textContent=`${m.length} of ${LOG.length} records`;if(atB)el.scrollTop=el.scrollHeight}
+$('#logl').onclick=e=>{const d=e.target.closest('div[data-id]');if(!d)return;const r=LOG.find(x=>x.id==d.dataset.id);if(r)out(JSON.stringify(r,null,1))};
+const csv=()=>['id,real_time,sim_time,kind,who,slide,message'].concat(logMatches().map(e=>[e.id,new Date(e.ts).toISOString(),e.sim,e.kind,e.who,e.st,e.msg].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n');
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());out('Log copied to clipboard as CSV.')}catch(e){out('Clipboard was refused by the browser.','err')}};
+$('#bCsv').onclick=()=>saveFile('research-log.csv',new Blob([csv()],{type:'text/csv'}));
+
+/* ---------- capabilities: downloads, room, Claude ---------- */
+let DL=null,ROOM=null,SAMPLE=null,peers=[];
+const CL=window.claude&&typeof window.claude.use==='function'?window.claude:null;
+if(CL){CL.use('downloads').then(d=>{DL=d}).catch(()=>{});
+ CL.use('sample').then(s=>{if(!s)return;SAMPLE=s;$('#bPI').hidden=false;$('#bBrief').hidden=false}).catch(()=>{});
+ CL.use('room').then(r=>{if(!r)return;ROOM=r;for(const t of['note','inject','pin'])r.on(t,(d,meta)=>onShared(t,d,meta));r.onPeers(p=>{peers=Array.isArray(p)?p:[];renderPeers()});try{r.presence({name:'Researcher',station:S().id})}catch(e){}renderPeers()}).catch(()=>{})}
+async function saveFile(name,blob){if(DL){try{await DL.save({filename:name,data:blob});out(`Saved ${name}.`);return}catch(e){out('Save was declined or failed.','err');return}}
+ const u=URL.createObjectURL(blob);modal(`<h2>${esc(name)}</h2><p class="mut">This view cannot save files directly. Open the file, then save it from the new tab.</p><p><a href="${u}" target="_blank" rel="noopener">Open ${esc(name)}</a></p><button class="btn" data-x>Close</button>`)}
+const bc='BroadcastChannel' in window?new BroadcastChannel('onco-bench'):null;
+if(bc)bc.onmessage=e=>{const m=e.data;if(m&&m.from!==ME)onShared(m.topic,m.data,{name:'Another tab'})};
+function share(topic,data){try{bc&&bc.postMessage({topic,data,from:ME})}catch(e){}try{ROOM&&ROOM.emit(topic,data)}catch(e){}}
+function onShared(topic,d,meta){if(!d||typeof d!=='object')return;const st=ST.find(s=>s.id===d.st);const who=String(d.who||meta&&meta.name||'Peer').slice(0,40);
+ if(topic==='note'&&st){addNote({who,col:'#ff5fae',st:st.id,x:+d.x||W/2,y:+d.y||H/2,text:String(d.text||'').slice(0,240)},false)}
+ if(topic==='inject'&&st&&KEYS.includes(d.k)&&isFinite(d.v)&&d.v>0&&d.v<5000){if(d.mode==='bolus')bolus(st,d.k,clamp(+d.x,0,W),clamp(+d.y,0,H),+d.v,who+' (shared)',false);else uniform(st,d.k,+d.v,who+' (shared)',false,'peer')}
+ if(topic==='pin'&&d.label){addPin({label:String(d.label).slice(0,40),val:String(d.val).slice(0,20),st:String(d.st).slice(0,2),sim:String(d.sim).slice(0,12),sp:Array.isArray(d.sp)?d.sp.slice(-40).map(Number).filter(isFinite):[],who},false)}}
+function renderPeers(){const el=$('#peers');const list=[{n:'You',c:'var(--ink)'},...AGENTS.map(a=>({n:a.name+' (agent)',c:a.col}))];
+ for(const p of peers){if(p&&!p.you&&!p.self)list.push({n:String(p.name||p.presence&&p.presence.name||'Researcher').slice(0,30),c:'#ff5fae'})}
+ el.innerHTML='';for(const p of list){const s=document.createElement('span');s.className='peer';s.style.borderColor=p.c;s.textContent=p.n;el.append(s)}}
+
+/* ---------- AI scientist agents ---------- */
+let FN=0;
+const AGENTS=[
+ {id:'vg',name:'Dr. Vega',role:'Combination screens',col:'#5cf08a',ab:'VG',design(b){return b&&Math.random()<.7?perturb(b):randomF(2)}},
+ {id:'ks',name:'Kestrel',role:'Immuno-oncology',col:'#c38bff',ab:'KS',design(b){const F=b&&Math.random()<.6?perturb(b):randomF(1);F.mix[Math.random()<.5?'pd1':'tras']=rnd(.3,.6);return norm(F)}},
+ {id:'hd',name:'Halden',role:'Microenvironment',col:'#ffb347',ab:'HD',design(b){const F=b?perturb(b):randomF(2);F.temp=+rnd(37,41.8).toFixed(1);F.ph=+rnd(6.9,7.5).toFixed(2);return F}},
+ {id:'on',name:'Ono',role:'Resistance evolution',col:'#6fb6ff',ab:'ON',design(b,st){const T=st.cells.filter(c=>c.type==='tum'&&c.state==='ok');const r={};for(const k of CK){r[k]=0;for(const c of T)r[k]+=c.g.res[k]||0}
+   const lo=CK.filter(k=>CMP[k].pot).sort((a,b)=>r[a]-r[b]).slice(0,2);const F={mix:{},dose:rnd(3,12)};for(const k of lo)F.mix[k]=rnd(.3,1);return norm(F)}}
+].map(a=>({...a,t:rnd(4,10),n:0,best:null,status:'Calibrating instruments',onResult(F,res,st){this.n++;if(!this.best||res.score>this.best.res.score)this.best={F,res,st:st.id};if(!GBEST||res.score>GBEST.res.score)GBEST={F,res,st:st.id,by:this.name};this.status=`Logged ${F.code}: ${res.kill}% kill, score ${res.score}`}}));
+let GBEST=null,QUEUE=[];
+function norm(F){let s=0;for(const k in F.mix)s+=F.mix[k];for(const k in F.mix)F.mix[k]=+(F.mix[k]/s).toFixed(2);F.dose=+clamp(F.dose,.5,40).toFixed(1);return F}
+function randomF(n){const pool=CK.filter(k=>CMP[k].pot),F={mix:{},dose:rnd(2,14)};for(let i=0;i<n;i++)F.mix[pool[(Math.random()*pool.length)|0]]=rnd(.2,1);return norm(F)}
+function perturb(b){const F={mix:{...b.F.mix},dose:b.F.dose*rnd(.7,1.35)};for(const k in F.mix)F.mix[k]*=rnd(.6,1.5);if(Math.random()<.35){const k=CK[(Math.random()*CK.length)|0];F.mix[k]=(F.mix[k]||0)+rnd(.1,.5)}if(Math.random()<.2){const ks=Object.keys(F.mix);if(ks.length>1)delete F.mix[ks[(Math.random()*ks.length)|0]]}if(b.F.temp)F.temp=b.F.temp;return norm(F)}
+function code(a){FN++;return`${a.ab}-${String(FN).padStart(3,'0')}`}
+let agDirty=1;function agentTick(dt){for(const a of AGENTS){a.t-=dt;if(a.t>0)continue;agDirty=1;a.t=rnd(6,11);
+  const st=ST[(Math.random()*3)|0];let F;
+  if(a.id==='vg'&&QUEUE.length){F=QUEUE.shift();}else{F=a.design(a.best||GBEST,st);F.code=code(a)}
+  const free=ST.filter(s=>!s.exp&&!s.flush);
+  if($('#agBench').checked&&free.length&&Math.random()<.3){bench(a,free[(Math.random()*free.length)|0],F)}
+  else{const res=assay(F,st);a.onResult(F,res,st);log(F.claude?'claude':'agent',a.name,`In-silico assay on slide ${st.id} genomes: ${F.code} ${mixStr(F.mix)} @ ${F.dose} µM${F.temp?`, ${F.temp} °C`:''}${F.ph?`, pH ${F.ph}`:''}. Kill ${res.kill}%, hemolysis ${res.hemo}%, leukocyte loss ${res.wbcl}%, new resistance mutations ${res.mut}. Score ${res.score}.`,{st:st.id,F,res});
+   if(res.score>25&&Math.random()<.5)addNote({who:a.name,col:a.col,st:st.id,x:rnd(300,1300),y:rnd(250,750),text:`${F.code} looks selective in silico (${res.kill}% kill, ${res.hemo}% hemolysis). Queueing a bench test.`},true)}}
+ if(agDirty){agDirty=0;renderAgents()}}
+function bench(a,st,F){const T=st.cells.filter(c=>c.type==='tum'&&c.state==='ok');const tg=T.length?T[(Math.random()*T.length)|0]:{x:W/2,y:H/2};
+ const meta={agent:a,F,px:tg.x,py:tg.y};if(F.temp||F.ph){meta.envBak={temp:st.env.temp,ph:st.env.ph};if(F.temp)st.env.temp=F.temp;if(F.ph)st.env.ph=F.ph;if(st===S())syncCal()}
+ st.begin(a.name,F.mix,F.dose,meta);for(const k in F.mix){const v=F.dose*F.mix[k];st.f[k].add(v*.3);st.f[k].splat(tg.x,tg.y,v*40*.7,130)}
+ st.tip={x:tg.x,y:tg.y,t:0,ag:a};a.status=`Pipetting ${F.code} onto slide ${st.id}, observing 14 sim-sec`;
+ log(F.claude?'claude':'agent',a.name,`Bench run started on slide ${st.id}: ${F.code} ${mixStr(F.mix)} @ ${F.dose} µM${F.temp?`, set ${F.temp} °C`:''}${F.ph?`, pH ${F.ph}`:''}.`,{st:st.id,F})}
+function renderAgents(){$('#agents').innerHTML=AGENTS.map(a=>`<div class="ag"><span class="av" style="background:${a.col}">${a.ab}</span><b>${esc(a.name)}</b><span class="mut">${esc(a.role)} · ${a.n} runs</span><span class="st">${esc(a.status)}</span><span class="best">${a.best?`Best ${esc(a.best.F.code)} · score ${a.best.res.score}`:'No result yet'}</span></div>`).join('')}
+
+/* Claude as principal investigator */
+$('#bPI').onclick=async()=>{const st=S(),el=$('#piOut');el.style.display='block';el.textContent='Claude is reviewing the log and designing an experiment…';
+ const recent=LOG.filter(e=>e.data&&e.data.res).slice(-14).map(e=>({by:e.who,slide:e.st,formula:e.data.F.mix,dose:e.data.F.dose,temp:e.data.F.temp,result:e.data.res}));
+ const tum=st.cells.filter(c=>c.type==='tum'&&c.state==='ok');const avg=k=>tum.length?+(tum.reduce((s,c)=>s+(c.g.res[k]||0),0)/tum.length).toFixed(2):0;
+ const prompt=`You are the principal investigator of a SIMULATED tumor microenvironment lab (a teaching model, not real pharmacology). Design the next experiment for slide ${st.id} (${st.p.name}).
+Available compounds (keys): ${CK.map(k=>`${k}=${CMP[k].n} (${CMP[k].cls}, IC50≈${CMP[k].ic} µM, RBC tox ${CMP[k].tox.rbc}, WBC tox ${CMP[k].tox.wbc})`).join('; ')}.
+Slide conditions: pH ${st.env.ph}, ${st.env.temp} °C, glucose ${st.env.glu} mM, O2 ${st.env.o2}%. Tumor cells: ${tum.length}. Mean HER2 ${tum.length?(tum.reduce((s,c)=>s+c.g.her2,0)/tum.length).toFixed(2):0}, mean PD-L1 ${tum.length?(tum.reduce((s,c)=>s+c.g.pdl1,0)/tum.length).toFixed(2):0}. Mean resistance by compound: ${CK.map(k=>k+' '+avg(k)).join(', ')}.
+Score = kill% − 1.6×hemolysis% − 0.8×leukocyte loss% − growth penalty. Recent results: ${JSON.stringify(recent)}.
+Reply with JSON only: {"hypothesis":"one sentence","mix":{"<key>":weight,...},"dose":number (0.5-40 µM total),"temp":number (36-42),"ph":number (6.6-7.6),"rationale":"two short sentences"}`;
+ try{const v=await SAMPLE.json(prompt,{modelTier:'default'});if(!v||typeof v!=='object'||!v.mix)throw{message:'Unexpected reply'};
+  const F={mix:{},dose:+v.dose||5,temp:clamp(+v.temp||37,33,43),ph:clamp(+v.ph||7.2,6,8),claude:1};for(const k in v.mix)if(CK.includes(k)&&+v.mix[k]>0)F.mix[k]=+v.mix[k];if(!Object.keys(F.mix).length)throw{message:'No valid compounds'};norm(F);F.code='CL-'+String(++FN).padStart(3,'0');
+  QUEUE.unshift(F);el.innerHTML='';const h=document.createElement('b');h.textContent=`Claude proposes ${F.code}: ${mixStr(F.mix)} @ ${F.dose} µM, ${F.temp} °C, pH ${F.ph}`;const p1=document.createElement('p');p1.style.margin='6px 0 0';p1.textContent=String(v.hypothesis||'')+' '+String(v.rationale||'');const p2=document.createElement('p');p2.className='mut';p2.style.margin='6px 0 0';p2.textContent='Queued for Dr. Vega, who runs it next.';el.append(h,p1,p2);
+  log('claude','Claude PI',`Designed ${F.code}: ${mixStr(F.mix)} @ ${F.dose} µM, ${F.temp} °C, pH ${F.ph}. Hypothesis: ${String(v.hypothesis||'').slice(0,300)}`,{st:st.id,F});AGENTS[0].t=.5}
+ catch(e){el.textContent=e&&e.code==='not_granted'?'Claude access was not granted for this page.':e&&e.code==='rate_limited'?'Claude is rate limited. Try again in a minute.':'Claude could not design an experiment: '+(e&&e.message||'unknown error')}};
+
+/* ---------- notes ---------- */
+function addNote(n,shareIt){const st=ST.find(s=>s.id===n.st);if(!st)return;n.sim=clockStr();n.id=Math.random();st.notes.push(n);if(st.notes.length>40)st.notes.shift();
+ if(shareIt&&n.who==='You')share('note',{st:n.st,x:n.x,y:n.y,text:n.text,who:'Researcher'});
+ log(n.who==='You'?'user':n.col==='#ff5fae'?'peer':'agent',n.who,`Note on slide ${n.st}: ${n.text}`,{st:n.st});renderNotes()}
+function renderNotes(){const el=$('#notes');el.innerHTML='';const L=S().notes.slice().reverse();if(!L.length){el.innerHTML='<p class="mut" style="margin:0">No observations on this slide yet.</p>';return}
+ for(const n of L){const d=document.createElement('div');d.className='note';d.style.borderLeft='3px solid '+n.col;const sm=document.createElement('small');sm.textContent=`${n.who} · slide ${n.st} · ${n.sim}`;d.append(sm,document.createTextNode(n.text));el.append(d)}}
+$('#nform').onsubmit=e=>{e.preventDefault();const t=$('#nin').value.trim();if(!t)return;addNote({who:'You',col:'var(--dapi)',st:S().id,x:cam.x,y:cam.y,text:t},true);$('#nin').value=''};
+
+/* ---------- reagents ---------- */
+let pipK='cis';
+function chip(k){return`<button class="chip" draggable="true" data-k="${k}" aria-pressed="${k===pipK}" title="${esc(CMP[k]?CMP[k].cls:STN[k].t)}"><i style="background:${KC(k)}"></i>${esc(NM(k))}</button>`}
+function renderChips(){$('#cChips').innerHTML=CK.map(chip).join('');$('#sChips').innerHTML=SK.map(chip).join('');$('#sPip').innerHTML=KEYS.map(k=>`<option value="${k}"${k===pipK?' selected':''}>${esc(NM(k))}</option>`).join('');$('#oPip').textContent=''}
+renderChips();
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c){e.dataTransfer.setData('text/plain',c.dataset.k);e.dataTransfer.effectAllowed='copy'}});
+$('.left').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){pipK=c.dataset.k;renderChips();setTool('pipette')}});
+$('#sPip').onchange=e=>{pipK=e.target.value;renderChips()};
+const well=$('#well');well.ondragover=e=>{e.preventDefault();well.classList.add('over')};well.ondragleave=()=>well.classList.remove('over');
+well.ondrop=e=>{e.preventDefault();well.classList.remove('over');const k=e.dataTransfer.getData('text/plain');if(KEYS.includes(k))uniform(S(),k,stockC()*volU()/40,'You',true)};
+const stockC=()=>Math.max(.1,+$('#stock').value||40),volU=()=>Math.max(.1,+$('#vol').value||5);
+function uniform(st,k,v,who,sh,kind='user'){st.f[k].add(v);if(CMP[k])st.begin(who,{[k]:1},v,{kind});log(kind,who,`Mixed ${NM(k)} into slide ${st.id} fluid: +${v.toFixed(2)} µM uniform.`,{st:st.id});if(sh)share('inject',{st:st.id,k,v,mode:'uniform',who:'Researcher'})}
+function bolus(st,k,x,y,amt,who,sh,kind='user'){st.f[k].splat(x,y,amt,110);if(CMP[k])st.begin(who,{[k]:1},amt/40,{kind,px:x,py:y});log(sh===false&&who.includes('shared')?'peer':kind,who,`Dispensed ${NM(k)} on slide ${st.id} at (${(x*UM).toFixed(0)}, ${(y*UM).toFixed(0)}) µm: ${(amt/40).toFixed(2)} µM local peak.`,{st:st.id});if(sh)share('inject',{st:st.id,k,v:amt,x,y,mode:'bolus',who:'Researcher'})}
+function renderComp(){const st=S();const rows=KEYS.map(k=>[k,st.f[k].mean()]);const mx=Math.max(.5,...rows.map(r=>r[1]));
+ $('#comp').innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${esc(NM(k).replace('Anti-HER2 FITC','HER2-FITC').replace('Anti-CD45 TRITC','CD45-TRITC').replace('Propidium iodide','PI'))}</span><div><i style="width:${(100*v/mx).toFixed(1)}%;background:${KC(k)}"></i></div><span>${v<.005?'0':v.toFixed(v<1?3:1)}</span></div>`).join('')}
+
+/* ---------- calibration ---------- */
+const CAL=[['ph','iPh','oPh',v=>(+v).toFixed(2)],['temp','iTemp','oTemp',v=>(+v).toFixed(1)+' °C'],['glu','iGlu','oGlu',v=>(+v).toFixed(1)+' mM'],['o2','iO2','oO2',v=>(+v).toFixed(1)+' %'],['flow','iFlow','oFlow',v=>(+v)+' µm/s']];
+function syncCal(){const e=S().env;for(const[k,i,o,fm]of CAL){$('#'+i).value=e[k];$('#'+o).textContent=fm(e[k])}$$('.stId').forEach(x=>x.textContent=S().id);$('#nin').placeholder='Note on slide '+S().id}
+for(const[k,i,o,fm]of CAL){$('#'+i).addEventListener('input',e=>{S().env[k]=+e.target.value;$('#'+o).textContent=fm(e.target.value)});$('#'+i).addEventListener('change',e=>log('user','You',`Calibrated slide ${S().id}: ${k} = ${fm(e.target.value)}.`,{st:S().id}))}
+function renderFx(){const f=S().fac,st=S();$('#fx').innerHTML=`Tumor division <b>×${(f.div/envFac(st.p.env).div).toFixed(2)}</b> vs baseline<br>Immune activity <b>×${f.imm.toFixed(2)}</b>${f.heat>0?'<br><b>Hyperthermic stress</b> on tumor cells':''}${st.env.o2<5?'<br><b>Hypoxia</b> weakens cisplatin and doxorubicin':''}${st.env.ph<6.9?'<br><b>Acidic</b> fluid suppresses T cells':''}`}
+
+/* ---------- stations UI ---------- */
+$('#stations').innerHTML=ST.map((s,i)=>`<button class="stab" role="tab" data-i="${i}" aria-selected="${i===cur}"><canvas width="224" height="132"></canvas><span><b>Slide ${s.id}</b><span>${esc(s.p.name)}</span><br><span class="mono" data-s="${i}"></span></span></button>`).join('');
+$('#stations').onclick=e=>{const b=e.target.closest('.stab');if(!b)return;cur=+b.dataset.i;$$('.stab').forEach(x=>x.setAttribute('aria-selected',x===b));sel=null;$('#card').hidden=true;syncCal();renderNotes();try{ROOM&&ROOM.presence({name:'Researcher',station:S().id})}catch(e){}};
+function thumbs(){$$('.stab canvas').forEach((cv,i)=>{const g=cv.getContext('2d'),st=ST[i];g.fillStyle='#060807';g.fillRect(0,0,224,132);const k=224/W;
+ for(const c of st.cells){if(c.state!=='ok'&&c.state!=='apop')continue;g.fillStyle=c.type==='tum'?(c.state==='apop'?'#7a5a66':'#ff5fae'):c.type==='wbc'?'#7a9cff':'rgba(255,122,89,.6)';g.beginPath();g.arc(c.x*k,c.y*k,Math.max(1,c.r*k*.9),0,6.283);g.fill()}
+ if(st.flush){g.fillStyle='rgba(90,160,255,.35)';g.fillRect(0,0,st.flush/2.6*224,132)}
+ $(`[data-s="${i}"]`).textContent=`${st.count('tum')} tumor · ${st.exp?'experiment live':st.flush?'flushing':'idle'}`})}
+
+/* ---------- microscope renderer ---------- */
+const mc=$('#scope'),mx=mc.getContext('2d');let cw=600,ch=400,dpr=1;
+const L=[0,1,2,3,4].map(()=>document.createElement('canvas')),Lx=L.map(c=>c.getContext('2d')),Ln=[0,0,0,0,0];
+const tmp=document.createElement('canvas'),tx=tmp.getContext('2d');
+const fC=document.createElement('canvas');fC.width=GW;fC.height=GH;const fX=fC.getContext('2d'),fI=fX.createImageData(GW,GH);
+function resize(){const r=mc.getBoundingClientRect();dpr=Math.min(1.6,window.devicePixelRatio||1);cw=Math.max(200,r.width*dpr|0);ch=Math.max(200,r.height*dpr|0);mc.width=cw;mc.height=ch;for(const c of L){c.width=cw;c.height=ch}}
+const roScope=new ResizeObserver(resize);roScope.observe(mc);resize();
+const cam={x:W/2,y:H/2,tx:W/2,ty:H/2,zoom:1.6,mx:0,my:0,hx:0,hy:0};let focus=.5,mode='bf',tool='stage',AR=true,ZONES=false,MOL=false,sel=null;
+const CHN={dapi:true,her2:true,cd45:true,annex:true,pi:true,dox:true};
+const sc=()=>cw/W*cam.zoom*1.05;
+function proj(x,y,z){const s=sc(),k=1+(z-.5)*.34*Math.sqrt(cam.zoom);return[(x-cam.x)*s*k+cw/2+cam.mx*(z-.5)*46*dpr,(y-cam.y)*s*k+ch/2+cam.my*(z-.5)*46*dpr,s*k]}
+function unproj(px,py){const s=sc();return[(px-cw/2)/s+cam.x,(py-ch/2)/s+cam.y]}
+const mixc=(a,b,u)=>a.map((v,i)=>Math.round(v+(b[i]-v)*u));
+function blob(g,px,py,R,sh,t,ang,sx=1){g.beginPath();const n=R<10?14:36;for(let i=0;i<=n;i++){const a=i/n*6.2832;let rr=1;for(const h of sh)rr+=h[1]*Math.sin(h[0]*a+h[2]+t*h[3]);const ca=Math.cos(a)*rr*R*sx,sa=Math.sin(a)*rr*R,X=px+ca*Math.cos(ang)-sa*Math.sin(ang),Y=py+ca*Math.sin(ang)+sa*Math.cos(ang);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath()}
+function dot(g,x,y,r){g.beginPath();g.arc(x,y,Math.max(.3,r),0,6.2832);g.fill()}
+function drawTum(g,c,t,fl,P){const[px,py,k]=P,ap=c.state==='apop'?c.t/3.4:0,R=c.r*k*(1-ap*.45),d=c.dmg,m=c.mit,pal=PAL();
+ const el=m>0?1+Math.min(1,m*1.6)*.5:1,split=m>.62;
+ if(!fl){const col=mixc([236,148,178],[188,168,150],Math.min(1,d*.85+ap));g.fillStyle=`rgba(${col},${.55-ap*.15})`;g.strokeStyle=`rgba(${col.map(v=>v*.5|0)},.9)`;g.lineWidth=Math.max(.8,R*.045);
+  if(split){const o=R*.42*(1+(m-.62)),ca=Math.cos(c.ang),sa=Math.sin(c.ang);for(const s of[-1,1]){blob(g,px+ca*o*s,py+sa*o*s,R*.7,c.sh,t,c.ang);g.fill();g.stroke()}}
+  else{blob(g,px,py,R,c.sh,t,c.ang,el);g.fill();g.stroke()}
+  if(R>5){if(m>0&&!split){g.strokeStyle='rgba(55,25,95,.9)';g.lineWidth=Math.max(1,R*.06);const ca=Math.cos(c.ang+1.57),sa=Math.sin(c.ang+1.57),sp=m<.42?1-m:.2;for(const q of c.chr.slice(0,12)){const a=q[0]*R*.5,b=q[1]*R*.35*sp;g.beginPath();g.moveTo(px+ca*a+Math.cos(c.ang)*b,py+sa*a+Math.sin(c.ang)*b);g.lineTo(px+ca*(a+R*.12)+Math.cos(c.ang)*b,py+sa*(a+R*.12)+Math.sin(c.ang)*b);g.stroke()}}
+   else{const nuc=(x,y,r)=>{const gr=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);gr.addColorStop(0,ap?'#5a3d6e':'#7b57b0');gr.addColorStop(1,ap?'#2a1a33':'#3b1d66');g.fillStyle=gr;blob(g,x,y,r,c.nsh,t*.3,c.no);g.fill()};
+    if(ap>.25){g.fillStyle='#2a1636';for(let i=0;i<5;i++){const a=c.no+i*1.3;dot(g,px+Math.cos(a)*R*.3*ap,py+Math.sin(a)*R*.3*ap,R*.12)}}
+    else if(split){const o=R*.42*(1+(m-.62)),ca=Math.cos(c.ang),sa=Math.sin(c.ang);nuc(px+ca*o,py+sa*o,R*.32);nuc(px-ca*o,py-sa*o,R*.32)}
+    else{nuc(px,py,R*.5);if(R>12){g.fillStyle='rgba(30,10,45,.5)';for(const q of c.chr)dot(g,px+q[0]*R*.3,py+q[1]*R*.3,q[2]*R);g.fillStyle='#1c0a2c';for(const n of c.nuc)dot(g,px+n[0]*R,py+n[1]*R,n[2]*R)}}}
+   if(d>.3||ap){const nb=Math.floor((d-.3)*12)+(ap?7:0);g.fillStyle=`rgba(${col},.75)`;g.strokeStyle=`rgba(${col.map(v=>v*.5|0)},.8)`;g.lineWidth=1;for(let i=0;i<nb;i++){const a=c.no+i*2.39,rr=R*(1.02+.04*Math.sin(t*3+i));g.beginPath();g.arc(px+Math.cos(a)*rr,py+Math.sin(a)*rr,R*(.1+.05*Math.sin(t*2.3+i)+ap*.06),0,6.283);g.fill();g.stroke()}}
+   if(d>.5&&!ap){g.strokeStyle=`rgba(60,30,30,${Math.min(.8,(d-.5)*1.6)})`;g.lineWidth=Math.max(.7,R*.025);const nc=Math.floor((d-.5)*14);for(let i=0;i<nc;i++){const a=c.no*1.7+i*1.9,l=R*(.2+(d-.5)*.8);g.beginPath();g.moveTo(px+Math.cos(a)*R,py+Math.sin(a)*R);g.lineTo(px+Math.cos(a+.25)*(R-l*.5),py+Math.sin(a+.25)*(R-l*.5));g.lineTo(px+Math.cos(a-.1)*(R-l),py+Math.sin(a-.1)*(R-l));g.stroke()}}}}
+ else{if(CHN.her2&&c.st.her2>.02){const v=c.st.her2*c.g.her2*(1-ap*.6);g.strokeStyle=pal.her2;g.globalAlpha=v*.35;g.lineWidth=R*.3;blob(g,px,py,R,c.sh,t,c.ang,el);g.stroke();g.globalAlpha=v;g.lineWidth=Math.max(1,R*.09);g.stroke()}
+  if(CHN.annex&&c.st.annex>.02&&(ap||d>.55)){g.strokeStyle=pal.annex;g.globalAlpha=c.st.annex*Math.min(1,ap*2+(d-.55)*2.5);g.lineWidth=Math.max(1,R*.14);blob(g,px,py,R*1.03,c.sh,t,c.ang,el);g.stroke()}
+  const nr=split?R*.32:R*.5;const nucF=(col,a)=>{g.fillStyle=col;g.globalAlpha=a;if(split){const o=R*.42*(1+(m-.62));dot(g,px+Math.cos(c.ang)*o,py+Math.sin(c.ang)*o,nr);dot(g,px-Math.cos(c.ang)*o,py-Math.sin(c.ang)*o,nr)}else if(ap>.25){for(let i=0;i<5;i++){const a2=c.no+i*1.3;dot(g,px+Math.cos(a2)*R*.3*ap,py+Math.sin(a2)*R*.3*ap,R*.12)}}else{blob(g,px,py,nr,c.nsh,t*.3,c.no);g.fill()}};
+  if(CHN.dapi&&c.st.dapi>.02)nucF(pal.dapi,(.6+(m>0?.35:0))*c.st.dapi);
+  if(CHN.dox&&c.dox>.03)nucF(pal.dox,Math.min(.9,c.dox*1.6));
+  if(CHN.pi&&c.st.pi>.02&&ap>.35)nucF(pal.pi,c.st.pi*Math.min(1,(ap-.35)*3));
+  g.globalAlpha=1}}
+function drawWbc(g,c,t,fl,P){const[px,py,k]=P,R=c.r*k,dead=c.state==='dead',a=dead?Math.max(0,1-c.t/3):1,pal=PAL();
+ if(!fl){g.globalAlpha=a;g.fillStyle=c.sub==='lymph'?'rgba(196,214,238,.5)':'rgba(232,212,232,.55)';g.strokeStyle='rgba(120,110,150,.7)';g.lineWidth=Math.max(.7,R*.04);blob(g,px,py,R,c.sh,t,c.ang);g.fill();g.stroke();
+  if(c.sub==='neut'&&R>8){g.fillStyle='rgba(170,120,170,.45)';for(const q of c.gr)dot(g,px+Math.cos(q[0])*q[1]*R*.85,py+Math.sin(q[0])*q[1]*R*.85,R*.04)}
+  g.fillStyle=dead?'#5a4a60':'#4a2a86';if(c.sub==='lymph'){blob(g,px+R*.06,py,R*.74,c.nsh,0,c.no);g.fill();if(R>9){g.fillStyle='rgba(20,5,40,.45)';for(const q of c.chr.slice(0,8))dot(g,px+q[0]*R*.4,py+q[1]*R*.4,q[2]*R)}}
+  else{g.strokeStyle=g.fillStyle;g.lineWidth=R*.08;g.beginPath();for(let i=0;i<c.lobes;i++){const an=c.no+(i-(c.lobes-1)/2)*1.1;const X=px+Math.cos(an)*R*.38,Y=py+Math.sin(an)*R*.38;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();for(let i=0;i<c.lobes;i++){const an=c.no+(i-(c.lobes-1)/2)*1.1;dot(g,px+Math.cos(an)*R*.38,py+Math.sin(an)*R*.38,R*.22)}}
+  g.globalAlpha=1}
+ else{g.globalAlpha=a;if(CHN.cd45&&c.st.cd45>.02){g.strokeStyle=pal.cd45;g.globalAlpha=a*c.st.cd45*.3;g.lineWidth=R*.3;blob(g,px,py,R,c.sh,t,c.ang);g.stroke();g.globalAlpha=a*c.st.cd45;g.lineWidth=Math.max(1,R*.1);g.stroke()}
+  if(CHN.dapi&&c.st.dapi>.02){g.fillStyle=pal.dapi;g.globalAlpha=a*.6*c.st.dapi;if(c.sub==='lymph'){blob(g,px,py,R*.72,c.nsh,0,c.no);g.fill()}else for(let i=0;i<c.lobes;i++){const an=c.no+(i-(c.lobes-1)/2)*1.1;dot(g,px+Math.cos(an)*R*.38,py+Math.sin(an)*R*.38,R*.22)}}
+  if(CHN.pi&&dead&&c.st.pi>.02){g.fillStyle=pal.pi;g.globalAlpha=a*c.st.pi;dot(g,px,py,R*.5)}g.globalAlpha=1}}
+function drawRbc(g,c,P,fl){if(fl)return;const[px,py,k]=P,R=c.r*k;const sq=.3+.7*Math.abs(Math.cos(c.phi));
+ g.save();g.translate(px,py);g.rotate(c.ang);g.scale(1,sq);
+ if(c.state==='lysed'){g.globalAlpha=Math.max(0,.6-c.t*.15);g.strokeStyle='rgba(200,120,120,.8)';g.lineWidth=1;g.beginPath();g.arc(0,0,R,0,6.283);g.stroke()}
+ else{const gr=g.createRadialGradient(0,0,R*.1,0,0,R);gr.addColorStop(0,'rgba(232,140,128,.45)');gr.addColorStop(.42,'rgba(222,116,104,.5)');gr.addColorStop(.85,'rgba(186,44,44,.85)');gr.addColorStop(1,'rgba(150,30,34,.9)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,6.283);g.fill()}
+ g.restore();g.globalAlpha=1}
+function fieldImage(fl){const d=fI.data;d.fill(0);const pal=PAL();let any=0;
+ for(const k of KEYS){if(fl&&CMP[k])continue;const a=S().f[k].a,col=CMP[k]?CMP[k].c:pal[k],r=parseInt(col.slice(1,3),16),gg=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5,7),16);
+  for(let i=0;i<a.length;i++){const v=a[i];if(v<.01)continue;any=1;const u=v/(v+3)*(fl?.35:.8);d[i*4]=Math.min(255,d[i*4]+r*u);d[i*4+1]=Math.min(255,d[i*4+1]+gg*u);d[i*4+2]=Math.min(255,d[i*4+2]+b*u);d[i*4+3]=Math.min(200,d[i*4+3]+255*u*.6)}}
+ if(any)fX.putImageData(fI,0,0);return any}
+function blurDraw(cv,b){if(b<.7){mx.drawImage(cv,0,0);return}const f=1/(1+b*.32),w=Math.max(8,cw*f|0),h=Math.max(8,ch*f|0);if(tmp.width!==w||tmp.height!==h){tmp.width=w;tmp.height=h}else tx.clearRect(0,0,w,h);tx.imageSmoothingEnabled=true;tx.drawImage(cv,0,0,w,h);mx.imageSmoothingEnabled=true;mx.drawImage(tmp,0,0,cw,ch)}
+function render(t){if(MOL){drawMol(t);return}const st=S(),fl=mode==='fl';
+ for(let i=0;i<5;i++){Lx[i].clearRect(0,0,cw,ch);Ln[i]=0;Lx[i].globalCompositeOperation=fl?'lighter':'source-over'}
+ mx.globalCompositeOperation='source-over';
+ if(fl){mx.fillStyle='#010202';mx.fillRect(0,0,cw,ch)}else{const g=mx.createRadialGradient(cw/2,ch/2,0,cw/2,ch/2,Math.max(cw,ch)*.6);g.addColorStop(0,'#f6eedd');g.addColorStop(.7,'#e9dcc2');g.addColorStop(1,'#cdbb98');mx.fillStyle=g;mx.fillRect(0,0,cw,ch)}
+ for(const p of st.part){const li=Math.min(4,p[2]*5|0),P=proj(p[0],p[1],p[2]);const g=Lx[li];g.fillStyle=fl?'rgba(80,120,110,.35)':'rgba(120,100,80,.35)';dot(g,P[0],P[1],p[3]*P[2]);Ln[li]++}
+ if(fieldImage(fl)){const a=proj(0,0,.5),b=proj(W,H,.5),g=Lx[2];g.save();g.imageSmoothingEnabled=true;g.globalAlpha=fl?.5:.55;g.drawImage(fC,a[0],a[1],b[0]-a[0],b[1]-a[1]);g.restore();Ln[2]++}
+ const pad=80*dpr;
+ for(const c of st.cells){const P=proj(c.x,c.y,c.z),R=c.r*P[2];if(P[0]<-R-pad||P[1]<-R-pad||P[0]>cw+R+pad||P[1]>ch+R+pad)continue;const li=Math.min(4,c.z*5|0),g=Lx[li];Ln[li]++;
+  if(c.type==='tum')drawTum(g,c,t,fl,P);else if(c.type==='wbc')drawWbc(g,c,t,fl,P);else drawRbc(g,c,P,fl)}
+ for(const d of st.debris){const P=proj(d.x,d.y,d.z),g=Lx[2];g.globalAlpha=Math.max(0,1-d.t/22);g.fillStyle=fl?PAL().annex:'rgba(190,160,170,.8)';dot(g,P[0],P[1],d.r*P[2]);g.globalAlpha=1}
+ const zc=[.1,.3,.5,.7,.9],bz=Math.sqrt(cam.zoom);mx.globalCompositeOperation=fl?'lighter':'source-over';
+ for(let i=0;i<5;i++)if(Ln[i])blurDraw(L[i],Math.min(18,Math.abs(zc[i]-focus)*20*bz)*dpr);
+ mx.globalCompositeOperation='source-over';
+ overlays(st,t,fl)}
+function overlays(st,t,fl){const g=mx,s=sc();g.lineCap='round';
+ if(st.flush){const wx=proj(st.flush/2.6*(W+500)-250,0,.5)[0];const gr=g.createLinearGradient(wx-260*dpr,0,wx,0);gr.addColorStop(0,'rgba(90,160,255,.05)');gr.addColorStop(1,'rgba(120,190,255,.45)');g.fillStyle=gr;g.fillRect(0,0,Math.max(0,wx),ch);g.fillStyle='rgba(220,240,255,.7)';for(let i=0;i<30;i++){dot(g,wx-((i*97+t*300)%(260*dpr)),(i*131)%ch,(1+i%3)*dpr)}}
+ if(ZONES){const fit=fitGrowth(st),ratio=fit.n?fit.p12/fit.n:1;for(const z of clusters(st)){const P=proj(z.x,z.y,.5),r0=z.r*s,r1=r0*Math.sqrt(Math.max(.2,ratio));g.setLineDash([6*dpr,6*dpr]);g.strokeStyle=ratio>1?'rgba(255,95,174,.9)':'rgba(92,240,138,.9)';g.lineWidth=1.5*dpr;g.beginPath();g.arc(P[0],P[1],r1,0,6.283);g.stroke();g.setLineDash([]);g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(P[0],P[1],r0,0,6.283);g.stroke();label(g,`+12 h: ${Math.round(z.n*ratio)} cells`,P[0]+r1*.72,P[1]-r1*.72,ratio>1?'#ff5fae':'#5cf08a')}}
+ if(AR){const arc=HC?'#F0E442':'#5ff0d0';let n=0,vs=0;const L2=[];for(const c of st.cells){if(c.type==='tum'||c.state!=='ok')continue;n++;const v=Math.hypot(c.vx,c.vy)*UM;vs+=v;
+   if(c.trail.length>3){g.strokeStyle=arc;g.lineWidth=(c===sel?2.2:1)*dpr;g.globalAlpha=c===sel?.95:.35;g.beginPath();for(let i=0;i<c.trail.length;i+=2){const P=proj(c.trail[i],c.trail[i+1],c.z);i?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])}const P=proj(c.x,c.y,c.z);g.lineTo(P[0],P[1]);g.stroke();g.globalAlpha=1}
+   const P=proj(c.x,c.y,c.z);L2.push([Math.hypot(P[0]-cw/2,P[1]-ch/2)-(c===sel?1e6:0)-(c.type==='wbc'?400:0),c,P,v])}
+  L2.sort((a,b)=>a[0]-b[0]);for(const[,c,P,v]of L2.slice(0,cw<700?6:12)){const R=c.r*P[2]+5*dpr,q=R*.45;g.strokeStyle=c===sel?'#fff':arc;g.lineWidth=1.3*dpr;g.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){g.moveTo(P[0]+sx*R,P[1]+sy*(R-q));g.lineTo(P[0]+sx*R,P[1]+sy*R);g.lineTo(P[0]+sx*(R-q),P[1]+sy*R)}g.stroke();
+   label(g,`${c.type==='rbc'?'RBC':c.sub==='lymph'?'LYM':'NEU'}-${String(c.id).padStart(4,'0')} ${v.toFixed(1)} µm/s`,P[0]+R+4*dpr,P[1]-R,arc)}
+  hud(g,`AR track · ${n} blood cells · mean ${(vs/Math.max(1,n)).toFixed(1)} µm/s`,12*dpr,ch-46*dpr-(fl?34*dpr:0))}
+ for(const nt of st.notes.slice(-8)){const P=proj(nt.x,nt.y,.5);g.fillStyle=nt.col.startsWith('var')?'#7a9cff':nt.col;dot(g,P[0],P[1],5*dpr);g.strokeStyle='#000';g.lineWidth=1;g.stroke();label(g,nt.who+': '+nt.text.slice(0,34)+(nt.text.length>34?'…':''),P[0]+8*dpr,P[1]+4*dpr,'#fff')}
+ if(st.tip){const P=proj(st.tip.x,st.tip.y,.9),u=st.tip.t;g.globalAlpha=Math.max(0,1-u/3);g.fillStyle='rgba(230,235,240,.25)';g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5*dpr;g.beginPath();g.moveTo(P[0]-4*dpr,P[1]-4*dpr);g.lineTo(P[0]-26*dpr,P[1]-ch);g.lineTo(P[0]+26*dpr,P[1]-ch);g.lineTo(P[0]+4*dpr,P[1]-4*dpr);g.closePath();g.fill();g.stroke();
+  for(let i=0;i<3;i++){const rr=((u*60+i*25)%75)*dpr;g.strokeStyle=st.tip.ag.col;g.globalAlpha=Math.max(0,1-rr/(75*dpr))*Math.max(0,1-u/3);g.beginPath();g.arc(P[0],P[1],rr,0,6.283);g.stroke()}g.globalAlpha=1;label(g,st.tip.ag.name+' pipetting',P[0]+14*dpr,P[1]+18*dpr,st.tip.ag.col)}
+ if(tool==='pipette'&&ptr.in){const c2=KC(pipK);g.strokeStyle=c2;g.lineWidth=1.5*dpr;g.beginPath();g.arc(ptr.x,ptr.y,10*dpr,0,6.283);g.moveTo(ptr.x-16*dpr,ptr.y);g.lineTo(ptr.x+16*dpr,ptr.y);g.moveTo(ptr.x,ptr.y-16*dpr);g.lineTo(ptr.x,ptr.y+16*dpr);g.stroke();
+  if(ptr.down){for(let i=0;i<3;i++){const rr=((t*70+i*22)%66)*dpr;g.globalAlpha=1-rr/(66*dpr);g.beginPath();g.arc(ptr.x,ptr.y,rr,0,6.283);g.stroke()}g.globalAlpha=1;label(g,`${NM(pipK)} · ${pipVol.toFixed(1)} µL`,ptr.x+14*dpr,ptr.y-14*dpr,c2)}}
+ if(sel&&sel.state!=='gone'&&st.cells.includes(sel)){const P=proj(sel.x,sel.y,sel.z),R=sel.r*P[2]*1.25+6*dpr;g.strokeStyle='#fff';g.setLineDash([4*dpr,4*dpr]);g.lineWidth=1.2*dpr;g.beginPath();g.arc(P[0],P[1],R,0,6.283);g.stroke();g.setLineDash([])}
+ const rr=Math.max(cw,ch)*.6,vg=g.createRadialGradient(cw/2,ch/2,rr*.62,cw/2,ch/2,rr);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.8,'rgba(0,0,0,.55)');vg.addColorStop(1,'rgba(0,0,0,.95)');g.fillStyle=vg;g.fillRect(0,0,cw,ch);
+ g.strokeStyle=fl?'rgba(255,255,255,.25)':'rgba(40,30,20,.35)';g.lineWidth=1;g.beginPath();g.moveTo(cw/2-12*dpr,ch/2);g.lineTo(cw/2+12*dpr,ch/2);g.moveTo(cw/2,ch/2-12*dpr);g.lineTo(cw/2,ch/2+12*dpr);g.stroke();
+ const um=cam.zoom>2.5?10:cam.zoom>1.2?20:50,bl=um/UM*s;g.fillStyle='#fff';g.fillRect(cw-bl-20*dpr,ch-22*dpr,bl,4*dpr);hud(g,um+' µm',cw-bl-20*dpr,ch-30*dpr,1);
+ hud(g,`Slide ${st.id} · ${fl?'Fluorescence':'Bright-field'} · objective ${(cam.zoom*25).toFixed(0)}× · focal plane z ${focus.toFixed(2)}`,12*dpr,22*dpr);
+ if(REC)hud(g,`● REC time-lapse ${recBoost}× · ${((performance.now()-recT0)/1000).toFixed(0)} s`,12*dpr,44*dpr,0,'#ff5a5a')}
+function label(g,s,x,y,col){g.font=`500 ${11*dpr}px "IBM Plex Mono",monospace`;const w=g.measureText(s).width;g.fillStyle='rgba(5,8,7,.72)';g.fillRect(x-3*dpr,y-11*dpr,w+6*dpr,15*dpr);g.fillStyle=col;g.fillText(s,x,y)}
+function hud(g,s,x,y,small,col){g.font=`500 ${(small?11:12)*dpr}px "IBM Plex Mono",monospace`;const w=g.measureText(s).width;g.fillStyle='rgba(5,8,7,.6)';g.fillRect(x-6*dpr,y-14*dpr,w+12*dpr,20*dpr);g.fillStyle=col||'#e6efe9';g.fillText(s,x,y)}
+function clusters(st){const G=140,m=new Map();for(const c of st.cells){if(c.type!=='tum'||c.state!=='ok')continue;const k=(c.x/G|0)+','+(c.y/G|0);if(!m.has(k))m.set(k,[]);m.get(k).push(c)}
+ const seen=new Set(),out=[];for(const k of m.keys()){if(seen.has(k))continue;const q=[k],L3=[];seen.add(k);while(q.length){const kk=q.pop();L3.push(...m.get(kk));const[a,b]=kk.split(',').map(Number);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const n=(a+i)+','+(b+j);if(m.has(n)&&!seen.has(n)){seen.add(n);q.push(n)}}}
+  if(L3.length<3)continue;let x=0,y=0;for(const c of L3){x+=c.x;y+=c.y}x/=L3.length;y/=L3.length;let r=0;for(const c of L3)r=Math.max(r,Math.hypot(c.x-x,c.y-y)+c.r);out.push({x,y,r,n:L3.length})}return out}
+
+/* ---------- 3D molecular viewer ---------- */
+const SPR={};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);const ch2=v=>clamp(Math.round(v*(1+f)),0,255);return`rgb(${ch2(n>>16)},${ch2(n>>8&255)},${ch2(n&255)})`}
+function spr(col){if(SPR[col])return SPR[col];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(23,21,2,32,32,31);gr.addColorStop(0,'#ffffff');gr.addColorStop(.2,col);gr.addColorStop(1,shade(col,-.7));g.fillStyle=gr;g.beginPath();g.arc(32,32,31,0,6.283);g.fill();return SPR[col]=c}
+const mol={yaw:.6,pitch:.25,zoom:1.3,scene:'her2',drag:0,cache:{},sig:''};
+function molConc(){const st=S();if(sel&&st.cells.includes(sel))return st.conc(sel.x,sel.y);return st.meanConc()}
+function buildScene(name,cn){const A=[],Lb=[];
+ if(name==='her2'){for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++){const x=i*6,z=j*6;if(Math.hypot(x-8,z)<6||Math.hypot(x+8,z)<6)continue;for(const s of[1,-1]){A.push({x:x+rnd(-.7,.7),y:s*11,z:z+rnd(-.7,.7),r:2.7,c:'#d8b26e'},{x,y:s*7,z,r:1.5,c:'#8f8a80'},{x:x+.7,y:s*3.4,z,r:1.4,c:'#8f8a80'})}}
+  for(const s of[-1,1]){const cx=s*8;for(let k=0;k<16;k++)A.push({x:cx+Math.cos(k*1.7)*1.7,y:-15+k*2,z:Math.sin(k*1.7)*1.7,r:1.9,c:'#5cf08a'});
+   for(const[dx,dy,dz,n]of[[s*1,19,0,14],[-s*3,27,1,14],[s*2,35,-1,14],[s*5,43,1,12]]){for(let q=0;q<n;q++){const a=rnd(6.28),b=rnd(-1,1),r=rnd(4.2);A.push({x:cx+dx+Math.cos(a)*Math.sqrt(1-b*b)*r,y:dy+b*r,z:dz+Math.sin(a)*Math.sqrt(1-b*b)*r,r:2.4,c:q%2?'#41c96f':'#86f2a8'})}}
+   for(let q=0;q<20;q++){const a=rnd(6.28),b=rnd(-1,1),r=rnd(5.5);A.push({x:cx+Math.cos(a)*Math.sqrt(1-b*b)*r,y:-25+b*r,z:Math.sin(a)*Math.sqrt(1-b*b)*r,r:2.3,c:'#2f9d5a'})}}
+  Lb.push({x:-38,y:13,z:-36,t:'Lipid bilayer'},{x:13,y:48,z:0,t:'HER2 extracellular domains'},{x:12,y:0,z:4,t:'Transmembrane helix'},{x:12,y:-31,z:0,t:'Kinase domain'})}
+ if(name==='dna'){const seq='ATGCGGATCCGTAGGCTTAGCA',cmp={A:'T',T:'A',G:'C',C:'G'},bc={A:'#ff6b6b',T:'#ffd166',G:'#4dabf7',C:'#69db7c'};let yo=0;
+  for(let i=0;i<seq.length;i++){if(cn.dox>.02&&i===13)yo+=3.4;const y=(i-seq.length/2)*3.4+yo,th=i*.598;
+   for(const s of[0,1]){const an=th+(s?2.4:0),b=s?cmp[seq[i]]:seq[i];A.push({x:Math.cos(an)*10,y,z:Math.sin(an)*10,r:2.2,c:'#ff9f43',i},{x:Math.cos(an+.25)*7.6,y:y+.6,z:Math.sin(an+.25)*7.6,r:1.8,c:'#efe6cf',i});const mid=th+(s?2.4:0);for(const f of[5.4,2.8])A.push({x:Math.cos(mid)*f,y,z:Math.sin(mid)*f,r:1.7,c:bc[b],i})}}
+  if(cn.cis>.02){const i0=9,y=(i0-seq.length/2)*3.4+1.7,an=i0*.598+.3;A.push({x:Math.cos(an)*5.8,y,z:Math.sin(an)*5.8,r:2.6,c:'#f1f3f5',i:i0},{x:Math.cos(an)*8,y:y+1.6,z:Math.sin(an)*8,r:1.2,c:'#74c0fc',i:i0},{x:Math.cos(an)*8,y:y-1.6,z:Math.sin(an)*8,r:1.2,c:'#74c0fc',i:i0});Lb.push({x:Math.cos(an)*12,y,z:Math.sin(an)*12,t:'Cisplatin GpG crosslink'});
+   const piv=y;for(const a of A)if(a.i>i0){const dy=a.y-piv,ca=Math.cos(.42),sa=Math.sin(.42),x=a.x;a.x=x*ca-dy*sa;a.y=piv+x*sa+dy*ca}}
+  if(cn.dox>.02){const y=(13-seq.length/2)*3.4+1.7;for(let u=0;u<4;u++)for(let v=0;v<3;v++)A.push({x:(u-1.5)*2.4,y,z:(v-1)*2.4,r:1.6,c:'#ff4d4d'});Lb.push({x:10,y,z:0,t:'Doxorubicin intercalated'})}
+  Lb.push({x:-12,y:-36,z:0,t:'Phosphate backbone'},{x:0,y:30,z:12,t:'Base pairs'})}
+ if(name==='tub'){for(let row=0;row<16;row++)for(let pf=0;pf<13;pf++){const an=pf/13*6.2832,y=(row-8)*4.1+pf*.95,beta=row%2;A.push({x:Math.cos(an)*12,y,z:Math.sin(an)*12,r:2.35,c:beta?'#5b8def':'#a7b1bd'});
+   if(beta&&cn.ptx>.02&&(row*13+pf)%3===0){for(let q=0;q<3;q++)A.push({x:Math.cos(an+.08*q)*9,y:y+q*.8-.8,z:Math.sin(an+.08*q)*9,r:1.05,c:'#ffd24a'})}}
+  Lb.push({x:16,y:28,z:0,t:'β-tubulin'},{x:-16,y:-30,z:0,t:'α-tubulin'});if(cn.ptx>.02)Lb.push({x:0,y:0,z:0,t:'Paclitaxel in lumen sites'})}
+ return{A,Lb}}
+function drawMol(t){const g=mx,cn=molConc(),sig=mol.scene+(cn.cis>.02?1:0)+(cn.dox>.02?1:0)+(cn.ptx>.02?1:0);if(mol.sig!==sig){mol.cache=buildScene(mol.scene,cn);mol.sig=sig}
+ const bg=g.createRadialGradient(cw/2,ch*.45,0,cw/2,ch/2,Math.max(cw,ch)*.7);bg.addColorStop(0,'#16201d');bg.addColorStop(1,'#030404');g.globalCompositeOperation='source-over';g.fillStyle=bg;g.fillRect(0,0,cw,ch);
+ if(!mol.drag)mol.yaw+=.0035;const A=mol.cache.A.slice(),Lb=mol.cache.Lb.slice();
+ if(mol.scene==='her2'){const th=cn.tras>.005?cn.tras/(cn.tras+CMP.tras.ic):0,off=th>0?(1-th)*30*(.6+.4*Math.sin(t*.8)):70;
+  if(th>0||cn.tras>0){for(const s of[1,-1]){const cx=s*8,seg=(a,b,col)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);for(let i=0;i<=n;i++){const u=i/n;A.push({x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u+off,z:s*4,r:2.2,c:col})}};const J=[cx+s*12,58];seg([cx+s*16,74],J,'#9a6bdc');seg(J,[cx+s*6,47],'#c38bff');seg(J,[cx+s*20,50],'#c38bff')}Lb.push({x:24,y:66+off,z:4,t:`Trastuzumab IgG1 · occupancy ${(th*100).toFixed(0)}%`})}
+  if(th<.5){const a=.5+.5*Math.sin(t*4);for(let q=0;q<4;q++)A.push({x:(q<2?-8:8)+rnd(-.4,.4)+(q%2?3:-3),y:-31,z:2,r:1.4,c:'#ff9f43',a:a});Lb.push({x:-14,y:-35,z:0,t:'Active phosphorylation (signalling on)'})}}
+ const cy=Math.cos(mol.yaw),sy=Math.sin(mol.yaw),cp=Math.cos(mol.pitch),sp=Math.sin(mol.pitch),S2=Math.min(cw,ch)/112*mol.zoom;
+ const pr=(a)=>{const x=a.x*cy+a.z*sy,z0=-a.x*sy+a.z*cy,y=a.y*cp-z0*sp,z=a.y*sp+z0*cp,f=240/(240+z);return[cw/2+x*S2*f,ch/2-y*S2*f,f,z]};
+ const P=A.map(a=>{const p=pr(a);return[p[0],p[1],a.r*S2*p[2],p[3],a]});P.sort((a,b)=>b[3]-a[3]);
+ for(const p of P){const R=p[2];if(R<.4)continue;g.globalAlpha=(p[4].a??1)*clamp(1.15-p[3]/120,.45,1);g.drawImage(spr(p[4].c),p[0]-R,p[1]-R,R*2,R*2)}g.globalAlpha=1;
+ for(const l of Lb){const p=pr(l);label(g,l.t,p[0]+8*dpr,p[1],'#e6efe9')}
+ hud(g,'Molecular view · drag to rotate, scroll to zoom',12*dpr,ch-16*dpr,1)}
+function molCaption(){const cn=molConc(),el=$('#molcap'),T={her2:`HER2 receptor dimer in the tumor membrane. ${cn.tras>.005?'Trastuzumab is binding domain IV and dampening kinase signalling.':'Add Trastuzumab to watch antibody docking.'}`,dna:`Nuclear DNA, 22 base pairs. ${cn.cis>.02?'Cisplatin forms an intrastrand GpG crosslink that kinks the helix. ':''}${cn.dox>.02?'Doxorubicin slides between base pairs and stalls topoisomerase II.':''}${cn.cis<=.02&&cn.dox<=.02?'Add Cisplatin or Doxorubicin to see adducts form.':''}`,tub:`A microtubule of 13 protofilaments. ${cn.ptx>.02?'Paclitaxel occupies β-tubulin sites and freezes the polymer, so mitosis stalls.':'Add Paclitaxel to see it bind.'}`};
+ el.innerHTML=`<b>${sel&&S().cells.includes(sel)?`Cell #${sel.id}`:`Slide ${S().id} average`}</b><div id="molT"></div><div class="seg">${[['her2','Membrane receptor'],['dna','DNA'],['tub','Microtubule']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${mol.scene===k}">${n}</button>`).join('')}</div>`;$('#molT').textContent=T[mol.scene]}
+$('#molcap').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mol.scene=b.dataset.m;mol.sig='';molCaption()}});
+
+/* ---------- interaction ---------- */
+const ptr={x:0,y:0,in:false,down:false,lx:0,ly:0,id:null};let pipVol=0,hapOn=false,lastBuzz=0;
+function setTool(t){tool=t;$$('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));mc.style.cursor=t==='stage'?'grab':t==='pipette'?'crosshair':'pointer'}
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)};setTool('stage');
+const pos=e=>{const r=mc.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
+function nearest(px,py){let best=null,bd=1e9;for(const c of S().cells){if(c.state==='gone')continue;const P=proj(c.x,c.y,c.z),d=Math.hypot(P[0]-px,P[1]-py)-c.r*P[2];if(d<bd){bd=d;best=c}}return bd<24*dpr?best:null}
+mc.addEventListener('pointerdown',e=>{const[x,y]=pos(e);ptr.x=x;ptr.y=y;ptr.lx=x;ptr.ly=y;ptr.down=true;ptr.id=e.pointerId;try{mc.setPointerCapture(e.pointerId)}catch(_){}
+ if(MOL){mol.drag=1;return}
+ if(tool==='pipette'){pipVol=0}else if(tool==='inspect'){sel=nearest(x,y);showCard()}else if(tool==='note'){ptr.down=false;const[wx,wy]=unproj(x,y);noteDialog(wx,wy)}else mc.style.cursor='grabbing'});
+mc.addEventListener('pointermove',e=>{const[x,y]=pos(e);ptr.in=true;cam.hx=(x/cw-.5)*2;cam.hy=(y/ch-.5)*2;
+ if(ptr.down){const dx=x-ptr.lx,dy=y-ptr.ly;ptr.lx=x;ptr.ly=y;if(MOL){mol.yaw+=dx*.008;mol.pitch=clamp(mol.pitch+dy*.006,-1.4,1.4)}else if(tool==='stage'){const res=1/(1+cam.zoom*.18);cam.tx=clamp(cam.tx-dx/sc()*res,0,W);cam.ty=clamp(cam.ty-dy/sc()*res,0,H);buzz(Math.hypot(dx,dy))}}
+ ptr.x=x;ptr.y=y});
+const up=()=>{if(ptr.down&&tool==='pipette'&&!MOL&&pipVol>0){const[wx,wy]=unproj(ptr.x,ptr.y);const st=S();if(CMP[pipK])st.begin('You',{[pipK]:1},stockC()*pipVol/40,{kind:'user',px:wx,py:wy});log('user','You',`Pipetted ${pipVol.toFixed(1)} µL of ${stockC()} µM ${NM(pipK)} onto slide ${st.id} at (${(wx*UM).toFixed(0)}, ${(wy*UM).toFixed(0)}) µm.`,{st:st.id});share('inject',{st:st.id,k:pipK,v:stockC()*pipVol*.4,x:wx,y:wy,mode:'bolus',who:'Researcher'})}ptr.down=false;mol.drag=0;if(tool==='stage')mc.style.cursor='grab'};
+mc.addEventListener('pointerup',up);mc.addEventListener('pointercancel',up);mc.addEventListener('pointerleave',()=>{ptr.in=false;cam.hx=0;cam.hy=0});
+mc.addEventListener('wheel',e=>{e.preventDefault();if(MOL){mol.zoom=clamp(mol.zoom*Math.exp(-e.deltaY*.0012),.5,3);return}setZoom(cam.zoom*Math.exp(-e.deltaY*.0012))},{passive:false});
+mc.addEventListener('dragover',e=>{e.preventDefault()});
+mc.addEventListener('drop',e=>{e.preventDefault();const k=e.dataTransfer.getData('text/plain');if(!KEYS.includes(k))return;const[x,y]=pos(e),[wx,wy]=unproj(x,y);bolus(S(),k,wx,wy,stockC()*volU(),'You',true);S().tip={x:wx,y:wy,t:0,ag:{name:'You',col:KC(k)}}});
+function buzz(v){if(!hapOn)return;const n=performance.now();if(n-lastBuzz<110)return;lastBuzz=n;const ms=Math.round(clamp(v*.6*(1+cam.zoom*.3),4,40));try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}
+ try{for(const gp of navigator.getGamepads?navigator.getGamepads():[]){const a=gp&&gp.vibrationActuator;if(a&&a.playEffect)a.playEffect('dual-rumble',{duration:ms,strongMagnitude:.2,weakMagnitude:.5})}}catch(_){}}
+function setZoom(z){cam.zoom=clamp(z,.8,5);$('#iZoom').value=cam.zoom;$('#oZoom').textContent=(cam.zoom*25).toFixed(0)+'× obj'}
+$('#iZoom').oninput=e=>setZoom(+e.target.value);setZoom(1.6);
+const setFoc=v=>{focus=clamp(v,0,1);$('#iFoc').value=focus;$('#oFoc').textContent='z '+focus.toFixed(2)};$('#iFoc').oninput=e=>setFoc(+e.target.value);setFoc(.5);
+$('#iFlowP').oninput=e=>$('#oFlowP').textContent=(+e.target.value).toFixed(1)+' µL/s';$('#oFlowP').textContent='4.0 µL/s';
+function setMode(m){mode=m;$('#mBF').setAttribute('aria-pressed',m==='bf');$('#mFL').setAttribute('aria-pressed',m==='fl');$('#chan').hidden=m!=='fl'||MOL}
+$('#mBF').onclick=()=>setMode('bf');$('#mFL').onclick=()=>setMode('fl');
+function renderChan(){const p=PAL(),n={dapi:'DAPI · DNA',her2:'FITC · HER2',cd45:'TRITC · CD45',annex:'Annexin V',pi:'PI · dead',dox:'Dox autofluor.'};$('#chan').innerHTML=Object.keys(CHN).map(k=>`<button data-c="${k}" aria-pressed="${CHN[k]}"><i style="background:${p[k]}"></i>${n[k]}</button>`).join('')}
+$('#chan').onclick=e=>{const b=e.target.closest('button');if(!b)return;CHN[b.dataset.c]=!CHN[b.dataset.c];renderChan()};renderChan();
+const tog=(id,fn)=>{$(id).onclick=()=>{const v=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',v);fn(v)}};
+tog('#bAR',v=>AR=v);tog('#bZone',v=>ZONES=v);tog('#bMol',v=>{MOL=v;$('#molcap').hidden=!v;if(v)$('#card').hidden=true;$('#chan').hidden=mode!=='fl'||v;if(v){if(sel&&sel.type==='tum'){const cn=S().conc(sel.x,sel.y);mol.scene=cn.tras>.01?'her2':cn.ptx>.02?'tub':(cn.cis>.02||cn.dox>.02)?'dna':'her2'}mol.sig='';molCaption()}});
+tog('#bPause',v=>{paused=v;$('#bPause').textContent=v?'Resume':'Pause'});
+tog('#bHC',v=>{HC=v;document.documentElement.classList.toggle('hc',v);renderChan();renderChips();SPR.length=0});
+tog('#bHap',v=>{hapOn=v;if(v&&!navigator.vibrate)out('Haptics: this browser has no vibration API. Stage drag still uses simulated resistance; gamepads with rumble are supported.');else if(v)buzz(30)});
+$('#speed').onchange=e=>speed=+e.target.value;
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,[contenteditable]'))return;const k=e.key,stp=60/cam.zoom;
+ if(k==='ArrowLeft')cam.tx-=stp;else if(k==='ArrowRight')cam.tx+=stp;else if(k==='ArrowUp')cam.ty-=stp;else if(k==='ArrowDown')cam.ty+=stp;else if(k==='+'||k==='=')setZoom(cam.zoom*1.15);else if(k==='-')setZoom(cam.zoom/1.15);else if(k==='f')setMode(mode==='bf'?'fl':'bf');else if(k==='[')setFoc(focus-.05);else if(k===']')setFoc(focus+.05);else if(k==='`'){$('#cin').focus();e.preventDefault();return}else return;
+ cam.tx=clamp(cam.tx,0,W);cam.ty=clamp(cam.ty,0,H);buzz(12);e.preventDefault()});
+$('#bFlush').onclick=()=>{S().flush=.001;log('user','You',`Manual flush of slide ${S().id}.`,{st:S().id})};
+
+/* inspection card */
+function showCard(){const el=$('#card');if(!sel){el.hidden=true;return}el.hidden=false;updCard()}
+function updCard(){if(!sel||$('#card').hidden)return;const c=sel,el=$('#card');if(c.state==='gone'||!S().cells.includes(c)){el.innerHTML='<h3>Cell left the field</h3><p style="margin:0">It died, divided away or was flushed.</p><div class="row" style="margin-top:8px"><button data-a="x">Close</button></div>';return}
+ const nm=c.type==='tum'?`Tumor cell #${c.id}`:c.type==='wbc'?(c.sub==='lymph'?`Lymphocyte #${c.id}`:`Neutrophil #${c.id}`):`Erythrocyte #${c.id}`;
+ const ph=c.state==='apop'?'Apoptosis':c.mit>0?(c.mit>.42&&c.mit<.5&&c.arr>0?'Mitotic arrest':'Mitosis'):c.cyc<.45?'G1':c.cyc<.75?'S':'G2';
+ const rows=[['State',c.type==='tum'?ph:c.state],['Diameter',(c.r*2*UM).toFixed(1)+' µm'],['Depth z',c.z.toFixed(2)],['Speed',(Math.hypot(c.vx,c.vy)*UM).toFixed(1)+' µm/s'],['Damage',Math.round(Math.min(1,c.dmg)*100)+'%']];
+ if(c.g){const top=CK.filter(k=>(c.g.res[k]||0)>.05).sort((a,b)=>c.g.res[b]-c.g.res[a]).slice(0,2);rows.push(['Genome',c.hex],['Mutations',c.g.mut],['Growth drive',c.g.drive.toFixed(2)],['HER2',(c.g.her2*100).toFixed(0)+'%'],['PD-L1',(c.g.pdl1*100).toFixed(0)+'%'],['Resistant to',top.length?top.map(k=>CMP[k].n+' '+(c.g.res[k]*100).toFixed(0)+'%').join(', '):'none'])}
+ if(c.type==='wbc')rows.push(['Tumor kills',c.kills]);
+ rows.push(['Stains',SK.filter(s=>c.st[s]>.05).map(s=>STN[s].n.replace('Anti-','').replace(' FITC','').replace(' TRITC','')).join(', ')||'none']);
+ el.innerHTML=`<h3>${esc(nm)}</h3><dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="row" style="margin-top:8px"><button data-a="mol">Molecular view</button><button data-a="note">Note here</button><button data-a="x">Close</button></div>`}
+$('#card').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x'){sel=null;$('#card').hidden=true}else if(a.dataset.a==='mol'){if(!MOL)$('#bMol').click();$('#card').hidden=true}else if(a.dataset.a==='note'&&sel)noteDialog(sel.x,sel.y)};
+
+/* modal helpers */
+function modal(html){const m=$('#modal');m.innerHTML=`<div class="modal"><div>${html}</div></div>`;m.querySelector('.modal').onclick=e=>{if(e.target.classList.contains('modal')||e.target.closest('[data-x]'))m.innerHTML=''};return m}
+function noteDialog(wx,wy){const m=modal(`<h2>Observation on slide ${S().id}</h2><p class="mut">Pinned at (${(wx*UM).toFixed(0)}, ${(wy*UM).toFixed(0)}) µm and shared with everyone on this page.</p><form class="nf" id="ndf"><input id="ndi" maxlength="240" placeholder="What do you see?" aria-label="Note text"><button class="btn">Pin note</button></form><p><button class="btn" data-x>Cancel</button></p>`);
+ const i=m.querySelector('#ndi');i.focus();m.querySelector('#ndf').onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(t)addNote({who:'You',col:'var(--dapi)',st:S().id,x:wx,y:wy,text:t},true);m.innerHTML=''}}
+
+/* ---------- time-lapse recording ---------- */
+let REC=null,recT0=0,recBoost=4,chunks=[];
+$('#bRec').onclick=()=>{if(REC){REC.stop();return}if(!mc.captureStream||!window.MediaRecorder){out('Recording is not supported in this browser.','err');$('#bRec').setAttribute('aria-pressed','false');return}
+ const types=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'],type=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+ try{REC=new MediaRecorder(mc.captureStream(30),type?{mimeType:type,videoBitsPerSecond:2500000}:{})}catch(e){out('Could not start recorder: '+e.message,'err');return}
+ chunks=[];REC.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};REC.onstop=()=>{const blob=new Blob(chunks,{type:REC.mimeType||'video/webm'}),ext=(REC.mimeType||'').includes('mp4')?'mp4':'webm',secs=((performance.now()-recT0)/1000).toFixed(0);REC=null;$('#bRec').setAttribute('aria-pressed','false');$('#bRec').textContent='Record time-lapse';
+  const u=URL.createObjectURL(blob),name=`slide-${S().id}-timelapse-${Date.now()}.${ext}`;log('user','You',`Recorded ${secs} s time-lapse at ${recBoost}× (${(blob.size/1048576).toFixed(1)} MB) of slide ${S().id}.`,{st:S().id});
+  const m=modal(`<h2>Time-lapse ready</h2><video controls src="${u}"></video><p class="mut">${secs} s real time at ${recBoost}× simulation speed, ${(blob.size/1048576).toFixed(1)} MB ${ext.toUpperCase()}.</p><div class="row"><button class="btn" id="vSave">Save video</button><button class="btn" data-x>Close</button></div>`);m.querySelector('#vSave').onclick=()=>saveFile(name,blob)};
+ REC.start(500);recT0=performance.now();$('#bRec').setAttribute('aria-pressed','true');$('#bRec').textContent='Stop recording'};
+
+/* ---------- sound ---------- */
+let AC=null,SN={},sfxT=0;
+$('#bSound').onclick=async()=>{const on=$('#bSound').getAttribute('aria-pressed')!=='true';$('#bSound').setAttribute('aria-pressed',on);
+ if(on&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const m=AC.createGain();m.gain.value=.5;m.connect(AC.destination);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;lp.Q.value=4;lp.connect(m);
+  const o1=AC.createOscillator(),o2=AC.createOscillator();o1.type='sawtooth';o2.type='triangle';o2.detune.value=7;const dg=AC.createGain();dg.gain.value=.06;o1.connect(dg);o2.connect(dg);dg.connect(lp);
+  const hum=AC.createOscillator(),hum2=AC.createOscillator(),hg=AC.createGain();hum.frequency.value=60;hum2.frequency.value=120;hg.gain.value=0;hum.connect(hg);hum2.connect(hg);hg.connect(m);
+  const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=180;bp.Q.value=1.4;const ng=AC.createGain();ng.gain.value=0;ns.connect(bp);bp.connect(ng);ng.connect(m);
+  for(const o of[o1,o2,hum,hum2,ns])o.start();SN={m,lp,o1,o2,hg,ng,bp}}catch(e){out('Audio could not start: '+e.message,'err')}}
+ if(AC){try{on?await AC.resume():await AC.suspend()}catch(e){}}};
+function soundTick(){if(!AC||AC.state!=='running')return;const a=S().act,z=(cam.zoom-.8)/4.2,n=AC.currentTime;
+ SN.o1.frequency.setTargetAtTime(48+a*90,n,.4);SN.o2.frequency.setTargetAtTime(72+a*140,n,.4);SN.lp.frequency.setTargetAtTime(220+a*1400,n,.3);SN.hg.gain.setTargetAtTime(.015+z*.11,n,.3);SN.ng.gain.setTargetAtTime(z*.09*(.3+a),n,.3);SN.bp.frequency.setTargetAtTime(120+a*500,n,.3)}
+function sfx(kind){if(!AC||AC.state!=='running')return;const n=AC.currentTime;if(n-sfxT<.07)return;sfxT=n;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=kind==='div'?880+Math.random()*300:140;g.gain.value=0;g.gain.setTargetAtTime(kind==='div'?.04*(1+cam.zoom*.2):.08,n,.01);g.gain.setTargetAtTime(0,n+.06,.08);if(kind==='apop')o.frequency.setTargetAtTime(60,n,.15);o.connect(g);g.connect(SN.m);o.start(n);o.stop(n+.5)}
+
+/* ---------- dashboard charts ---------- */
+const cs=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function chart(svg,series,o={}){const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;const pl=w<300?26:34,pr=6,pt=6,pb=14;let mn=o.min,mxv=o.max;
+ if(mn==null||mxv==null){let a=Infinity,b=-Infinity;for(const s of series)for(const v of s.v)if(v!=null&&isFinite(v)){a=Math.min(a,v);b=Math.max(b,v)}if(!isFinite(a)){a=0;b=1}if(mn==null)mn=Math.min(0,a);if(mxv==null)mxv=b*1.12}if(mxv-mn<1e-6)mxv=mn+1;
+ const n=Math.max(2,o.n||Math.max(...series.map(s=>s.v.length))),X=i=>pl+i/(n-1)*(w-pl-pr),Y=v=>pt+(1-(v-mn)/(mxv-mn))*(h-pt-pb),lc='var(--ln)',mc2='var(--mut)';
+ let s=`<g font-family="IBM Plex Mono,monospace" font-size="10" style="fill:${mc2}">`;for(const f of[0,.5,1]){const v=mn+(mxv-mn)*f,y=Y(v);s+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" style="stroke:${lc}" stroke-width="1"/><text x="${pl-4}" y="${y+3}" text-anchor="end">${v>=100?Math.round(v):v.toFixed(v<10?1:0)}</text>`}s+='</g>';
+ if(o.band){const B=o.band;let d='';B.forEach((p,i)=>{d+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[2]).toFixed(1)});for(let i=B.length-1;i>=0;i--)d+='L'+X(B[i][0]).toFixed(1)+','+Y(B[i][1]).toFixed(1);s+=`<path d="${d}Z" style="fill:${o.bandC}" opacity=".16"/>`}
+ if(o.vline!=null)s+=`<line x1="${X(o.vline)}" x2="${X(o.vline)}" y1="${pt}" y2="${h-pb}" style="stroke:${mc2}" stroke-dasharray="3 3"/><text x="${X(o.vline)+4}" y="${pt+9}" font-size="10" style="fill:${mc2}" font-family="IBM Plex Mono,monospace">now</text>`;
+ for(const se of series){let d='',st=0;se.v.forEach((v,i)=>{if(v==null||!isFinite(v)){st=0;return}d+=(st?'L':'M')+X(i+(se.off||0)).toFixed(1)+','+Y(v).toFixed(1);st=1});s+=`<path d="${d}" fill="none" style="stroke:${se.c}" stroke-width="${HC?3:2}" stroke-linejoin="round" ${se.dash?'stroke-dasharray="5 4"':''} opacity="${se.op||1}"/>`;
+  const li=se.v.length-1;if(li>=0&&se.v[li]!=null&&!se.noDot)s+=`<circle cx="${X(li+(se.off||0))}" cy="${Y(se.v[li])}" r="3" style="fill:${se.c}"/>`}
+ svg.innerHTML=s;svg._m={X,n,pl,pr,w,series}}
+function fitGrowth(st){const h=st.hist.slice(-24).filter(p=>p.tum>0);const n=st.count('tum');if(h.length<6)return{r:0,sd:0,n,K:CAP,p12:n,lo:n,hi:n};
+ const xs=h.map(p=>(p.t-h[0].t)*20/60),ys=h.map(p=>Math.log(p.tum)),m=xs.length,mx2=xs.reduce((a,b)=>a+b)/m,my=ys.reduce((a,b)=>a+b)/m;let sxy=0,sxx=0;for(let i=0;i<m;i++){sxy+=(xs[i]-mx2)*(ys[i]-my);sxx+=(xs[i]-mx2)**2}
+ const r=sxx?sxy/sxx:0;let se=0;for(let i=0;i<m;i++)se+=(ys[i]-my-r*(xs[i]-mx2))**2;const sd=sxx?Math.sqrt(se/Math.max(1,m-2)/sxx):0;const K=CAP*clamp(st.fac.glu*1.15,.2,1);
+ const L=(rr,t)=>n<=0?0:rr>=0?K/(1+((K-n)/n)*Math.exp(-rr*t)):n*Math.exp(rr*t);return{r,sd,n,K,L,p12:L(r,12),lo:L(r-1.28*sd,12),hi:L(r+1.28*sd,12)}}
+let pinsrc={};
+function drawCharts(){const st=S(),h=st.hist.slice(-120),c={am:'var(--amb)',mu:'var(--mut)',g:'var(--gfp)',m:'var(--mag)',d:'var(--dapi)',r:'var(--red)'};
+ chart($('#cMut'),[{v:h.map(p=>p.mut),c:c.am},{v:h.map(p=>p.res),c:c.mu,dash:1,noDot:1}],{min:0});
+ const effK=CK.filter(k=>h.some(p=>p.ck&&p.ck[k]>.01));
+ chart($('#cEff'),[{v:h.map(p=>p.eff),c:c.g},...effK.map(k=>({v:h.map(p=>p.ck?p.ck[k]*20:null),c:CMP[k].c,op:.7,noDot:1,dash:1}))],{min:0,max:100});
+ $('#lgEff').innerHTML=`<span><i style="background:var(--gfp)"></i>efficiency %</span>`+effK.map(k=>`<span><i style="background:${CMP[k].c}"></i>${esc(CMP[k].n)} µM ×20</span>`).join('');
+ chart($('#cPop'),[{v:h.map(p=>p.tum),c:c.m},{v:h.map(p=>p.wbc),c:c.d},{v:h.map(p=>p.rbc/10),c:c.r}],{min:0});
+ const f=fitGrowth(st),past=st.hist.slice(-72).map(p=>p.tum),np=past.length;const proj2=[],band=[];if(f.L){for(let i=0;i<=72;i++){const t=i*10/60;proj2.push(f.L(f.r,t));band.push([np-1+i,f.L(f.r-1.28*f.sd,t),f.L(f.r+1.28*f.sd,t)])}}
+ chart($('#cPred'),[{v:past,c:c.m},{v:proj2,c:c.m,dash:1,off:np-1,op:.8}],{min:0,n:np+72,band:band.length?band:null,bandC:c.m,vline:np-1});
+ const last=h[h.length-1]||{},prev=h[Math.max(0,h.length-13)]||last;const dlt=(a,b,u='')=>{const d=a-b;return Math.abs(d)<.05?'':` <em>${d>0?'+':''}${d.toFixed(1)}${u}</em>`};
+ $('#vMut').innerHTML=(last.mut||0).toFixed(1)+'%'+dlt(last.mut||0,prev.mut||0);$('#vEff').innerHTML=effK.length?(last.eff||0).toFixed(0)+'%':'no drug';$('#vPop').innerHTML=(last.tum||0)+' tumor'+dlt(last.tum||0,prev.tum||0);
+ $('#vPred').textContent=f.n?`${Math.round(f.p12)} (${Math.round(Math.min(f.lo,f.hi))}–${Math.round(Math.max(f.lo,f.hi))})`:'0';
+ $('#predTxt').textContent=f.n?`Growth rate ${(f.r*100).toFixed(1)}% per hour, carrying capacity ${Math.round(f.K)} cells at current glucose.`:'No live tumor cells.';
+ pinsrc={mut:{label:'Mutation rate',u:'%',v:h.map(p=>p.mut)},eff:{label:'Reaction efficiency',u:'%',v:h.map(p=>p.eff)},pop:{label:'Tumor cells',u:'',v:h.map(p=>p.tum)},pred:{label:'Tumor cells (obs + proj.)',u:'',v:past.concat(proj2.slice(1))}}}
+$$('.fig').forEach(fg=>{fg.onclick=e=>{const svg=fg.querySelector('svg'),m=svg._m,src=pinsrc[fg.dataset.c];if(!m||!src)return;const r=svg.getBoundingClientRect(),i=clamp(Math.round((e.clientX-r.left-m.pl)/(m.w-m.pl-m.pr)*(m.n-1)),0,src.v.length-1),v=src.v[i];if(v==null)return;
+ const p={label:src.label,val:(+v).toFixed(1)+src.u,st:S().id,sim:clockStr(simT-(src.v.length-1-i)*.5),sp:src.v.slice(Math.max(0,i-30),i+1).map(x=>+(+x).toFixed(2)),who:'You'};addPin(p,true)}});
+
+/* ---------- comparison clipboard ---------- */
+let PINS=[];try{const s=localStorage.getItem('onco.pins.v1');if(s)PINS=JSON.parse(s).slice(-30)}catch(e){}
+const savePins=()=>{try{localStorage.setItem('onco.pins.v1',JSON.stringify(PINS))}catch(e){}};
+function addPin(p,sh){const b=$('#board');p.id=Math.random().toString(36).slice(2);p.x=16+(PINS.length*206)%Math.max(220,b.clientWidth-200);p.y=16+Math.floor(PINS.length*206/Math.max(220,b.clientWidth-200))*120%200;PINS.push(p);if(PINS.length>30)PINS.shift();savePins();renderPins();if(sh)share('pin',p);log(sh?'user':'peer',p.who||'You',`Pinned ${p.label} = ${p.val} (slide ${p.st}, ${p.sim}) to the clipboard.`,{st:p.st})}
+function spark(v){if(!v||v.length<2)return'';const a=Math.min(...v),b=Math.max(...v)||1,d=v.map((x,i)=>`${i?'L':'M'}${(i/(v.length-1)*180).toFixed(1)},${(32-(x-a)/((b-a)||1)*28).toFixed(1)}`).join('');return`<svg viewBox="0 0 180 34" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`}
+function renderPins(){const b=$('#board');b.querySelectorAll('.pin').forEach(x=>x.remove());$('#bEmpty').hidden=PINS.length>0;
+ for(const p of PINS){const d=document.createElement('div');d.className='pin';d.style.left=p.x+'px';d.style.top=p.y+'px';d.dataset.id=p.id;d.innerHTML=`<header><span>${esc(p.label)}</span><button aria-label="Remove pin" data-rm>×</button></header><b>${esc(p.val)}</b><span class="mut">Slide ${esc(p.st)} · ${esc(p.sim)} · ${esc(p.who||'You')}</span><div style="color:var(--mag)">${spark(p.sp)}</div>`;b.append(d)}}
+$('#board').addEventListener('pointerdown',e=>{const pin=e.target.closest('.pin');if(!pin)return;if(e.target.closest('[data-rm]')){PINS=PINS.filter(p=>p.id!==pin.dataset.id);savePins();renderPins();return}if(!e.target.closest('header'))return;
+ const p=PINS.find(q=>q.id===pin.dataset.id),sx=e.clientX-p.x,sy=e.clientY-p.y,bw=$('#board').clientWidth,bh=$('#board').clientHeight;pin.setPointerCapture(e.pointerId);
+ const mv=ev=>{p.x=clamp(ev.clientX-sx,0,bw-190);p.y=clamp(ev.clientY-sy,0,bh-60);pin.style.left=p.x+'px';pin.style.top=p.y+'px'};const en=()=>{pin.removeEventListener('pointermove',mv);pin.removeEventListener('pointerup',en);savePins()};pin.addEventListener('pointermove',mv);pin.addEventListener('pointerup',en)});
+$('#bClr').onclick=()=>{PINS=[];savePins();renderPins()};
+
+/* ---------- briefing ---------- */
+function briefLines(){const st=S(),R=LOG.filter(e=>e.data&&e.data.res&&e.data.F),L4=[];const f=st.fac,fit=fitGrowth(st);
+ if(!R.length)L4.push('No experiments have finished yet. The agents begin screening within seconds, and you can pipette a compound onto any slide to start your own.');
+ else{const best=R.reduce((a,b)=>b.data.res.score>a.data.res.score?b:a),bn=R.filter(e=>e.data.res.mode==='bench').length;
+  L4.push(`${R.length} experiments are on record: ${bn} run on a live slide and ${R.length-bn} fast computer screens.`);
+  L4.push(`The most selective formula so far is ${best.data.F.code} (${mixStr(best.data.F.mix)}), tested by ${best.who} on slide ${best.st}. It removed about ${Math.round(best.data.res.kill)}% of cancer cells while harming about ${Math.round(best.data.res.hemo)}% of red cells and ${Math.round(best.data.res.wbcl)}% of white cells.`);
+  const by={};for(const e of R)for(const k in e.data.F.mix)if(CMP[k]){(by[k]=by[k]||[]).push(e.data.res.kill)}const ranked=Object.entries(by).filter(([,v])=>v.length>1).map(([k,v])=>[k,v.reduce((a,b)=>a+b)/v.length]).sort((a,b)=>b[1]-a[1]);
+  if(ranked.length>1)L4.push(`On average, formulas that include ${CMP[ranked[0][0]].n} killed the most cancer cells (${ranked[0][1].toFixed(0)}%). Formulas with ${CMP[ranked[ranked.length-1][0]].n} killed the fewest (${ranked[ranked.length-1][1].toFixed(0)}%).`)}
+ const T=st.cells.filter(c=>c.type==='tum'&&c.state==='ok');if(T.length){let tk=null,tv=0;for(const k of CK){const fr=T.filter(c=>(c.g.res[k]||0)>.2).length/T.length;if(fr>tv){tv=fr;tk=k}}
+  L4.push(tk&&tv>.05?`On slide ${st.id}, about ${Math.round(tv*100)}% of cancer cells now carry resistance to ${CMP[tk].n}. Repeated exposure selects these cells, so the drug works less well over time.`:`On slide ${st.id}, almost no cancer cells carry drug resistance yet.`)}
+ L4.push(`Current conditions on slide ${st.id} ${f.div>envFac(st.p.env).div*1.05?'speed up':f.div<envFac(st.p.env).div*.95?'slow down':'keep normal'} tumor growth and set immune activity to ${Math.round(f.imm*100)}% of its best.${st.env.ph<6.9?' The acidic fluid holds back immune cells.':''}${st.env.temp>40.3?' The high temperature stresses cancer cells and helps cisplatin.':''}`);
+ if(fit.n)L4.push(`If nothing changes, slide ${st.id} should hold about ${Math.round(fit.p12)} cancer cells in 12 hours (now ${fit.n}).`);
+ return L4}
+function renderBrief(){const el=$('#brief');if(el.dataset.claude==='1')return;el.innerHTML='';for(const l of briefLines()){const p=document.createElement('p');p.textContent=l;el.append(p)}}
+$('#bBrief').onclick=async()=>{const el=$('#brief');el.dataset.claude='1';el.innerHTML='<p class="mut">Claude is reading the research log…</p>';
+ const R=LOG.filter(e=>e.data&&e.data.res).slice(-30).map(e=>`${e.who} ${e.data.F.code} ${mixStr(e.data.F.mix)} @${e.data.F.dose}µM slide ${e.st}: kill ${e.data.res.kill}%, hemolysis ${e.data.res.hemo}%, WBC loss ${e.data.res.wbcl}%, score ${e.data.res.score} (${e.data.res.mode})`).join('\n');
+ try{const r=await SAMPLE(`Write a plain-language briefing (4 to 6 short sentences, no jargon, no lists) for a non-scientist about this SIMULATED cancer-cell lab session. Say what was tried, what worked best and why it matters, and one caution. State clearly it is a simulation. Data:\n${briefLines().join('\n')}\nRecent experiments:\n${R}`,{onText:({text})=>{el.textContent=text}});el.innerHTML='';for(const para of String(r.text).split(/\n+/)){if(!para.trim())continue;const p=document.createElement('p');p.textContent=para;el.append(p)}const b=document.createElement('button');b.className='btn';b.textContent='Back to live briefing';b.onclick=()=>{el.dataset.claude='';renderBrief()};el.append(b)}
+ catch(e){el.dataset.claude='';out('Claude briefing failed: '+(e&&e.message||e&&e.code||'error'),'err');renderBrief()}};
+
+/* ---------- command console ---------- */
+const HELP=`Commands (slides: A, B, C, A,B or all; default is the active slide)
+  inject <compound|stain> <µM> [slides]   uniform dose, e.g. inject cisplatin 8 all
+  bolus <compound|stain> <µM> [slides]    local drop at each slide's view centre
+  stain <dapi|her2|cd45|annexin|pi> [slides]
+  set <ph|temp|glucose|o2|flow> <value> [slides]
+  assay <key:w,key:w@dose> [slides]        e.g. assay cis:.6,ptx:.4@6 all
+  seed <tumor|wbc|rbc> <n> [slides]
+  flush [slides]       status [slides]
+  mode bf|fl   focus <0-1>   zoom <0.8-5>   agents on|off
+  find <text>  record   clear   help
+Keys: arrows pan, + - zoom, [ ] focus, f fluorescence, \` console`;
+const cons=$('#cons');function out(s,cls){const sp=document.createElement('span');if(cls)sp.className=cls;sp.textContent=s+'\n';cons.append(sp);while(cons.childNodes.length>200)cons.firstChild.remove();cons.scrollTop=cons.scrollHeight}
+const CH2=[];let chi=0;
+function slides(s){if(!s)return[S()];if(s.toLowerCase()==='all')return ST;return s.toUpperCase().split(/[,+]/).map(x=>ST.find(t=>t.id===x)).filter(Boolean)}
+function runCmd(line){const raw=line.trim();if(!raw)return;out('› '+raw,'cmd');CH2.push(raw);chi=CH2.length;const a=raw.split(/\s+/),c=a[0].toLowerCase(),key=a[1]&&AL[a[1].toLowerCase()];
+ switch(c){
+ case'help':out(HELP);break;
+ case'inject':case'bolus':{const v=parseFloat(a[2]);if(!key||!(v>0)||v>500)return out(`Usage: ${c} <compound|stain> <µM 0-500> [slides]`,'err');const ss=slides(a[3]);if(!ss.length)return out('Unknown slide list.','err');
+  for(const s of ss){if(c==='inject')uniform(s,key,v,'You (console)',true);else bolus(s,key,s===S()?cam.x:W/2,s===S()?cam.y:H/2,v*40,'You (console)',true)}out(`${c==='inject'?'Injected':'Dropped'} ${v} µM ${NM(key)} on ${ss.map(s=>s.id).join(', ')} at once.`);break}
+ case'stain':{if(!key||!STN[key])return out('Usage: stain <dapi|her2|cd45|annexin|pi> [slides]','err');const ss=slides(a[2]);for(const s of ss)uniform(s,key,1.5,'You (console)',true);out(`Applied ${NM(key)} to ${ss.map(s=>s.id).join(', ')}. Switch to fluorescence to see it.`);break}
+ case'set':{const P={ph:['ph',6,8],temp:['temp',33,43],temperature:['temp',33,43],glucose:['glu',0,25],glu:['glu',0,25],o2:['o2',1,21],oxygen:['o2',1,21],flow:['flow',0,40]}[String(a[1]).toLowerCase()],v=parseFloat(a[2]);if(!P||!isFinite(v))return out('Usage: set <ph|temp|glucose|o2|flow> <value> [slides]','err');const ss=slides(a[3]);for(const s of ss)s.env[P[0]]=clamp(v,P[1],P[2]);syncCal();log('user','You (console)',`Set ${P[0]} = ${clamp(v,P[1],P[2])} on ${ss.map(s=>s.id).join(', ')}.`,{});out('Done.');break}
+ case'assay':{const m=/^([a-z0-9:.,\-]+)@([\d.]+)$/i.exec(a[1]||'');if(!m)return out('Usage: assay cis:.6,ptx:.4@6 [slides]','err');const F={mix:{},dose:+m[2]};for(const part of m[1].split(',')){const[k,w]=part.split(':');const kk=AL[k.toLowerCase()];if(kk&&CMP[kk])F.mix[kk]=+w||1}if(!Object.keys(F.mix).length)return out('No valid compounds.','err');norm(F);F.code='US-'+String(++FN).padStart(3,'0');
+  for(const s of slides(a[2])){const r=assay(F,s);log('user','You (console)',`In-silico assay on slide ${s.id}: ${F.code} ${mixStr(F.mix)} @ ${F.dose} µM. Kill ${r.kill}%, hemolysis ${r.hemo}%, leukocyte loss ${r.wbcl}%. Score ${r.score}.`,{st:s.id,F,res:r});out(`Slide ${s.id}: kill ${r.kill}%  hemolysis ${r.hemo}%  WBC loss ${r.wbcl}%  growth ×${r.growth}  score ${r.score}`)}break}
+ case'seed':{const t={tumor:'tum',tum:'tum',wbc:'wbc',rbc:'rbc'}[String(a[1]).toLowerCase()],n=clamp(parseInt(a[2])||5,1,60);if(!t)return out('Usage: seed <tumor|wbc|rbc> <n> [slides]','err');const ss=slides(a[3]);for(const s of ss)for(let i=0;i<n;i++){const c2=mk(t,s===S()?cam.x+rnd(-150,150):rnd(W),s===S()?cam.y+rnd(-150,150):rnd(H),t==='tum'?{g:genome(s.p)}:{});c2.st.dapi=1;s.cells.push(c2)}out(`Seeded ${n} ${a[1]} on ${ss.map(s=>s.id).join(', ')}.`);log('user','You (console)',`Seeded ${n} ${a[1]} cells on ${ss.map(s=>s.id).join(', ')}.`,{});break}
+ case'flush':{const ss=slides(a[1]);for(const s of ss)s.flush=.001;log('user','You (console)',`Flushed ${ss.map(s=>s.id).join(', ')}.`,{});out('Flushing.');break}
+ case'status':for(const s of slides(a[1]||'all')){const f2=fitGrowth(s);out(`Slide ${s.id}: tumor ${s.count('tum')}, WBC ${s.count('wbc')}, RBC ${s.count('rbc')}, pH ${s.env.ph}, ${s.env.temp} °C, mutation ${s.mutR.toFixed(1)}%, +12 h ≈ ${Math.round(f2.p12)}${s.exp?', experiment live':''}`)}break;
+ case'mode':setMode(String(a[1]).toLowerCase().startsWith('f')?'fl':'bf');out('Mode '+mode);break;
+ case'focus':setFoc(parseFloat(a[1])||.5);out('Focus z '+focus.toFixed(2));break;
+ case'zoom':setZoom(parseFloat(a[1])||1.6);out('Zoom '+cam.zoom.toFixed(2));break;
+ case'agents':$('#agBench').checked=String(a[1]).toLowerCase()!=='off';out('Agents on bench: '+$('#agBench').checked);break;
+ case'find':$('#q').value=a.slice(1).join(' ');logDirty=1;out(`${logMatches().length} log records match.`);break;
+ case'record':$('#bRec').click();break;
+ case'clear':cons.textContent='';break;
+ default:out(`Unknown command "${c}". Type help.`,'err')}}
+$('#cform').onsubmit=e=>{e.preventDefault();runCmd($('#cin').value);$('#cin').value=''};
+$('#cin').onkeydown=e=>{if(e.key==='ArrowUp'&&chi>0){chi--;$('#cin').value=CH2[chi];e.preventDefault()}else if(e.key==='ArrowDown'){chi=Math.min(CH2.length,chi+1);$('#cin').value=CH2[chi]||'';e.preventDefault()}};
+
+/* ---------- main loop ---------- */
+let paused=false,speed=1,last=performance.now(),frame=0;
+function loop(now){const rdt=Math.min(.05,(now-last)/1000);last=now;frame++;
+ if(!paused){const sdt=rdt*speed*(REC?recBoost:1);simT+=sdt;const n=Math.ceil(sdt/.05);for(const st of ST)for(let i=0;i<n;i++)st.step(sdt/n);agentTick(rdt*speed)}
+ const k=Math.min(1,rdt*6/(1+cam.zoom*.35));cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;const sway=Math.sin(now/2300)*.15;cam.mx+=(cam.hx+sway-cam.mx)*Math.min(1,rdt*3);cam.my+=(cam.hy+Math.cos(now/2900)*.12-cam.my)*Math.min(1,rdt*3);
+ if(ptr.down&&tool==='pipette'&&!MOL&&!paused){const fr=+$('#iFlowP').value*rdt;pipVol+=fr;const[wx,wy]=unproj(ptr.x,ptr.y);S().f[pipK].splat(wx,wy,stockC()*fr*.4,55)}
+ if(VIS)try{render(now/1000)}catch(e){if(!window._re){window._re=1;out('Render error: '+e.message,'err')}}
+ if(frame%10===0){$('#clock').textContent=`Day ${Math.floor(simT*20/1440)} · ${clockStr().slice(-5)}`;renderLog();updCard();soundTick();if(MOL&&frame%30===0){const t=$('#molT');if(t)molCaption()}}
+ if(frame%15===0)thumbs();
+ if(frame%30===0){drawCharts();renderComp();renderFx()}
+ if(frame%120===0)renderBrief();
+ requestAnimationFrame(loop)}
+
+syncCal();renderNotes();renderAgents();renderPeers();renderPins();renderComp();
+out('Console ready. Type help for commands, or press ` from anywhere.');
+log('system','Lab',restored?`Restored ${restored} research records from earlier sessions. Three slides loaded.`:'Three slides loaded: HER2+ breast carcinoma (A), KRAS-driven colorectal (B), hypoxic glioblastoma (C). DAPI pre-stained.',{});
+requestAnimationFrame(loop);
+
+/* bridge: inbound commands from the OncoMatrix workspace */
+window.addEventListener('message',e=>{if(!EMB||e.source!==window.parent)return;if(ORG!=='*'&&e.origin!==ORG)return;const m=e.data;if(!m||typeof m!=='object')return;
+ if(m.type==='oncolab:ping'){bridgeOut('oncolab:ready',{slides:ST.map(s=>({id:s.id,name:s.p.name}))})}
+ else if(m.type==='oncolab:visible'){VIS=!!m.v}
+ else if(m.type==='oncolab:command'&&typeof m.cmd==='string'){runCmd(m.cmd.slice(0,200))}
+ else if(m.type==='oncolab:slide'){const i=ST.findIndex(s=>s.id===m.id);if(i>=0)$$('.stab')[i].click()}
+ else if(m.type==='oncolab:formula'&&m.mix&&typeof m.mix==='object'){const F={mix:{},dose:clamp(+m.dose||6,.5,40)};for(const k in m.mix)if(CK.includes(k)&&+m.mix[k]>0)F.mix[k]=+m.mix[k];if(!Object.keys(F.mix).length){out('Workspace formula had no compounds with a lab analog.','err');return}
+  norm(F);F.code=String(m.code||('OM-'+String(++FN).padStart(3,'0'))).slice(0,16);const label=String(m.label||F.code).slice(0,120);
+  const i=ST.findIndex(s=>s.id===m.slide);if(i>=0&&i!==cur)$$('.stab')[i].click();const st=S();
+  log('user','OncoMatrix workspace',`Received ${F.code} (${label}) as lab analogs ${mixStr(F.mix)} @ ${F.dose} µM${m.unmapped&&m.unmapped.length?'. No lab analog for: '+String(m.unmapped.join(', ')).slice(0,200):''}.`,{st:st.id,F});
+  for(const s2 of ST){const r=assay(F,s2);log('user','OncoMatrix workspace',`In-silico assay on slide ${s2.id}: ${F.code} kill ${r.kill}%, hemolysis ${r.hemo}%, leukocyte loss ${r.wbcl}%. Score ${r.score}.`,{st:s2.id,F,res:r})}
+  if(!st.exp&&!st.flush)bench(AGENTS[0],st,F);else{QUEUE.unshift(F);out(`Slide ${st.id} is busy; ${F.code} queued for Dr. Vega.`)}}
+});
+if(EMB){const ro2=new ResizeObserver(()=>bridgeOut('oncolab:height',{h:document.documentElement.scrollHeight}));ro2.observe(document.body);bridgeOut('oncolab:ready',{slides:ST.map(s=>({id:s.id,name:s.p.name})),compounds:CK.map(k=>({key:k,name:CMP[k].n,cls:CMP[k].cls}))})}
+}
+</script>
+</body></html>

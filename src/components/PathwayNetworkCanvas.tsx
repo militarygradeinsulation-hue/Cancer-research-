@@ -132,7 +132,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
             </div>
           </div>
 
-          <div className="relative w-full overflow-x-auto border border-slate-100 rounded-lg bg-[#FAFBFD]">
+          <div className="relative w-full overflow-x-auto border border-slate-100 rounded-lg bg-slate-50">
             <svg
               viewBox="0 0 800 400"
               className="w-full h-auto min-w-[640px] cursor-crosshair select-none"
@@ -150,7 +150,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
                   <path
                     d="M 40 0 L 0 0 0 40"
                     fill="none"
-                    stroke="#E2E8F0"
+                    stroke="#27302d"
                     strokeWidth="0.6"
                   />
                 </pattern>
@@ -237,7 +237,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
                         cy={node.y}
                         r={outerR + 7}
                         fill="none"
-                        stroke="#0284C7"
+                        stroke="#5cf08a"
                         strokeWidth="1.5"
                         strokeDasharray="3 3"
                       />
@@ -247,7 +247,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
                       cx={node.x}
                       cy={node.y}
                       r={outerR}
-                      fill="#FFFFFF"
+                      fill="#141918"
                       stroke={ringStroke}
                       strokeWidth={isSelected ? 2.6 : 1.8}
                     />
@@ -373,7 +373,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
                     key={level}
                     points={ringPts}
                     fill="none"
-                    stroke="#E2E8F0"
+                    stroke="#27302d"
                     strokeWidth="1"
                   />
                 );
@@ -390,7 +390,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
                       y1={radarCy}
                       x2={outer.x}
                       y2={outer.y}
-                      stroke="#E2E8F0"
+                      stroke="#27302d"
                       strokeWidth="1"
                     />
                     <text
@@ -411,7 +411,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
               <polygon
                 points={baselinePolygon}
                 fill="rgba(148, 163, 184, 0.16)"
-                stroke="#64748B"
+                stroke="#93a29b"
                 strokeWidth="1.6"
                 strokeDasharray="4 3"
               />
@@ -420,7 +420,7 @@ export const PathwayNetworkCanvas: React.FC<PathwayNetworkCanvasProps> = ({
               <polygon
                 points={residualPolygon}
                 fill="rgba(2, 132, 199, 0.22)"
-                stroke="#0284C7"
+                stroke="#5cf08a"
                 strokeWidth="2"
               />
             </svg>

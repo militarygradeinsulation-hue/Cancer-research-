@@ -386,7 +386,7 @@ export const CollaborativeLabTools: React.FC<CollaborativeLabToolsProps> = ({
         </div>
 
         {/* Interactive Dark Keyboard Terminal Console */}
-        <div className="bg-[#070C15] border border-slate-800 rounded-lg p-3.5 space-y-2.5 text-xs font-mono">
+        <div className="dk bg-[#070C15] border border-slate-800 rounded-lg p-3.5 space-y-2.5 text-xs font-mono">
           <div className="max-h-28 overflow-y-auto space-y-1 text-slate-300">
             {consoleLog.map((line, i) => (
               <div

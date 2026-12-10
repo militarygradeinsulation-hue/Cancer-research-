@@ -164,7 +164,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                   y1={padT}
                   x2={x}
                   y2={padT + plotH}
-                  stroke="#F1F5F9"
+                  stroke="#1f2624"
                   strokeWidth="1"
                 />
                 <text
@@ -228,7 +228,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
               <path
                 d={buildPath((i) => yForVol(pts[i].untreatedControlCm3))}
                 fill="none"
-                stroke="#94A3B8"
+                stroke="#75837c"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -256,7 +256,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
               <path
                 d={buildPath((i) => yForVol(pts[i].totalVolumeCm3))}
                 fill="none"
-                stroke="#0284C7"
+                stroke="#5cf08a"
                 strokeWidth="2.5"
               />
             </>
@@ -273,7 +273,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                       y1={y}
                       x2={padL + plotW}
                       y2={y}
-                      stroke="#E2E8F0"
+                      stroke="#27302d"
                       strokeWidth="1"
                     />
                     <text
@@ -291,7 +291,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
               <path
                 d={buildPath((i) => yForPct(pts[i].kaplanMeierPfsPct))}
                 fill="none"
-                stroke="#0284C7"
+                stroke="#5cf08a"
                 strokeWidth="2.5"
               />
               {basePts && (
@@ -353,7 +353,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                     y={padT + plotH - 6}
                     width={6}
                     height={6}
-                    fill="#0284C7"
+                    fill="#5cf08a"
                     opacity={0.45}
                   />
                 ) : null
@@ -363,7 +363,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                 <path
                   d={buildPath((i) => yForTox(basePts[i].systemicToxicityGrade), basePts)}
                   fill="none"
-                  stroke="#64748B"
+                  stroke="#93a29b"
                   strokeWidth="1.6"
                   strokeDasharray="6 3"
                 />
@@ -385,7 +385,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
               y1={padT}
               x2={xForDay(activePoint.day)}
               y2={padT + plotH}
-              stroke="#0F172A"
+              stroke="#e5ebe7"
               strokeWidth="1"
               strokeDasharray="2 2"
             />
