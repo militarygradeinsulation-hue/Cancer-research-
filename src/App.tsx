@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ResearchCommandCenter } from "./components/ResearchCommandCenter";
 import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboard";
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
 
         {/* Zone 2: 5 concise single-line navigation text links */}
         <nav className="order-3 md:order-none w-full md:w-auto flex items-center gap-4 overflow-x-auto min-w-0 text-sm font-medium text-slate-600">
+          <a href="#research-hive" className="text-sky-700 font-semibold whitespace-nowrap shrink-0">Research Hive</a>
           <a
             href="#evidence-map"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -64,6 +66,7 @@ export default function App() {
 
       {/* MAIN PUBLISHED ONCOLOGY EVIDENCE WORKSPACE */}
       <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-8">
+        <ResearchCommandCenter />
         <OncologyEvidenceDashboard externalScanTrigger={scanTrigger} />
       </main>
 
