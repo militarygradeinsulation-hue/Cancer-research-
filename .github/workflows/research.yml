@@ -1,14 +1,6 @@
-name: Autonomous oncology evidence cycle
+name: Manual oncology evidence cycle
 on:
-  schedule:
-    - cron: '17 */6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/research.yml'
-      - 'scripts/run-research.ts'
-      - 'src/research/hive.ts'
 permissions:
   contents: write
 concurrency:
