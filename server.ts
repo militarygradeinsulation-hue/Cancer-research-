@@ -36,10 +36,34 @@ function getGenAIClient(): GoogleGenAI | null {
   });
 }
 
+// GEMINI_MODEL (optional) is tried first; the rest cover AI Studio and public API keys.
 const CANDIDATE_MODELS = [
+  ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
   "gemini-4-hydrogen",
   "gemini-3.5-flash-lite",
-] as const;
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+];
+
+// Local model through Ollama (free, runs on your computer). Used when no Gemini key is set.
+const OLLAMA_URL = (process.env.OLLAMA_URL || "http://127.0.0.1:11434").replace(/\/$/, "");
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || "llama3.1";
+async function ollamaChat(prompt: string): Promise<string | null> {
+  if (process.env.OLLAMA_DISABLED === "1") return null;
+  try {
+    const r = await fetch(`${OLLAMA_URL}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: OLLAMA_MODEL, stream: false, format: "json", options: { temperature: 0.3 }, messages: [{ role: "user", content: prompt }] }),
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!r.ok) return null;
+    const d = (await r.json()) as { message?: { content?: string } };
+    return d.message?.content ?? null;
+  } catch {
+    return null;
+  }
+}
 
 async function generateWithFallback(
   ai: GoogleGenAI,
@@ -1039,13 +1063,15 @@ Each reviewer must challenge another reviewer's conclusion and explicitly state 
   // 8. Autonomous Multi-Agent Science Collective & Polymathic Discovery Cycle
   //    Extracts live external records (ClinicalTrials.gov v2 + NCBI PubMed + MyGene/Open Targets)
   //    and executes adversarial 5-specialist + 3-polymathic deliberation to synthesize calibrated constructs.
+  app.get("/api/science/health", async (_req: Request, res: Response) => {
+    let ollama = false;
+    try { ollama = (await fetch(`${OLLAMA_URL}/api/tags`, { signal: AbortSignal.timeout(2000) })).ok; } catch { ollama = false; }
+    res.json({ gemini: !!getGenAIClient(), ollama, ollamaModel: OLLAMA_MODEL });
+  });
+
   // Science Chat: Gemini answers grounded in the live collective state the browser sends.
   app.post("/api/science/chat", async (req: Request, res: Response) => {
     const ai = getGenAIClient();
-    if (!ai) {
-      res.status(503).json({ error: "GEMINI_API_KEY is not configured on this server." });
-      return;
-    }
     const message = String(req.body?.message || "").slice(0, 2000);
     const context = String(req.body?.context || "").slice(0, 12000);
     const ruleAnswer = String(req.body?.ruleAnswer || "").slice(0, 4000);
@@ -1057,24 +1083,24 @@ Each reviewer must challenge another reviewer's conclusion and explicitly state 
     const system = `You are the Science Chat of OncoMatrix, an in-silico cancer research system. Answer ONLY from the CONTEXT (live registry, champion regimens, engine validation, agents and cancers) and general scientific knowledge clearly marked as such. Never claim clinical efficacy; results are simulations, and the engine's validation credibility is stated in the context. If the user asks to test, try, compare or run something, fill "experiment" using only agent ids and cancer ids listed in the context. Use b="champion" to test against the current champion, b="untreated" for no treatment. Endpoint is one of score, pfs, burden, cr, tox, res. Reply in plain, direct language.
 Return JSON: {"text": string, "experiment": null | {"cancerId": string, "a": string[], "b": string[] | "champion" | "untreated", "strategy": "MTD_CONTINUOUS"|"METRONOMIC_FRACTIONATED"|"ADAPTIVE_GATENBY"|"SEQUENTIAL_EVOLUTIONARY_TRAP"|null, "endpoint": string}}`;
     const convo = history.map((h) => `${h.role === "user" ? "User" : "Assistant"}: ${String(h.text).slice(0, 600)}`).join("\n");
-    try {
-      const out = await generateWithFallback(ai, (model) => ({
-        model,
-        contents: `${system}\n\nCONTEXT:\n${context}\n\nRULE-BASED LOOKUP FOR THIS MESSAGE (data, may help):\n${ruleAnswer}\n\nRECENT CONVERSATION:\n${convo}\n\nUser: ${message}`,
-        config: {
-          responseMimeType: "application/json",
-          ...(model !== "gemini-3.5-flash-lite"
-            ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
-            : {}),
-        },
-      }));
-      const raw = String(out.text || "").trim();
+    const prompt = `${system}\n\nCONTEXT:\n${context}\n\nRULE-BASED LOOKUP FOR THIS MESSAGE (data, may help):\n${ruleAnswer}\n\nRECENT CONVERSATION:\n${convo}\n\nUser: ${message}`;
+    const send = (raw: string, model: string) => {
       let parsed: { text?: string; experiment?: unknown } = {};
-      try { parsed = JSON.parse(raw); } catch { parsed = { text: raw }; }
-      res.json({ text: String(parsed.text || "").slice(0, 6000), experiment: parsed.experiment ?? null, model: "gemini" });
-    } catch (err) {
-      res.status(502).json({ error: sanitizeModelError(err, "Science Chat") });
+      try { parsed = JSON.parse(raw.trim().replace(/^```(?:json)?|```$/g, "")); } catch { parsed = { text: raw }; }
+      res.json({ text: String(parsed.text || "").slice(0, 6000), experiment: parsed.experiment ?? null, model });
+    };
+    let geminiError = "";
+    if (ai) {
+      try {
+        const out = await generateWithFallback(ai, (model) => ({ model, contents: prompt, config: { responseMimeType: "application/json", ...(model !== "gemini-3.5-flash-lite" ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}) } }));
+        return send(String(out.text || ""), "gemini");
+      } catch (err) {
+        geminiError = sanitizeModelError(err, "Science Chat");
+      }
     }
+    const local = await ollamaChat(prompt);
+    if (local) return send(local, `ollama:${OLLAMA_MODEL}`);
+    res.status(503).json({ error: ai ? `Gemini failed (${geminiError}) and no local Ollama model answered at ${OLLAMA_URL}.` : `No GEMINI_API_KEY set and no Ollama model answered at ${OLLAMA_URL}. See LOCAL.md.` });
   });
 
   app.post("/api/autonomous/cycle", async (req: Request, res: Response) => {

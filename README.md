@@ -1,5 +1,7 @@
 # OncoMatrix — cancer research workspace
 
+**Run locally:** see [LOCAL.md](LOCAL.md). Windows: double-click `start-local.bat`. macOS/Linux: `./start-local.sh`. The Science Chat uses Gemini (`GEMINI_API_KEY`) or a free local Ollama model, and falls back to rules with neither.
+
 ## Lovable-compatible frontend
 The Vite/React app builds with `bun install --frozen-lockfile` and `bun run build`; output is `dist/`. Development: `bun run dev`. This frontend requires no API keys, database, paid AI calls, or server processes. Existing source-linked evidence, visualizations, regulatory timeline, filters and review panel remain available. Live scans are initiated by the user and query ClinicalTrials.gov plus Europe PMC for PubMed-indexed articles. Network errors are explicit. Matching an article to a trial identifier does not validate clinical outcomes.
 

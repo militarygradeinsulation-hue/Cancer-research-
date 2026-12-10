@@ -69,7 +69,7 @@ export function ScienceChat() {
         if (!ok) { if (res.status === 402 || res.status === 404 || res.status === 429 || res.status === 502 || res.status === 503 || !(res.headers.get("content-type") || "").includes("json")) modelUp = false; throw new Error("model unavailable"); }
         modelUp = true;
         const d = (await res.json()) as { text?: string; experiment?: Parameters<typeof runModelExperiment>[1] | null };
-        if (d.text) push({ role: "system", text: d.text + "\n— Gemini, grounded in live system data" });
+        if (d.text) push({ role: "system", text: d.text + `\n— ${String((d as { model?: string }).model || "AI").startsWith("ollama") ? "Local model (" + String((d as { model?: string }).model).slice(7) + ")" : "Gemini"}, grounded in live system data` });
         if (d.experiment) r = runModelExperiment(rt.col, d.experiment, text);
         else if (d.text) return setMode("gemini");
       } catch { /* fall back to rule-based */ }
@@ -113,7 +113,7 @@ export function ScienceChat() {
       <div>
         <div className="flex items-center gap-2 text-xs font-semibold text-sky-600"><MessageSquare size={15} /> Science chat</div>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">Ask the collective, or hand it an experiment</h2>
-        <p className="text-sm text-slate-600 mt-1 max-w-3xl">Answers come from the live registry, frontier, validation results and the engine's drug and tumor data. Experiment requests become preregistered paired trials and go through the same red-team battery as the teams' own ideas. When the OncoMatrix server is running with a Gemini key, Gemini answers using that live data and can launch experiments; otherwise a rule-based assistant answers. <span className="font-mono text-xs text-slate-500">Mode: {mode === "gemini" ? "Gemini" : mode === "rules" ? "rule-based (no AI server on this host)" : "detecting"}</span></p>
+        <p className="text-sm text-slate-600 mt-1 max-w-3xl">Answers come from the live registry, frontier, validation results and the engine's drug and tumor data. Experiment requests become preregistered paired trials and go through the same red-team battery as the teams' own ideas. When the OncoMatrix server runs with a Gemini key or a local Ollama model, the AI answers from that live data and can launch experiments; otherwise a rule-based assistant answers. <span className="font-mono text-xs text-slate-500">Mode: {mode === "gemini" ? "AI model" : mode === "rules" ? "rule-based (no AI server on this host)" : "detecting"}</span></p>
       </div>
       <div className="bg-white border border-slate-200 rounded-xl flex flex-col h-[34rem]">
         <div ref={listRef} className="flex-1 overflow-auto p-4 space-y-3" role="log" aria-live="polite">

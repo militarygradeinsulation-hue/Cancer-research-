@@ -13,7 +13,8 @@
     "dev:server": "tsx server.ts",
     "test": "tsx --test tests/*.test.ts",
     "research": "tsx scripts/run-research.ts",
-    "science": "tsx scripts/run-science.ts"
+    "science": "tsx scripts/run-science.ts",
+    "local": "tsx server.ts"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",
