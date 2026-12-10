@@ -1,0 +1,38 @@
+name: Autonomous oncology evidence cycle
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research.yml'
+      - 'scripts/run-research.ts'
+      - 'src/research/hive.ts'
+permissions:
+  contents: write
+concurrency:
+  group: oncomatrix-research-main
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run research
+      - name: Persist evidence ledger
+        run: |
+          git config user.name "oncomatrix-research[bot]"
+          git config user.email "oncomatrix-research[bot]@users.noreply.github.com"
+          git add public/research/latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh autonomous evidence ledger"
+          git pull --rebase origin main
+          git push origin HEAD:main
