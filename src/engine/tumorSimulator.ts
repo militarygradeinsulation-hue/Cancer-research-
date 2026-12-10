@@ -300,8 +300,10 @@ export function runOncologySimulation(
   cancer: CancerTypeProfile,
   selectedAgents: TherapeuticAgent[],
   patient: PatientDigitalTwin,
-  strategy: DosingStrategy
+  strategy: DosingStrategy,
+  options?: { cohortSize?: number; fastScreening?: boolean }
 ): SimulationSummary {
+  const fastScreening = Boolean(options?.fastScreening);
   const personalizedRegimen = buildPersonalizedRegimen(
     selectedAgents,
     patient,
@@ -396,7 +398,8 @@ export function runOncologySimulation(
   function simulateSinglePatient(
     pkMultiplier: number,
     growthJitter: number,
-    initResistantFrac: number
+    initResistantFrac: number,
+    recordSeries = true
   ) {
     const dt = 1.0; // 1 day step over 365 days
     const Kmax = 950.0; // Carrying capacity cm³
@@ -484,7 +487,7 @@ export function runOncologySimulation(
         doseIntensity = cycleDay < 10 ? 1.0 : cycleDay < 18 ? 0.92 : 0.15;
       }
 
-      if (day % 5 === 0 || day === 365) {
+      if (recordSeries && (day % 5 === 0 || day === 365)) {
         series.push({
           day,
           vs: Vs,
@@ -567,9 +570,9 @@ export function runOncologySimulation(
 
   // Primary deterministic twin simulation
   const baseInitR = Math.min(0.02, 4e-4 * (1 + patient.priorLinesOfTherapy * 1.6));
-  const primary = simulateSinglePatient(1.0, 1.0, baseInitR);
+  const primary = simulateSinglePatient(1.0, 1.0, baseInitR, !fastScreening);
 
-  // 200-Cohort Monte Carlo Stochastic Simulation
+  // Monte Carlo Stochastic Simulation
   const seedStr = `${cancer.id}-${selectedAgents.map((a) => a.id).join(",")}-${strategy}-${Math.round(
     patient.initialTumorVolumeCm3 * 10
   )}-${patient.egfrMlMin}-${patient.tmbMutPerMb}`;
@@ -580,11 +583,13 @@ export function runOncologySimulation(
   }
   const rng = createRng(seedHash);
 
-  const COHORT_N = 160;
+  const COHORT_N = options?.cohortSize ?? (fastScreening ? 20 : 160);
   let eradicatedCount = 0;
   let responseCount = 0;
   const pfsDaysList: number[] = [];
-  const cohortVolumesByStep: number[][] = primary.series.map(() => []);
+  const cohortVolumesByStep: number[][] = fastScreening
+    ? []
+    : primary.series.map(() => []);
 
   for (let c = 0; c < COHORT_N; c++) {
     // Box-Muller normal variates
@@ -597,42 +602,46 @@ export function runOncologySimulation(
     const growthMult = Math.max(0.65, Math.min(1.45, 1 + z2 * 0.16));
     const initR = baseInitR * Math.pow(10, (rng() - 0.5) * 1.4);
 
-    const run = simulateSinglePatient(pkMult, growthMult, initR);
+    const run = simulateSinglePatient(pkMult, growthMult, initR, !fastScreening);
     // Account for severe toxicity dropout (CTCAE Grade >= 3.8 forces regimen halt)
     const viableEradication = run.eradicated && run.peakTox < 3.85;
     if (viableEradication) eradicatedCount++;
     if (run.objectiveResponse && run.peakTox < 3.95) responseCount++;
     pfsDaysList.push(run.progressedDay);
 
-    for (let s = 0; s < run.series.length; s++) {
-      cohortVolumesByStep[s].push(run.series[s].vtot);
+    if (!fastScreening) {
+      for (let s = 0; s < run.series.length; s++) {
+        cohortVolumesByStep[s].push(run.series[s].vtot);
+      }
     }
   }
 
   pfsDaysList.sort((a, b) => a - b);
   const medianPfsDays = pfsDaysList[Math.floor(COHORT_N / 2)] || 365;
 
-  const trajectory: TimePointMetrics[] = primary.series.map((pt, idx) => {
-    const vols = cohortVolumesByStep[idx].slice().sort((a, b) => a - b);
-    const p10 = vols[Math.floor(COHORT_N * 0.1)] ?? pt.vtot;
-    const p90 = vols[Math.floor(COHORT_N * 0.9)] ?? pt.vtot;
-    const survivingCount = pfsDaysList.filter((d) => d >= pt.day).length;
-    const kmPct = Number(((survivingCount / COHORT_N) * 100).toFixed(1));
+  const trajectory: TimePointMetrics[] = fastScreening
+    ? []
+    : primary.series.map((pt, idx) => {
+        const vols = cohortVolumesByStep[idx].slice().sort((a, b) => a - b);
+        const p10 = vols[Math.floor(COHORT_N * 0.1)] ?? pt.vtot;
+        const p90 = vols[Math.floor(COHORT_N * 0.9)] ?? pt.vtot;
+        const survivingCount = pfsDaysList.filter((d) => d >= pt.day).length;
+        const kmPct = Number(((survivingCount / COHORT_N) * 100).toFixed(1));
 
-    return {
-      day: pt.day,
-      sensitiveVolumeCm3: Number(pt.vs.toFixed(4)),
-      resistantVolumeCm3: Number(pt.vr.toFixed(4)),
-      totalVolumeCm3: Number(pt.vtot.toFixed(4)),
-      untreatedControlCm3: Number(pt.vctrl.toFixed(2)),
-      p10VolumeCm3: Number(p10.toFixed(4)),
-      p90VolumeCm3: Number(p90.toFixed(4)),
-      immuneEffectorIndex: Number((pt.imm * 100).toFixed(1)),
-      systemicToxicityGrade: Number(pt.tox.toFixed(2)),
-      dosingActive: pt.active,
-      kaplanMeierPfsPct: kmPct,
-    };
-  });
+        return {
+          day: pt.day,
+          sensitiveVolumeCm3: Number(pt.vs.toFixed(4)),
+          resistantVolumeCm3: Number(pt.vr.toFixed(4)),
+          totalVolumeCm3: Number(pt.vtot.toFixed(4)),
+          untreatedControlCm3: Number(pt.vctrl.toFixed(2)),
+          p10VolumeCm3: Number(p10.toFixed(4)),
+          p90VolumeCm3: Number(p90.toFixed(4)),
+          immuneEffectorIndex: Number((pt.imm * 100).toFixed(1)),
+          systemicToxicityGrade: Number(pt.tox.toFixed(2)),
+          dosingActive: pt.active,
+          kaplanMeierPfsPct: kmPct,
+        };
+      });
 
   const V0 = patient.initialTumorVolumeCm3;
   const volumeReductionPct = Number(
@@ -716,7 +725,9 @@ export function solveOptimalRegimen(
     for (const candidate of pool) {
       if (chosen.some((c) => c.id === candidate.id)) continue;
       const trialCombo = [...chosen, candidate];
-      const sim = runOncologySimulation(cancer, trialCombo, patient, strategy);
+      const sim = runOncologySimulation(cancer, trialCombo, patient, strategy, {
+        fastScreening: true,
+      });
 
       const toxPenalty = sim.peakToxicityGrade > 2.35 ? (sim.peakToxicityGrade - 2.35) * 45 : 0;
       const objective =
@@ -857,7 +868,9 @@ export function runAutomatedFormulaTournament(
     parents?: [string, string]
   ): AutomatedFormulaCandidate => {
     evalCount++;
-    const sim = runOncologySimulation(cancer, combo, patient, strat);
+    const sim = runOncologySimulation(cancer, combo, patient, strat, {
+      fastScreening: true,
+    });
     const preventionPct = computePreventionAndDurabilityIndex(cancer, combo, sim);
     const utility = scoreFormulaUtility(sim, preventionPct);
 
@@ -896,7 +909,9 @@ export function runAutomatedFormulaTournament(
         if (picked.some((p) => p.id === cand.id)) continue;
         evalCount++;
         const combo = [...picked, cand];
-        const sim = runOncologySimulation(cancer, combo, patient, strat);
+        const sim = runOncologySimulation(cancer, combo, patient, strat, {
+          fastScreening: true,
+        });
         const prev = computePreventionAndDurabilityIndex(cancer, combo, sim);
         const util = scoreFormulaUtility(sim, prev);
         if (util > bestScore) {

@@ -231,12 +231,12 @@ export const OncologyEvidenceDashboard: React.FC<
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 space-y-2.5">
-              <h1
-                className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
+              <h2
+                className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900"
                 style={{ textWrap: "balance" }}
               >
-                Quantitative Oncology Evidence Synthesis, Adversarial Peer Review & Regulatory Tracker
-              </h1>
+                03. Published Oncology Evidence Observatory, Empirical Rankings & Regulatory Tracker
+              </h2>
               <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
                 Ranks oncology therapeutics strictly by published empirical survival and confirmatory trial evidence rather than promotional claims. Source links and uncertainty notes support independent review. Five disciplinary perspectives and a cross-disciplinary checklist help identify assumptions to examine. Rankings are research heuristics, not treatment recommendations.
               </p>
