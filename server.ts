@@ -26,6 +26,9 @@ function getGenAIClient(): GoogleGenAI {
   });
 }
 
+// Model name is configurable; confirm it is a model your Gemini API key can call.
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+
 async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 12000): Promise<globalThis.Response> {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
@@ -443,7 +446,7 @@ Identify potential subclonal bypass pathways and propose an optimized temporal s
 Keep the tone empirical, quantitative, and clearly framed as preclinical/computational systems research.`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
+        model: GEMINI_MODEL,
         contents: prompt,
         config: {
           thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
@@ -502,7 +505,7 @@ Calibrate realistic quantitative scores (0 to 100) based on biophysical plausibi
 rtkRas, pi3kMtor, ddrCellCycle, apoptosis, immuneTme, angiogenesis, metabolismFerroptosis, epigenetics, cscWntNotch, nfkbInflammation.`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
+        model: GEMINI_MODEL,
         contents: prompt,
         config: {
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
@@ -753,6 +756,15 @@ rtkRas, pi3kMtor, ddrCellCycle, apoptosis, immuneTme, angiogenesis, metabolismFe
       const ai = getGenAIClient();
       const { drugName, indication, trialSummary, endpoint, effectSize, uncertainty } =
         req.body as Record<string, string>;
+      // Grounding: reviewers may cite only records supplied by the caller (e.g. triangulation output).
+      const rawEvidence = Array.isArray((req.body as { evidence?: unknown }).evidence)
+        ? ((req.body as { evidence: Array<Record<string, unknown>> }).evidence)
+        : [];
+      const evidence = rawEvidence
+        .filter((e) => typeof e.id === "string" && typeof e.title === "string")
+        .slice(0, 40)
+        .map((e) => ({ id: String(e.id).slice(0, 80), title: String(e.title).slice(0, 300), url: typeof e.url === "string" ? e.url : "" }));
+      const allowedIds = new Set(evidence.map((e) => e.id));
 
       if (!drugName) {
         res.status(400).json({ error: "Drug name is required for panel review." });
@@ -777,10 +789,13 @@ Return a structured JSON review from 6 distinct academic viewpoints:
 5. Biostatistics
 6. Cross-Discipline Methods (Ecology, Game Theory, or Control Theory — classify its concept maturity strictly as Established, Emerging, or Speculative).
 
-Each reviewer must challenge another reviewer's conclusion and explicitly state the underlying assumption being challenged. Summarize where the panel agrees and where they disagree.`;
+Each reviewer must challenge another reviewer's conclusion and explicitly state the underlying assumption being challenged. Summarize where the panel agrees and where they disagree.
+
+Evidence records you may cite (cite ONLY these ids, in citedIds; if none support a statement, say the evidence is insufficient):
+${evidence.length ? evidence.map((e) => `- [${e.id}] ${e.title}`).join("\n") : "- (none supplied: every reviewer must state that no retrieved evidence was provided)"}`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
+        model: GEMINI_MODEL,
         contents: prompt,
         config: {
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
@@ -807,6 +822,7 @@ Each reviewer must challenge another reviewer's conclusion and explicitly state 
                     challengedDiscipline: { type: Type.STRING },
                     namedAssumptionChallenged: { type: Type.STRING },
                     crossDisciplineLabel: { type: Type.STRING },
+                    citedIds: { type: Type.ARRAY, items: { type: Type.STRING } },
                   },
                   required: [
                     "discipline",
@@ -827,9 +843,22 @@ Each reviewer must challenge another reviewer's conclusion and explicitly state 
         },
       });
 
-      const parsed = JSON.parse((response.text || "{}").trim());
+      const parsed = JSON.parse((response.text || "{}").trim()) as {
+        reviewers?: Array<Record<string, unknown> & { citedIds?: unknown }>;
+      } & Record<string, unknown>;
+      // Strip any citation the model invented; flag reviewers left without grounded support.
+      const reviewers = (parsed.reviewers || []).map((r) => {
+        const cited = Array.isArray(r.citedIds) ? r.citedIds.map(String) : [];
+        const valid = cited.filter((id) => allowedIds.has(id));
+        return { ...r, citedIds: valid, droppedCitations: cited.length - valid.length, grounded: valid.length > 0 };
+      });
       res.json({
-        review: parsed,
+        review: { ...parsed, reviewers },
+        grounding: {
+          suppliedRecords: evidence.length,
+          groundedReviewers: reviewers.filter((r) => r.grounded).length,
+          droppedCitations: reviewers.reduce((n, r) => n + r.droppedCitations, 0),
+        },
         generatedAt: new Date().toISOString(),
       });
     } catch (err) {

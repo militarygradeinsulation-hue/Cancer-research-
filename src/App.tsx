@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ResearchCommandCenter } from "./components/ResearchCommandCenter";
 import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboard";
+import { TriangulationPanel } from "./components/TriangulationPanel";
 
 export default function App() {
   const [scanTrigger, setScanTrigger] = useState<number>(0);
@@ -20,6 +21,7 @@ export default function App() {
         {/* Zone 2: 5 concise single-line navigation text links */}
         <nav className="order-3 md:order-none w-full md:w-auto flex items-center gap-4 overflow-x-auto min-w-0 text-sm font-medium text-slate-600">
           <a href="#research-hive" className="text-sky-700 font-semibold whitespace-nowrap shrink-0">Research Hive</a>
+          <a href="#triangulation" className="text-sky-700 font-semibold whitespace-nowrap shrink-0">Triangulation</a>
           <a
             href="#evidence-map"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -67,6 +69,7 @@ export default function App() {
       {/* MAIN PUBLISHED ONCOLOGY EVIDENCE WORKSPACE */}
       <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-8">
         <ResearchCommandCenter />
+        <TriangulationPanel />
         <OncologyEvidenceDashboard externalScanTrigger={scanTrigger} />
       </main>
 
@@ -80,7 +83,7 @@ export default function App() {
             This dashboard synthesizes published peer-reviewed clinical trial metrics, ClinicalTrials.gov registry records, and FDA / EMA regulatory actions with explicit confidence intervals and methodological uncertainty notes. It is strictly for academic evidence evaluation and does not provide medical, treatment, or dosing advice.
           </p>
           <div className="font-mono text-[11px] text-slate-400 whitespace-nowrap shrink-0">
-            ClinicalTrials.gov v2 · NCBI PubMed · FDA / EMA EPAR
+            ClinicalTrials.gov v2 · Europe PMC · openFDA · Open Targets
           </div>
         </div>
         <div className="max-w-[1400px] mx-auto mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
