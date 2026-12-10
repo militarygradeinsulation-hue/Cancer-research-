@@ -3,6 +3,7 @@ import { SimulationSummary } from "../types/oncology";
 
 interface OutcomeTrajectoryChartProps {
   simulation: SimulationSummary;
+  baselineSimulation?: SimulationSummary | null;
   cancerName: string;
 }
 
@@ -10,6 +11,7 @@ type ChartMode = "VOLUME_KINETICS" | "SURVIVAL_IMMUNE" | "TOXICITY_PULSE";
 
 export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
   simulation,
+  baselineSimulation,
   cancerName,
 }) => {
   const [mode, setMode] = useState<ChartMode>("VOLUME_KINETICS");
@@ -17,6 +19,7 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   const pts = simulation.trajectory;
+  const basePts = baselineSimulation?.trajectory || null;
   const width = 760;
   const height = 290;
   const padL = 58;
@@ -60,8 +63,8 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
     return padT + plotH - norm * plotH;
   };
 
-  const buildPath = (getY: (idx: number) => number) =>
-    pts
+  const buildPath = (getY: (idx: number) => number, sourcePts = pts) =>
+    sourcePts
       .map((p, idx) => `${idx === 0 ? "M" : "L"} ${xForDay(p.day).toFixed(1)} ${getY(idx).toFixed(1)}`)
       .join(" ");
 
@@ -239,6 +242,16 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                 strokeDasharray="3 3"
               />
 
+              {basePts && (
+                <path
+                  d={buildPath((i) => yForVol(basePts[i].totalVolumeCm3), basePts)}
+                  fill="none"
+                  stroke="#D97706"
+                  strokeWidth="1.8"
+                  strokeDasharray="6 3"
+                />
+              )}
+
               {/* Total Treated Tumor Burden Curve */}
               <path
                 d={buildPath((i) => yForVol(pts[i].totalVolumeCm3))}
@@ -281,6 +294,15 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                 stroke="#0284C7"
                 strokeWidth="2.5"
               />
+              {basePts && (
+                <path
+                  d={buildPath((i) => yForPct(basePts[i].kaplanMeierPfsPct), basePts)}
+                  fill="none"
+                  stroke="#D97706"
+                  strokeWidth="1.7"
+                  strokeDasharray="6 3"
+                />
+              )}
               {/* Immune Effector Activation Curve */}
               <path
                 d={buildPath((i) => yForPct(pts[i].immuneEffectorIndex))}
@@ -337,6 +359,15 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
                 ) : null
               )}
 
+              {basePts && (
+                <path
+                  d={buildPath((i) => yForTox(basePts[i].systemicToxicityGrade), basePts)}
+                  fill="none"
+                  stroke="#64748B"
+                  strokeWidth="1.6"
+                  strokeDasharray="6 3"
+                />
+              )}
               {/* CTCAE Toxicity Curve */}
               <path
                 d={buildPath((i) => yForTox(pts[i].systemicToxicityGrade))}
@@ -396,11 +427,17 @@ export const OutcomeTrajectoryChart: React.FC<OutcomeTrajectoryChartProps> = ({
 
         <div className="text-slate-500">
           {mode === "VOLUME_KINETICS" &&
-            "Solid cyan: Treated twin (shaded P10–P90 cohort) · Dashed rose: Resistant subclone · Dashed slate: Untreated"}
+            `Solid cyan: Treated twin · Dashed rose: Resistant subclone · Dashed slate: Untreated${
+              basePts ? " · Dashed amber: Pinned baseline" : ""
+            }`}
           {mode === "SURVIVAL_IMMUNE" &&
-            "Solid cyan: Kaplan-Meier PFS % · Dashed emerald: CD8+ Immune Effector Index"}
+            `Solid cyan: Kaplan-Meier PFS % · Dashed emerald: CD8+ Immune Index${
+              basePts ? " · Dashed amber: Pinned PFS" : ""
+            }`}
           {mode === "TOXICITY_PULSE" &&
-            "Solid amber: Systemic CTCAE Toxicity Grade · Bottom ticks: Active dosing days"}
+            `Solid amber: Systemic CTCAE Grade · Bottom ticks: Active dosing days${
+              basePts ? " · Dashed slate: Pinned baseline" : ""
+            }`}
         </div>
       </div>
     </div>
