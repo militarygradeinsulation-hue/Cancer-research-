@@ -80,6 +80,10 @@ export default function App() {
             ClinicalTrials.gov v2 · NCBI PubMed · FDA / EMA EPAR
           </div>
         </div>
+        <div className="max-w-[1400px] mx-auto mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+          Built by <strong className="font-semibold text-slate-800">The Architect</strong>{" "}
+          <a href="https://aetheris.technology" target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-700 hover:underline">Aetheris Technology</a>
+        </div>
       </footer>
     </div>
   );
