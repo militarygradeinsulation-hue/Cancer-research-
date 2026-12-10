@@ -5,6 +5,10 @@ import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboar
 import { LiveLabSection } from "./components/LiveLabSection";
 import { ScienceCollectiveSection } from "./components/ScienceCollectiveSection";
 import { ScienceChat } from "./components/ScienceChat";
+import { ThreeOncologyViewport } from "./components/ThreeOncologyViewport";
+import { AiDiscoveryStudio } from "./components/AiDiscoveryStudio";
+import { MediaAndWorldsStudio } from "./components/MediaAndWorldsStudio";
+import { ClinicalTrialCentersMap } from "./components/ClinicalTrialCentersMap";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -52,11 +56,40 @@ class WorkspaceErrorBoundary extends React.Component<
 
 export default function App() {
   const [scanTrigger, setScanTrigger] = useState<number>(0);
+  const [videoSeed, setVideoSeed] = useState<
+    { nonce: number; imageDataUrl: string; prompt: string } | undefined
+  >(undefined);
+  const [externalChatPrompt, setExternalChatPrompt] = useState<
+    | { nonce: number; text: string; groundingMode?: "none" | "search" | "maps" }
+    | undefined
+  >(undefined);
+
+  const handleSnapshotToVideo = (imageDataUrl: string, prompt: string) => {
+    setVideoSeed({
+      nonce: Date.now(),
+      imageDataUrl,
+      prompt,
+    });
+    document
+      .getElementById("media-worlds-studio")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleSelectCenterForChat = (centerName: string, address: string) => {
+    setExternalChatPrompt({
+      nonce: Date.now(),
+      text: `Summarize active phase II/III oncology clinical trials, targeted therapies, and translational biomarker programs affiliated with ${centerName} (${address}).`,
+      groundingMode: "search",
+    });
+    document
+      .getElementById("ai-discovery-studio")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0b0e0d] text-slate-900">
       {/* STRICT 3-ZONE TOP BAR CONTRACT */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-8 px-4 md:px-6 py-3.5 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-6 px-4 md:px-6 py-3.5 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#"
@@ -66,8 +99,8 @@ export default function App() {
           OncoMatrix
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        {/* Zone 2: Concise single-line navigation links */}
+        <nav className="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-600">
           <a
             href="#live-lab"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -79,6 +112,30 @@ export default function App() {
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             Science
+          </a>
+          <a
+            href="#spatial-3d"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            3D View
+          </a>
+          <a
+            href="#ai-discovery-studio"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            AI Studio
+          </a>
+          <a
+            href="#media-worlds-studio"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Media &amp; Worlds
+          </a>
+          <a
+            href="#clinical-centers-map"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Trial Centers
           </a>
           <a
             href="#experiment-sim"
@@ -93,22 +150,10 @@ export default function App() {
             Science Chat
           </a>
           <a
-            href="#research-hive"
-            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-          >
-            Research Hive
-          </a>
-          <a
             href="#evidence-map"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Evidence Map
-          </a>
-          <a
-            href="#daily-feed"
-            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-          >
-            Daily Feed
+            Evidence
           </a>
         </nav>
 
@@ -134,6 +179,22 @@ export default function App() {
         </WorkspaceErrorBoundary>
         <WorkspaceErrorBoundary>
           <ScienceChat />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <ThreeOncologyViewport
+            onSendSnapshotToVideo={handleSnapshotToVideo}
+          />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <AiDiscoveryStudio externalChatPrompt={externalChatPrompt} />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <MediaAndWorldsStudio externalVideoSeed={videoSeed} />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <ClinicalTrialCentersMap
+            onSelectCenterForChat={handleSelectCenterForChat}
+          />
         </WorkspaceErrorBoundary>
         <WorkspaceErrorBoundary>
           <RegimenWorkbench />

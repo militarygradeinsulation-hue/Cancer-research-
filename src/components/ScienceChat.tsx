@@ -66,7 +66,7 @@ export function ScienceChat() {
         const rule = respond(text.replace(/\b(test|try|trial|experiment|compare|run|simulate|swap|replace|add)\b/gi, "about"), rt.col);
         const res = await fetch("/api/science/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, context: contextFor(rt.col), ruleAnswer: rule.text, history: msgsRef.current.slice(-8).map((m) => ({ role: m.role, text: m.text })) }), signal: AbortSignal.timeout(45000) });
         const ok = res.ok && (res.headers.get("content-type") || "").includes("application/json");
-        if (!ok) { if (res.status === 404 || res.status === 503 || !(res.headers.get("content-type") || "").includes("json")) modelUp = false; throw new Error("model unavailable"); }
+        if (!ok) { if (res.status === 402 || res.status === 404 || res.status === 429 || res.status === 502 || res.status === 503 || !(res.headers.get("content-type") || "").includes("json")) modelUp = false; throw new Error("model unavailable"); }
         modelUp = true;
         const d = (await res.json()) as { text?: string; experiment?: Parameters<typeof runModelExperiment>[1] | null };
         if (d.text) push({ role: "system", text: d.text + "\n— Gemini, grounded in live system data" });

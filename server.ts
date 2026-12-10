@@ -5,6 +5,15 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
+import { createStudioRouter } from "./server/advancedRoutes.js";
+import { attachLiveVoiceWebSocket } from "./server/liveVoiceWs.js";
+
+import {
+  isModelDepleted,
+  isQuotaOrCreditError,
+  markModelDepleted,
+  sanitizeModelError,
+} from "./server/geminiClients.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +39,6 @@ function getGenAIClient(): GoogleGenAI | null {
 const CANDIDATE_MODELS = [
   "gemini-4-hydrogen",
   "gemini-3.5-flash-lite",
-  "gemini-4-neon",
 ] as const;
 
 async function generateWithFallback(
@@ -38,11 +46,23 @@ async function generateWithFallback(
   buildParams: (model: string) => Parameters<typeof ai.models.generateContent>[0]
 ) {
   let lastError: unknown = null;
-  for (const model of CANDIDATE_MODELS) {
+  const order = CANDIDATE_MODELS.filter(
+    (m, idx) => idx === CANDIDATE_MODELS.length - 1 || !isModelDepleted(m)
+  );
+  for (const model of order.length > 0 ? order : ["gemini-3.5-flash-lite"]) {
     try {
-      return await ai.models.generateContent(buildParams(model));
+      const params = buildParams(model);
+      if (model === "gemini-3.5-flash-lite" && params.config) {
+        const cfg = { ...(params.config as Record<string, unknown>) };
+        delete cfg.thinkingConfig;
+        params.config = cfg as typeof params.config;
+      }
+      return await ai.models.generateContent(params);
     } catch (err) {
       lastError = err;
+      if (isQuotaOrCreditError(err)) {
+        markModelDepleted(model);
+      }
     }
   }
   throw lastError ?? new Error("Model generation unavailable");
@@ -65,7 +85,8 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json({ limit: "2mb" }));
+  app.use(express.json({ limit: "30mb" }));
+  app.use("/api/studio", createStudioRouter(__dirname));
 
   // 1. Live ClinicalTrials.gov API v2 Integration
   app.get("/api/trials", async (req: Request, res: Response) => {
@@ -1040,14 +1061,19 @@ Return JSON: {"text": string, "experiment": null | {"cancerId": string, "a": str
       const out = await generateWithFallback(ai, (model) => ({
         model,
         contents: `${system}\n\nCONTEXT:\n${context}\n\nRULE-BASED LOOKUP FOR THIS MESSAGE (data, may help):\n${ruleAnswer}\n\nRECENT CONVERSATION:\n${convo}\n\nUser: ${message}`,
-        config: { responseMimeType: "application/json", temperature: 0.3 },
+        config: {
+          responseMimeType: "application/json",
+          ...(model !== "gemini-3.5-flash-lite"
+            ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+            : {}),
+        },
       }));
       const raw = String(out.text || "").trim();
       let parsed: { text?: string; experiment?: unknown } = {};
       try { parsed = JSON.parse(raw); } catch { parsed = { text: raw }; }
       res.json({ text: String(parsed.text || "").slice(0, 6000), experiment: parsed.experiment ?? null, model: "gemini" });
     } catch (err) {
-      res.status(502).json({ error: err instanceof Error ? err.message : "Model call failed" });
+      res.status(502).json({ error: sanitizeModelError(err, "Science Chat") });
     }
   });
 
@@ -1596,9 +1622,10 @@ Execute a synchronized research cycle with:
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  const httpServer = app.listen(PORT, "0.0.0.0", () => {
     console.log(`OncoMatrix Systems Workbench running on http://0.0.0.0:${PORT}`);
   });
+  attachLiveVoiceWebSocket(httpServer);
 }
 
 startServer();
