@@ -166,3 +166,37 @@ export function parseUpload(name: string, text: string): { registry?: unknown; r
   }
 }
 export { STRAT_LABEL };
+
+/** Compact grounding context for a language model. */
+export function contextFor(col: Collective): string {
+  const s = col.s, v = s.validation;
+  const by: Record<string, number> = {};
+  for (const h of s.hyps) by[h.status] = (by[h.status] ?? 0) + 1;
+  return [
+    `STATUS: ${col.running ? "running" : "paused"}; trials ${s.counters.trials}; virtual patients ${s.counters.patients}; hypotheses ${s.hyps.length}; ${Object.entries(by).map(([k, n]) => k + " " + n).join(", ")}`,
+    v ? `VALIDATION: credibility ${v.credibility}, Spearman rho ${v.rho.toFixed(2)}, outcome agreement ${(v.signAgreement * 100).toFixed(0)}% over ${v.cases.length} published trials. ${v.cases.map((c) => `${c.trial}: published ${c.observed}, predicted ${c.predicted}`).join("; ")}` : "VALIDATION: pending",
+    "CHAMPIONS: " + Object.values(s.frontier).map((c) => `${c.cancerId}=${c.agentIds.join("+")} [${c.strategy}] score ${c.score.toFixed(1)}`).join("; "),
+    "TOP MANUSCRIPTS: " + s.hyps.filter((h) => paperTier(h)).slice(0, 8).map((h) => `${h.id} (${paperTier(h)}, q=${h.q}): ${h.statement}`).join(" | "),
+    "RECENT EVENTS: " + s.events.slice(0, 10).map((e) => e.text).join(" | "),
+    "CANCER IDS: " + CANCERS.map((c) => `${c.id}=${c.name}`).join("; "),
+    "AGENT IDS: " + AGENTS.map((a) => `${a.id}=${a.name.split(" (")[0]} [${a.evidenceLevel}]`).join("; "),
+  ].join("\n");
+}
+
+/** Turn a model-proposed experiment into a preregistered trial. */
+export function runModelExperiment(col: Collective, e: { cancerId?: string; a?: string[]; b?: string[] | string; strategy?: string | null; endpoint?: string }, note: string): Reply {
+  const c = e.cancerId ? cancerById(e.cancerId) : null;
+  if (!c) return { text: "The proposed experiment named an unknown cancer, so it was not run." };
+  const ch = s0(col).frontier[c.id];
+  const strat = (["MTD_CONTINUOUS", "METRONOMIC_FRACTIONATED", "ADAPTIVE_GATENBY", "SEQUENTIAL_EVOLUTIONARY_TRAP"] as const).find((x) => x === e.strategy) ?? ch?.strategy ?? "ADAPTIVE_GATENBY";
+  const aIds = (e.a ?? []).filter((id) => agentById(id)).slice(0, 6);
+  if (!aIds.length) return { text: "The proposed experiment had no valid agents, so it was not run." };
+  const b = e.b === "untreated" ? { agentIds: [], strategy: "MTD_CONTINUOUS" as const } : e.b === "champion" || !e.b ? (ch ? { agentIds: ch.agentIds, strategy: ch.strategy } : null) : { agentIds: (e.b as string[]).filter((id) => agentById(id)).slice(0, 6), strategy: strat };
+  if (!b) return { text: "Champions are still seeding; try again shortly." };
+  const endpoint = (["score", "pfs", "burden", "cr", "tox", "res"] as const).find((x) => x === e.endpoint) ?? "score";
+  try {
+    const h = col.submitIdea({ cancerId: c.id, a: { agentIds: aIds, strategy: strat }, b, endpoint, note, by: "Science Chat (Gemini)" });
+    return { text: `Preregistered ${h.id}: ${h.statement} I will post the verdict here.`, hid: h.id };
+  } catch (err) { return { text: err instanceof Error ? err.message : String(err) }; }
+}
+const s0 = (col: Collective) => col.s;

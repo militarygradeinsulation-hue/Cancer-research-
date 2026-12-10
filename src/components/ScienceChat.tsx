@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, Paperclip, Send } from "lucide-react";
 import { getRuntime, importRegistry, runtimeNow } from "../science/runtime";
-import { HELP, describeHyp, parseUpload, respond, type ChatAction } from "../science/chat";
+import { HELP, contextFor, describeHyp, parseUpload, respond, runModelExperiment, type ChatAction } from "../science/chat";
 import { paperTier, type State } from "../science/collective";
 import { buildManuscript, toHtml, toLatex, toMarkdown } from "../science/paper";
 import { save } from "./ScienceCollectiveSection";
@@ -10,6 +10,7 @@ interface Msg { id: string; role: "user" | "system"; text: string; at: string; h
 const KEY = "onco.chat.v1";
 const SUGGEST = ["status", "findings", "validation", "best regimen for colorectal", "test pembrolizumab in melanoma", "compare olaparib vs untreated in ovarian on survival"];
 const uid = () => Math.random().toString(36).slice(2, 10);
+let modelUp: boolean | null = null; // null = unknown, probed on first message
 
 export function ScienceChat() {
   const [msgs, setMsgs] = useState<Msg[]>(() => {
@@ -17,11 +18,14 @@ export function ScienceChat() {
     return [{ id: uid(), role: "system", text: HELP, at: new Date().toISOString() }];
   });
   const [input, setInput] = useState("");
+  const [mode, setMode] = useState<"gemini" | "rules" | "unknown">(modelUp === null ? "unknown" : modelUp ? "gemini" : "rules");
+  const msgsRef = useRef<Msg[]>([]);
   const [ready, setReady] = useState(!!runtimeNow());
   const listRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { void getRuntime().then(() => setReady(true)); }, []);
+  useEffect(() => { msgsRef.current = msgs; }, [msgs]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(msgs.slice(-150))); } catch { /* full */ } listRef.current?.scrollTo({ top: listRef.current.scrollHeight }); }, [msgs]);
 
   // Post verdicts for experiments started from the chat.
@@ -55,8 +59,24 @@ export function ScienceChat() {
     if (!text.trim()) return;
     push({ role: "user", text });
     const rt = await getRuntime();
-    const r = respond(text, rt.col);
-    const pending = r.hid && rt.col.s.hyps.find((h) => h.id === r.hid);
+    const direct = /^(help|status|download|export|findings|papers|validation|list )/i.test(text.trim()) || /\b[CW][a-z0-9]{4,}-[A-Z]{3}\b/i.test(text);
+    let r = direct ? respond(text, rt.col) : null;
+    if (!r && modelUp !== false) {
+      try {
+        const rule = respond(text.replace(/\b(test|try|trial|experiment|compare|run|simulate|swap|replace|add)\b/gi, "about"), rt.col);
+        const res = await fetch("/api/science/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, context: contextFor(rt.col), ruleAnswer: rule.text, history: msgsRef.current.slice(-8).map((m) => ({ role: m.role, text: m.text })) }), signal: AbortSignal.timeout(45000) });
+        const ok = res.ok && (res.headers.get("content-type") || "").includes("application/json");
+        if (!ok) { if (res.status === 404 || res.status === 503 || !(res.headers.get("content-type") || "").includes("json")) modelUp = false; throw new Error("model unavailable"); }
+        modelUp = true;
+        const d = (await res.json()) as { text?: string; experiment?: Parameters<typeof runModelExperiment>[1] | null };
+        if (d.text) push({ role: "system", text: d.text + "\n— Gemini, grounded in live system data" });
+        if (d.experiment) r = runModelExperiment(rt.col, d.experiment, text);
+        else if (d.text) return setMode("gemini");
+      } catch { /* fall back to rule-based */ }
+    }
+    if (!r) r = respond(text, rt.col);
+    setMode(modelUp ? "gemini" : "rules");
+    const pending = r.hid && rt.col.s.hyps.find((h) => h.id === r!.hid);
     push({ role: "system", text: r.text, hid: r.hid, actions: r.actions, done: !pending || !["preregistered", "testing", "challenging"].includes(pending.status) });
   };
   const act = async (a: ChatAction) => {
@@ -93,7 +113,7 @@ export function ScienceChat() {
       <div>
         <div className="flex items-center gap-2 text-xs font-semibold text-sky-600"><MessageSquare size={15} /> Science chat</div>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">Ask the collective, or hand it an experiment</h2>
-        <p className="text-sm text-slate-600 mt-1 max-w-3xl">Answers come from the live registry, frontier, validation results and the engine's drug and tumor data. Experiment requests become preregistered paired trials and go through the same red-team battery as the teams' own ideas. This assistant parses requests with rules; it is not a language model, so it only says what the data supports.</p>
+        <p className="text-sm text-slate-600 mt-1 max-w-3xl">Answers come from the live registry, frontier, validation results and the engine's drug and tumor data. Experiment requests become preregistered paired trials and go through the same red-team battery as the teams' own ideas. When the OncoMatrix server is running with a Gemini key, Gemini answers using that live data and can launch experiments; otherwise a rule-based assistant answers. <span className="font-mono text-xs text-slate-500">Mode: {mode === "gemini" ? "Gemini" : mode === "rules" ? "rule-based (no AI server on this host)" : "detecting"}</span></p>
       </div>
       <div className="bg-white border border-slate-200 rounded-xl flex flex-col h-[34rem]">
         <div ref={listRef} className="flex-1 overflow-auto p-4 space-y-3" role="log" aria-live="polite">
