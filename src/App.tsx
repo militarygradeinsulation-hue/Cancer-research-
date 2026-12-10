@@ -7,7 +7,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
       {/* STRICT 3-ZONE TOP BAR CONTRACT */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-8 px-6 py-3.5 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <header className="sticky top-0 z-30 flex items-center justify-between flex-wrap md:flex-nowrap gap-3 px-4 md:px-6 py-3.5 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#"
@@ -17,7 +17,7 @@ export default function App() {
         </a>
 
         {/* Zone 2: 5 concise single-line navigation text links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <nav className="order-3 md:order-none w-full md:w-auto flex items-center gap-4 overflow-x-auto min-w-0 text-sm font-medium text-slate-600">
           <a
             href="#evidence-map"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"

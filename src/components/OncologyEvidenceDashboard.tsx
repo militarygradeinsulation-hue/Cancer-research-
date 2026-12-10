@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, Loader2, RefreshCw, Search } from "lucide-react";
 import {
   CROSS_DISCIPLINE_CONCEPTS,
@@ -10,6 +10,7 @@ import {
   TrialResultOutcome,
 } from "../data/publishedEvidenceData";
 import { EvidenceVisualizationsPanel } from "./EvidenceVisualizationsPanel";
+import { scanEvidence, createReviewChecklist } from "../research/browserResearch";
 
 interface LivePanelReviewResult {
   consensusPoints: string[];
@@ -74,47 +75,45 @@ export const OncologyEvidenceDashboard: React.FC<
     "ALL" | "APPROVALS_WITHDRAWALS" | "TRIAL_READOUTS"
   >("ALL");
 
+  const scanSequence = useRef(0);
+  const scanController = useRef<AbortController | null>(null);
+  const handledTrigger = useRef(0);
   const runLiveDailyScan = useCallback(
     async (customTopic?: string) => {
       const queryToRun = (customTopic ?? feedTopic).trim();
+      if (!queryToRun) { setFeedError("Enter a research topic."); return; }
+      scanController.current?.abort();
+      const controller = new AbortController();
+      scanController.current = controller;
+      const sequence = ++scanSequence.current;
       setFeedLoading(true);
       setFeedError(null);
+      setLiveFeedItems([]);
+      setFeedScannedAt(null);
       try {
-        const res = await fetch(
-          `/api/evidence/daily-feed?topic=${encodeURIComponent(queryToRun)}`
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(
-            data.error || `Daily scan failed (HTTP ${res.status})`
-          );
-        }
-        setLiveFeedItems(data.findings || []);
-        setFeedScannedAt(data.scannedAt || new Date().toISOString());
+        const data = await scanEvidence(queryToRun, controller.signal);
+        if (sequence !== scanSequence.current) return;
+        setLiveFeedItems(data.findings);
+        setFeedScannedAt(data.scannedAt);
+        if (!data.findings.length) setFeedError("No registry records matched this topic. Try a broader term.");
+        else if (data.literatureUnavailable) setFeedError("Some literature searches could not be completed. Registry results remain available.");
       } catch (err) {
-        setFeedError(
-          err instanceof Error
-            ? err.message
-            : "Unable to complete live ClinicalTrials.gov + PubMed dual-source scan."
-        );
+        if (sequence !== scanSequence.current || controller.signal.aborted) return;
+        setFeedError(err instanceof Error ? err.message : "Unable to access ClinicalTrials.gov.");
       } finally {
-        setFeedLoading(false);
+        if (sequence === scanSequence.current) setFeedLoading(false);
       }
     },
     [feedTopic]
   );
 
-  useEffect(() => {
-    void runLiveDailyScan("Phase 3 overall survival antibody drug conjugate");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useEffect(() => () => { scanSequence.current++; scanController.current?.abort(); }, []);
 
   useEffect(() => {
-    if (externalScanTrigger > 0) {
+    if (externalScanTrigger > handledTrigger.current) {
+      handledTrigger.current = externalScanTrigger;
       void runLiveDailyScan();
-      document
-        .getElementById("daily-feed")
-        ?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("daily-feed")?.scrollIntoView({ behavior: "smooth" });
     }
   }, [externalScanTrigger, runLiveDailyScan]);
 
@@ -166,28 +165,12 @@ export const OncologyEvidenceDashboard: React.FC<
     setPanelError(null);
 
     try {
-      const res = await fetch("/api/ai/panel-review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          drugName: rec.drugName,
-          indication: rec.indication,
-          trialSummary: `${rec.pivotalTrialName} (${rec.nctId}, ${rec.phase}, N=${rec.sampleSizeN}, ${rec.resultOutcome})`,
-          endpoint: rec.primaryEndpoint,
-          effectSize: rec.effectMetricLabel,
-          uncertainty: rec.uncertaintyStatement,
-        }),
+      const review = createReviewChecklist({
+        endpoint: rec.primaryEndpoint,
+        effectSize: rec.effectMetricLabel,
+        uncertainty: rec.uncertaintyStatement,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(
-          data.error || `Panel deliberation failed (HTTP ${res.status})`
-        );
-      }
-      setLivePanelMap((prev) => ({
-        ...prev,
-        [rec.id]: data.review as LivePanelReviewResult,
-      }));
+      setLivePanelMap((prev) => ({ ...prev, [rec.id]: review }));
     } catch (err) {
       setPanelError(
         err instanceof Error
@@ -241,7 +224,7 @@ export const OncologyEvidenceDashboard: React.FC<
             <div className="flex flex-wrap items-center gap-2">
               <span>Published Oncology Evidence Observatory</span>
               <span aria-hidden="true">·</span>
-              <span>Dual-Source Verified (ClinicalTrials.gov · PubMed · FDA / EMA EPAR)</span>
+              <span>Source-linked evidence (ClinicalTrials.gov · PubMed · FDA / EMA EPAR)</span>
             </div>
             <span>Research Synthesis Only · No Treatment or Dosing Advice</span>
           </div>
@@ -255,7 +238,7 @@ export const OncologyEvidenceDashboard: React.FC<
                 Quantitative Oncology Evidence Synthesis, Adversarial Peer Review & Regulatory Tracker
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
-                Ranks oncology therapeutics strictly by published empirical survival and confirmatory trial evidence rather than promotional claims. Every finding is cross-checked across two independent public sources, all statistical and assay uncertainties are marked explicitly, and five disciplinary reviewers plus cross-disciplinary theorists challenge each conclusion's underlying assumptions.
+                Ranks oncology therapeutics strictly by published empirical survival and confirmatory trial evidence rather than promotional claims. Source links and uncertainty notes support independent review. Five disciplinary perspectives and a cross-disciplinary checklist help identify assumptions to examine. Rankings are research heuristics, not treatment recommendations.
               </p>
             </div>
 
@@ -378,7 +361,7 @@ export const OncologyEvidenceDashboard: React.FC<
 
           <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5">
             <div className="text-xs text-slate-500 font-medium">
-              Dual-Confirmed Evidence Records
+              Curated Source-Linked Records
             </div>
             <div className="flex items-baseline gap-1.5">
               <a
@@ -395,7 +378,7 @@ export const OncologyEvidenceDashboard: React.FC<
             </div>
             <div className="text-xs text-slate-600 font-mono tabular-nums">
               {liveFeedItems.length > 0
-                ? `${liveFeedItems.length} live registry + PubMed scans active`
+                ? `${liveFeedItems.length} live registry records`
                 : "Syncing live ClinicalTrials.gov + PubMed"}
             </div>
           </div>
@@ -508,7 +491,7 @@ export const OncologyEvidenceDashboard: React.FC<
                   <th className="py-3 px-4">Phase & Result</th>
                   <th className="py-3 px-4">Primary Endpoint & Effect (95% CI)</th>
                   <th className="py-3 px-4">Evidence Score</th>
-                  <th className="py-3 px-4">Explicit Uncertainty & Dual Sources</th>
+                  <th className="py-3 px-4">Uncertainty & Source Links</th>
                   <th className="py-3 px-4 text-right">Panel Review</th>
                 </tr>
               </thead>
@@ -685,7 +668,7 @@ export const OncologyEvidenceDashboard: React.FC<
               03. Five-Discipline Adversarial Evidence Review Panel
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
-              Clinical Oncology, Pharmacology, Evolutionary Biology, Immunology, and Biostatistics challenge one another's conclusions and name hidden methodological assumptions
+              Clinical Oncology, Pharmacology, Evolutionary Biology, Immunology, and Biostatistics provide structured review questions. These are not actual independent expert reviews.
             </p>
           </div>
 
@@ -714,10 +697,10 @@ export const OncologyEvidenceDashboard: React.FC<
               {panelLoading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  Running 5-Discipline Review...
+                  Preparing research checklist...
                 </>
               ) : (
-                <span>Run Live Panel Deliberation</span>
+                <span>Run Research Checklist</span>
               )}
             </button>
           </div>
@@ -779,13 +762,15 @@ export const OncologyEvidenceDashboard: React.FC<
             </div>
           </div>
 
-          {/* WHERE REVIEWERS AGREE vs WHERE REVIEWERS DISAGREE */}
+          {activeLiveReview && <p className="text-xs text-slate-600">Rule-based checklist generated from the selected record. No AI or human expert review has been performed.</p>}
+          {!activeLiveReview && curatedDebateCase && <p className="text-xs text-slate-600">Curated illustrative disciplinary perspectives; not a documented independent expert panel.</p>}
+          {/* Evidence questions */}
           {(activeLiveReview || curatedDebateCase) ? (
             <>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2.5">
                   <div className="text-xs font-bold text-emerald-800">
-                    ● Where Reviewers Agree (Cross-Disciplinary Consensus)
+                    ● Evidence to Inspect
                   </div>
                   <ul className="space-y-2 text-xs text-slate-700 leading-relaxed">
                     {(
@@ -800,7 +785,7 @@ export const OncologyEvidenceDashboard: React.FC<
 
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2.5">
                   <div className="text-xs font-bold text-amber-800">
-                    ▲ Where Reviewers Disagree (Contested Conclusions & Endpoints)
+                    ▲ Open Questions & Limitations
                   </div>
                   <ul className="space-y-2 text-xs text-slate-700 leading-relaxed">
                     {(
@@ -907,7 +892,7 @@ export const OncologyEvidenceDashboard: React.FC<
           ) : (
             <div className="p-6 text-center space-y-3">
               <p className="text-xs text-slate-600">
-                Click &ldquo;Run Live Panel Deliberation&rdquo; to generate a structured 5-discipline + cross-discipline academic critique of {activeDebateDrug.drugName} ({activeDebateDrug.pivotalTrialName}).
+                Click &ldquo;Run Research Checklist&rdquo; to generate a rule-based research checklist for {activeDebateDrug.drugName} ({activeDebateDrug.pivotalTrialName}).
               </p>
               <button
                 type="button"
@@ -917,7 +902,7 @@ export const OncologyEvidenceDashboard: React.FC<
                 disabled={panelLoading}
                 className="px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors"
               >
-                Run Panel Deliberation Now
+                Run Research Checklist
               </button>
             </div>
           )}
@@ -1069,10 +1054,10 @@ export const OncologyEvidenceDashboard: React.FC<
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
-              05. Daily Dual-Source Oncology Findings Feed
+              05. Daily Oncology Evidence Feed
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
-              Tracks new clinical trial readouts, FDA and EMA approvals, and indication withdrawals across ClinicalTrials.gov v2, NCBI PubMed, and official EMA EPAR / FDA records with mandatory second-source confirmation
+              Searches ClinicalTrials.gov and indexed literature; curated entries include FDA and EMA records. A literature match does not confirm a trial outcome.
             </p>
           </div>
 
@@ -1114,7 +1099,7 @@ export const OncologyEvidenceDashboard: React.FC<
           <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
             {(
               [
-                ["ALL", "All Verified Findings"],
+                ["ALL", "All Findings"],
                 ["APPROVALS_WITHDRAWALS", "FDA / EMA Approvals & Withdrawals"],
                 ["TRIAL_READOUTS", "Clinical Trial Readouts"],
               ] as const
@@ -1136,7 +1121,7 @@ export const OncologyEvidenceDashboard: React.FC<
 
           {feedScannedAt && (
             <div className="text-xs font-mono tabular-nums text-slate-500">
-              Last Dual-Source Registry Sync:{" "}
+              Last Registry Search:{" "}
               {new Date(feedScannedAt).toISOString().slice(0, 19).replace("T", " ")} UTC
             </div>
           )}
@@ -1144,7 +1129,7 @@ export const OncologyEvidenceDashboard: React.FC<
 
         {feedError && (
           <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
-            Live registry notice: {feedError} Showing verified baseline FDA/EMA/PubMed records below.
+            Live registry notice: {feedError} Curated baseline records remain below.
           </div>
         )}
 
@@ -1180,8 +1165,8 @@ export const OncologyEvidenceDashboard: React.FC<
                     <span aria-hidden="true">·</span>
                     <span className="font-mono text-[11px]">
                       {item.dualConfirmed
-                        ? "● 2-Source Confirmed"
-                        : "▲ Registry Indexed (2nd Source Pending)"}
+                        ? "● Source links available"
+                        : "▲ Registry record (outcome not independently verified)"}
                     </span>
                   </div>
 
