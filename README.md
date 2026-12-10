@@ -24,3 +24,8 @@ The workspace talks to the lab through `src/lab/labBridge.ts` (same-origin `post
 
 ## Theme
 `src/index.css` defines the graphite + fluorophore palette shared with the lab. Light-designed components render dark through an inverted Tailwind palette; containers designed dark carry the `dk` class and use the straight scale.
+
+## Autonomous science collective
+`src/science` runs nine concurrent teams (frontier, combination synergy, evolutionary dynamics, immuno-oncology, pharmacology and safety, pan-cancer translation, model validation, red team, evidence liaison). Each hypothesis is generated from an observation, preregistered (protocol hash, seed, endpoint, minimal important difference), tested as a paired virtual-patient trial on the tumor engine, and corrected for multiplicity (Benjamini–Hochberg). Positive results face a red-team battery: replication, ±20% parameter sensitivity, specificity against matched add-ons, a safety guard, model credibility and evidence grade. Survivors produce manuscripts (Markdown, LaTeX, printable HTML) and can promote a new champion regimen for their cancer.
+
+The validation team checks the engine against published phase II/III trials. While its agreement is low, results that pass every other check are issued as model-limited preprints, not findings. In the browser the teams run across Web Workers; `bun run science` runs the same engine headless, and the scheduled workflow (every six hours) commits `public/research/science.json` and `public/research/papers/`. Everything is simulation output for research review, not medical advice.

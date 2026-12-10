@@ -1,6 +1,8 @@
-name: Manual oncology evidence cycle
+name: Autonomous oncology research cycle
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
 permissions:
   contents: write
 concurrency:
@@ -10,7 +12,7 @@ jobs:
   research:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,12 +21,16 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test
       - run: bun run research
+        continue-on-error: true
+      - run: bun run science
+        env:
+          SCIENCE_BUDGET_MS: "420000"
       - name: Persist evidence ledger
         run: |
           git config user.name "oncomatrix-research[bot]"
           git config user.email "oncomatrix-research[bot]@users.noreply.github.com"
-          git add public/research/latest.json
+          git add public/research/latest.json public/research/science.json public/research/papers
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: refresh autonomous evidence ledger"
+          git commit -m "chore: autonomous research cycle (ledger, science registry, manuscripts)"
           git pull --rebase origin main
           git push origin HEAD:main

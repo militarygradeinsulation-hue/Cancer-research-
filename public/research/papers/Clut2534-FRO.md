@@ -1,0 +1,138 @@
+# A challenger that swaps Datopotamab Deruxtecan for Metformin beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)
+
+**OncoMatrix Autonomous Research Collective (in-silico agents); human review pending**  
+2026-12-10 · Model-limited preprint · Not peer reviewed
+
+## Abstract
+
+**Background.** The Non-Small Cell Lung Adenocarcinoma champion scores 60.1 (since 2026-12-10, 1 upgrades). We tested whether a challenger that swaps Datopotamab Deruxtecan for Metformin beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points.
+
+**Methods.** Preregistered protocol ac1bd8e4 compared Cetuximab Sarotalocan + Metformin + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose] with Cetuximab Sarotalocan + Datopotamab Deruxtecan + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose] in a paired design: each of 40 virtual patients with Non-Small Cell Lung Adenocarcinoma received both regimens in the OncoMatrix multi-pathway tumor engine. The primary endpoint was composite benefit score (0–100). Results were adjusted for multiplicity across all primary tests run by the collective and then subjected to a red-team battery: independent replication, ±20% parameter perturbation, a safety guard, model-credibility and evidence-grade checks.
+
+**Results.** In the primary cohort the paired mean difference in composite benefit score (0–100) was 7.21 (95% CI 3.92 to 10.51; p=<0.0001; Benjamini–Hochberg q=0.00024; standardized effect d_z=0.70). The composite benefit score changed by 7.21 points (95% CI 3.92 to 10.51). Replication in a new cohort (n=60) gave 11.22 (p=<0.0001). The hypothesis passed 5 of 6 challenges.
+
+**Conclusions.** The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.05). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+
+**Keywords:** Non-Small Cell Lung Adenocarcinoma; Cetuximab Sarotalocan; Metformin; Trastuzumab Duocarmazine; Vorinostat / Tazemetostat; continuous maximum tolerated dose; in-silico trial; virtual cohort; computational oncology
+
+## 1. Introduction
+
+Non-Small Cell Lung Adenocarcinoma (Thoracic / Pulmonary) is driven in the engine by EGFR, KRAS, TP53, STK11, ALK, with a modeled intrinsic growth rate of 0.026 per day, resistance mutation rate 0.000022, baseline hypoxia 32% and TMB 9.4 mutations/Mb.
+
+Observation that prompted this study: The Non-Small Cell Lung Adenocarcinoma champion scores 60.1 (since 2026-12-10, 1 upgrades).
+
+Mechanistic rationale: Evolutionary search over regimens; every upgrade must survive the full challenge battery.
+
+Null hypothesis (H0): Challenger and champion are equivalent. Alternative (H1): Challenger is superior.
+
+## 2. Methods
+
+2.1 Computational model. Each virtual patient was simulated over 365 days with the OncoMatrix engine (runOncologySimulation, fast-screening mode with a 12-member internal Monte Carlo cohort). The engine combines multi-pathway logistic tumor kinetics, Chou–Talalay pairwise combination indices [1], Goldie–Coldman resistant-clone emergence [2], adaptive and evolutionary dosing schedules [3], population pharmacokinetics and organ-specific CTCAE toxicity.
+
+2.2 Virtual cohort. Patients were drawn from seeded distributions: age N(63, 11) years, weight N(76, 15) kg, height N(170, 9) cm, eGFR declining with age, CYP3A4 phenotype (70% normal, 15% intermediate, 8% poor, 7% ultra-rapid), log-normal tumor volume (median 32 cm³), log-normal TMB centered on the tumor profile, hypoxia N(profile, 9)% and 0–4 prior lines. Seed: 1392022338.
+
+2.3 Design. Paired (crossover in silico) comparison: every virtual patient received both regimens, removing between-patient variance from the contrast. Arm A: Cetuximab Sarotalocan + Metformin + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose]. Arm B: Cetuximab Sarotalocan + Datopotamab Deruxtecan + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose].
+
+2.4 Endpoints. Primary: composite benefit score (0–100). The composite benefit score is 0.5 × PFS (scaled to 0–100 over 365 days) + 0.3 × tumor burden response index (50 − 25·ln(final/initial volume), bounded 0–100) + 0.2 × complete reversal probability − 30 per CTCAE grade above 2. Preregistered minimal important difference: 1.5.
+
+2.5 Statistics. Two-sided paired t-test (α=0.05) with t-based 95% confidence intervals; standardized effect d_z. False discovery rate was controlled with the Benjamini–Hochberg procedure across all primary tests of the collective (q<0.10 required) [4]. The protocol hash ac1bd8e4 was fixed before data generation.
+
+2.6 Adversarial challenges. A separate red team ran: (a) independent replication with a new seed and 1.5× sample size; (b) sensitivity analysis in four runs with agent EC50, toxicity load, immunogenicity and half-life and tumor growth and mutation rates perturbed log-normally (σ=0.2), requiring a positive effect in ≥3/4; a safety guard (mean peak toxicity increase ≤0.35 grade); model credibility, from the engine's agreement with published phase II/III trials, following the spirit of ASME V&V 40 [5]; and an evidence-grade check excluding agents with only preclinical or hypothetical parameters.
+
+## 3. Results
+
+Primary analysis: the paired mean difference in composite benefit score (0–100) was 7.21 (95% CI 3.92 to 10.51; p=<0.0001; Benjamini–Hochberg q=0.00024; standardized effect d_z=0.70).
+
+Replication (n=60): primary-endpoint difference 11.22 (95% CI 9.09 to 13.36; p=<0.0001).
+
+Sensitivity runs (benefit on the primary endpoint): 6.16, 10.14, 33.35, 15.07.
+
+Subgroups: composite-score effect 5.18 in TMB-high vs 9.46 in TMB-low (p=0.18); 7.53 in high-hypoxia vs 6.83 in low-hypoxia (p=0.84).
+
+*Primary cohort (n=40, paired). A = Cetuximab Sarotalocan + Metformin + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose]; B = Cetuximab Sarotalocan + Datopotamab Deruxtecan + Trastuzumab Duocarmazine + Vorinostat / Tazemetostat [continuous maximum tolerated dose].*
+
+| Endpoint | A mean (SD) | B mean (SD) | Difference A−B | 95% CI | p | d_z |
+| --- | --- | --- | --- | --- | --- | --- |
+| composite benefit score (0–100) (primary) | 63.87 (17.97) | 56.66 (13.71) | 7.21 | 3.92 to 10.51 | <0.0001 | 0.70 |
+| progression-free survival (days, 365-day horizon) | 330.70 (104.21) | 348.32 (73.64) | -17.63 | -41.82 to 6.57 | 0.15 | -0.23 |
+| tumor burden response index (50 = stable) | 61.90 (17.70) | 65.81 (17.85) | -3.91 | -4.17 to -3.64 | <0.0001 | -4.75 |
+| complete reversal probability (%) | 0.00 (0.00) | 0.00 (0.00) | 0.00 | 0.00 to 0.00 | 1.0 | 0.00 |
+| peak CTCAE toxicity grade | 1.80 (0.01) | 2.36 (0.00) | -0.56 | -0.57 to -0.56 | <0.0001 | -48.92 |
+| resistant clone fraction at day 365 (%) | 3.71 (1.18) | 14.12 (4.18) | -10.42 | -11.39 to -9.44 | <0.0001 | -3.42 |
+
+## 4. Adversarial challenge
+
+5 of 6 challenges were passed.
+
+*Red-team challenge battery.*
+
+| Challenge | Result | Detail |
+| --- | --- | --- |
+| Independent replication | Passed | New cohort (n=60, new seed): effect 11.22, p=3.9e-15. |
+| Parameter sensitivity | Passed | Effect stayed positive in 4/4 runs with drug and tumor parameters perturbed ±20% (log-normal). |
+| Multiplicity control | Passed | Benjamini–Hochberg q=0.000138 across 112 primary tests. |
+| Safety guard | Passed | Largest increase in mean peak toxicity grade across primary and replication: -0.56 (limit 0.35). |
+| Model credibility | Failed | Engine-vs-trial validation: Spearman ρ=-0.05, sign agreement 43% (low). |
+| Evidence grade | Passed | All agents have phase II/III, repurposed-clinical or regulatory evidence entries. |
+
+## 5. Model credibility
+
+Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=-0.05; pairwise rank concordance was 47% and outcome agreement 43% (credibility: low). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
+
+*Engine validation against published trials (run 2026-12-10).*
+
+| Trial | Drug | Engine tumor profile | Published standardized effect | Predicted score gain vs untreated |
+| --- | --- | --- | --- | --- |
+| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 11.01 |
+| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.91 |
+| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.32 |
+| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 0.30 |
+| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 2.16 |
+| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 0.50 |
+| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 0.94 |
+| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 0.56 |
+| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 1.37 |
+| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 1.54 |
+
+## 6. Discussion
+
+The effect is internally robust but the engine does not yet reproduce the ranking of published trial effects well, so its predictions cannot be trusted to transfer to patients. Calibrating the engine with dose–response and clinical outcome data is the necessary next step before this hypothesis is prioritized.
+
+Agents involved: Cetuximab Sarotalocan (Akalux® — 690 nm NIR-PIT) (Phase II/III Clinical; Non-classical Near-Infrared Photoimmunotherapy (PMDA conditional early approval 2020): inactive systemically until illuminated by non-thermal 690 nm laser light, causing rapid membrane rupture and dendritic T-cell activation.) Metformin (Mitochondrial Complex I / AMPK Pill) (Repurposed Clinical; Inhibits OXPHOS Complex I, activates AMPK energy sensor to suppress mTORC1 and systemic insulin/IGF-1 signaling, and depletes hypoxic cancer stem cell subpopulations.) Trastuzumab Duocarmazine (SYD985 — Seco-DUBA Alkylator ADC) (Phase II/III Clinical; Cleavable valine-citrulline linker releasing picomolar duocarmazine (DUBA) active against both dividing and quiescent/dormant tumor cells (Phase III TULIP mPFS 7.0 vs 4.9 mo in pretreated HER2+ mBC).) Vorinostat / Tazemetostat (HDAC-EZH2 Epigenetic Pill) (FDA Approved; Restores silenced tumor suppressor transcription (p21, BIM), upregulates MHC-I antigen presentation, and reverses mesenchymal drug-tolerant persister chromatin states.) Datopotamab Deruxtecan (Dato-DXd / DS-1062) (FDA Approved; Trop-2-directed ADC maintaining defined DAR of 4 and low linear clearance (0.416 L/day). Demonstrated improved PFS (6.9 vs 4.9 mo) and lower Grade ≥3 TRAEs (20.8% vs 44.7%) in TROPION-Breast01, and 79% ORR with Durvalumab in BEGONIA.)
+
+Real-world context from the live evidence ledger: DESTINY-Breast04 (NCT03734029): Trastuzumab Deruxtecan (T-DXd), HER2-Low Unresectable or Metastatic Breast Cancer. NEJM 2022 (PMID 35665782) | KATHERINE & GATSBY (NCT01772472): Trastuzumab Emtansine (T-DM1), Residual Invasive HER2+ Breast (Positive) vs HER2+ Gastric (Negative). NEJM 2019 KATHERINE (PMID 30516102) | TROPION-Breast01 (NCT05104866): Datopotamab Deruxtecan (Dato-DXd), Inoperable or Metastatic HR+/HER2- Breast Cancer. J Clin Oncol 2024 (PMID 39288389) | RM-1929-101 (LUZERA-301 Ongoing) (NCT02422979): Cetuximab Sarotalocan (Akalux®), Unresectable Locally Recurrent Head & Neck Squamous Carcinoma. Head Neck 2021 (PMID 34176759)
+
+## 7. Limitations
+
+
+
+- All data are simulated; no patient, animal or laboratory experiment was performed.
+- Paired in-silico design removes between-patient noise that real trials face; effect sizes are not comparable to clinical hazard ratios.
+- Engine parameters for several agents are literature-informed estimates, not fitted to individual-patient data.
+- Virtual cohort distributions are generic and not matched to any trial population.
+- Mapped validation indications are approximate (see Section 5).
+- Automated hypothesis generation can favor artifacts of the scoring function; the composite score is a modeling convention, not a validated clinical endpoint.
+
+## 8. Conclusion
+
+The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.05). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+
+## Data and code availability
+
+Protocol ac1bd8e4, seed 1392022338, hypothesis Clut2534-FRO (scheduled autonomous run). Code: https://github.com/militarygradeinsulation-hue/Cancer-research- (src/science). Every number in this manuscript can be regenerated with runTrial() using the stated seed.
+
+## Declarations
+
+Generated automatically by the OncoMatrix Autonomous Research Collective. Not peer reviewed. Not medical advice. Requires review by qualified oncologists, pharmacologists and statisticians before any use.
+
+## References
+
+1. Chou TC, Talalay P. Quantitative analysis of dose-effect relationships: the combined effects of multiple drugs or enzyme inhibitors. Adv Enzyme Regul. 1984;22:27-55.
+2. Goldie JH, Coldman AJ. A mathematic model for relating the drug sensitivity of tumors to their spontaneous mutation rate. Cancer Treat Rep. 1979;63(11-12):1727-1733.
+3. Gatenby RA, Silva AS, Gillies RJ, Frieden BR. Adaptive therapy. Cancer Res. 2009;69(11):4894-4903.
+4. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300.
+5. American Society of Mechanical Engineers. V&V 40-2018: Assessing credibility of computational modeling through verification and validation: application to medical devices. ASME; 2018.
+6. DESTINY-Breast04 (NCT03734029): Trastuzumab Deruxtecan (T-DXd), HER2-Low Unresectable or Metastatic Breast Cancer. NEJM 2022 (PMID 35665782). https://pubmed.ncbi.nlm.nih.gov/35665782/
+7. KATHERINE & GATSBY (NCT01772472): Trastuzumab Emtansine (T-DM1), Residual Invasive HER2+ Breast (Positive) vs HER2+ Gastric (Negative). NEJM 2019 KATHERINE (PMID 30516102). https://pubmed.ncbi.nlm.nih.gov/30516102/
+8. TROPION-Breast01 (NCT05104866): Datopotamab Deruxtecan (Dato-DXd), Inoperable or Metastatic HR+/HER2- Breast Cancer. J Clin Oncol 2024 (PMID 39288389). https://pubmed.ncbi.nlm.nih.gov/39288389/
+9. RM-1929-101 (LUZERA-301 Ongoing) (NCT02422979): Cetuximab Sarotalocan (Akalux®), Unresectable Locally Recurrent Head & Neck Squamous Carcinoma. Head Neck 2021 (PMID 34176759). https://pubmed.ncbi.nlm.nih.gov/34176759/

@@ -3,6 +3,7 @@ import { AutonomousCollectiveWorkspace } from "./components/AutonomousCollective
 import { ResearchCommandCenter } from "./components/ResearchCommandCenter";
 import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboard";
 import { LiveLabSection } from "./components/LiveLabSection";
+import { ScienceCollectiveSection } from "./components/ScienceCollectiveSection";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -74,6 +75,12 @@ export default function App() {
             Live Lab
           </a>
           <a
+            href="#science-collective"
+            className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Science
+          </a>
+          <a
             href="#experiment-sim"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
@@ -121,6 +128,9 @@ export default function App() {
       <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-8 space-y-14">
         <WorkspaceErrorBoundary>
           <LiveLabSection />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <ScienceCollectiveSection />
         </WorkspaceErrorBoundary>
         <WorkspaceErrorBoundary>
           <AutonomousCollectiveWorkspace

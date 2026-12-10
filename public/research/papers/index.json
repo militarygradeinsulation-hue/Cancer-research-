@@ -1,0 +1,234 @@
+[
+ {
+  "id": "Clv3u69s-PHA",
+  "tier": "preprint",
+  "title": "Replacing Upifitamab Rilsodotin with Artesunate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Clv3u69s-PHA.md"
+ },
+ {
+  "id": "Clv38e9k-PHA",
+  "tier": "preprint",
+  "title": "Replacing Datopotamab Deruxtecan with Disulfiram + Copper Gluconate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Clv38e9k-PHA.md"
+ },
+ {
+  "id": "Cluynk6j-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Duocarmazine with Mebendazole Polymorph C in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Cluynk6j-PHA.md"
+ },
+ {
+  "id": "Cluq3c1f-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Duocarmazine with Mebendazole Polymorph C in the Acute Myeloid Leukemia (AML) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "aml-hematologic",
+  "date": "2026-12-10",
+  "file": "Cluq3c1f-PHA.md"
+ },
+ {
+  "id": "Clv06h7b-PHA",
+  "tier": "preprint",
+  "title": "Replacing Datopotamab Deruxtecan with Disulfiram + Copper Gluconate in the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "ovarian-cervical-gyne",
+  "date": "2026-12-10",
+  "file": "Clv06h7b-PHA.md"
+ },
+ {
+  "id": "Clutpk3f-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Duocarmazine with Mebendazole Polymorph C in the Triple-Negative Breast Carcinoma (TNBC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "tnbc-breast",
+  "date": "2026-12-10",
+  "file": "Clutpk3f-PHA.md"
+ },
+ {
+  "id": "Clurs52e-PHA",
+  "tier": "preprint",
+  "title": "Replacing Datopotamab Deruxtecan with Disulfiram + Copper Gluconate in the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-10",
+  "file": "Clurs52e-PHA.md"
+ },
+ {
+  "id": "Cluow5o-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Duocarmazine with MRG002 in the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "ovarian-cervical-gyne",
+  "date": "2026-12-10",
+  "file": "Cluow5o-PHA.md"
+ },
+ {
+  "id": "Clup6iu-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Duocarmazine with Osimertinib in the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-10",
+  "file": "Clup6iu-PHA.md"
+ },
+ {
+  "id": "Clyzna1zl-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Mebendazole Polymorph C for Trastuzumab Deruxtecan beats the Colorectal Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Clyzna1zl-FRO.md"
+ },
+ {
+  "id": "Clyr2d1xy-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Artesunate for Bevacizumab beats the Colorectal Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Clyr2d1xy-FRO.md"
+ },
+ {
+  "id": "Clura924-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clura924-EVO.md"
+ },
+ {
+  "id": "Clwy0w1gr-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clwy0w1gr-EVO.md"
+ },
+ {
+  "id": "Clwxrf1gl-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clwxrf1gl-EVO.md"
+ },
+ {
+  "id": "Cluz966r-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Cluz966r-EVO.md"
+ },
+ {
+  "id": "Cluv3m42-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Cluv3m42-EVO.md"
+ },
+ {
+  "id": "Cluq3d1i-EVO",
+  "tier": "preprint",
+  "title": "Switching the Colorectal Adenocarcinoma champion to metronomic fractionated dosing improves the composite score by at least 1.5 points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Cluq3d1i-EVO.md"
+ },
+ {
+  "id": "Clupky11-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to continuous maximum tolerated dose improves the composite score by at least 1.5 points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clupky11-EVO.md"
+ },
+ {
+  "id": "Clut2534-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Datopotamab Deruxtecan for Metformin beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clut2534-FRO.md"
+ },
+ {
+  "id": "Clw4rv101-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Datopotamab Deruxtecan for Bevacizumab beats the Acute Myeloid Leukemia (AML) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "aml-hematologic",
+  "date": "2026-12-10",
+  "file": "Clw4rv101-FRO.md"
+ },
+ {
+  "id": "Clwpr21bs-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Datopotamab Deruxtecan for Bevacizumab beats the Pancreatic Ductal Adenocarcinoma (PDAC) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "pdac-pancreatic",
+  "date": "2026-12-10",
+  "file": "Clwpr21bs-FRO.md"
+ },
+ {
+  "id": "Clvgddk6-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Disulfiram + Copper Gluconate for Curcumin Liposomal Phytosome beats the Pancreatic Ductal Adenocarcinoma (PDAC) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "pdac-pancreatic",
+  "date": "2026-12-10",
+  "file": "Clvgddk6-FRO.md"
+ },
+ {
+  "id": "Clv1pz8f-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Vorinostat / Tazemetostat for Metformin beats the Hepatocellular Carcinoma (HCC) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "hcc-liver",
+  "date": "2026-12-10",
+  "file": "Clv1pz8f-FRO.md"
+ },
+ {
+  "id": "Clwwzv1g2-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Trastuzumab Duocarmazine for Bevacizumab beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-10",
+  "file": "Clwwzv1g2-FRO.md"
+ },
+ {
+  "id": "Clure228-FRO",
+  "tier": "preprint",
+  "title": "A challenger that adds Alpelisib / Paxalisib beats the Metastatic Cutaneous Melanoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "melanoma-braf",
+  "date": "2026-12-10",
+  "file": "Clure228-FRO.md"
+ },
+ {
+  "id": "Clvzfuws-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Vorinostat / Tazemetostat for Bevacizumab beats the Metastatic Cutaneous Melanoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "melanoma-braf",
+  "date": "2026-12-10",
+  "file": "Clvzfuws-FRO.md"
+ },
+ {
+  "id": "Clux6s5i-SYN",
+  "tier": "preprint",
+  "title": "Adding Upifitamab Rilsodotin to the Colorectal Adenocarcinoma champion regimen improves the composite benefit score by at least 2 points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-10",
+  "file": "Clux6s5i-SYN.md"
+ },
+ {
+  "id": "Cluo4b1-EVO",
+  "tier": "preprint",
+  "title": "Switching the Metastatic Cutaneous Melanoma champion to metronomic fractionated dosing improves the composite score by at least 1.5 points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "melanoma-braf",
+  "date": "2026-12-10",
+  "file": "Cluo4b1-EVO.md"
+ },
+ {
+  "id": "Clvmvap2-FRO",
+  "tier": "preprint",
+  "title": "A challenger that adds Curcumin Liposomal Phytosome beats the Glioblastoma Multiforme (IDH-Wildtype) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "gbm-cns",
+  "date": "2026-12-10",
+  "file": "Clvmvap2-FRO.md"
+ }
+]
