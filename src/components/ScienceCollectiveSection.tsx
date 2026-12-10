@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Atom, Download, FileText, Pause, Play, ShieldAlert, Trophy, Users } from "lucide-react";
-import { Collective, compactState, emptyState, mergeStates, paperTier, regimenLabel, TEAMS, type Hyp, type State, type Status, type TeamId } from "../science/collective";
-import { WorkerPool } from "../science/pool";
+import { paperTier, regimenLabel, TEAMS, type Hyp, type Status, type TeamId } from "../science/collective";
+import { getRuntime, runtimeNow } from "../science/runtime";
 import { buildManuscript, toHtml, toLatex, toMarkdown } from "../science/paper";
 import { cancerById, ENDPOINT_LABEL } from "../science/trial";
 import { sendFormulaToLab, slideForCancer } from "../lab/labBridge";
 import { agentById } from "../science/trial";
 
-const KEY = "onco.science.v1";
 const STATUS_ORDER: Status[] = ["preregistered", "testing", "challenging", "supported", "fragile", "inconclusive", "refuted"];
 const STATUS_STYLE: Record<Status, string> = {
   preregistered: "text-slate-600 border-slate-200",
@@ -19,16 +18,7 @@ const STATUS_STYLE: Record<Status, string> = {
   refuted: "text-slate-500 border-slate-200",
 };
 
-let singleton: { col: Collective; pool: WorkerPool } | null = null;
-function loadLocal(): State | null {
-  try {
-    const s = localStorage.getItem(KEY);
-    return s ? (JSON.parse(s) as State) : null;
-  } catch {
-    return null;
-  }
-}
-function save(name: string, data: string, type: string) {
+export function save(name: string, data: string, type: string) {
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement("a");
   a.href = url;
@@ -45,34 +35,17 @@ export function ScienceCollectiveSection() {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Status | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
-  const [ready, setReady] = useState(!!singleton);
+  const [ready, setReady] = useState(!!runtimeNow());
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      if (!singleton) {
-        const [ci, ledger] = await Promise.all([
-          fetch(import.meta.env.BASE_URL + "research/science.json", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<State>) : null)).catch(() => null),
-          fetch(import.meta.env.BASE_URL + "research/latest.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => (d?.evidence ?? []).map((e: { id: string; title: string; url: string }) => ({ id: e.id, title: e.title, url: e.url }))).catch(() => []),
-        ]);
-        if (cancelled) return;
-        let state = loadLocal() ?? emptyState();
-        if (ci && ci.version === 1) state = mergeStates(state, ci);
-        const pool = new WorkerPool();
-        singleton = { pool, col: new Collective({ exec: pool.run, source: "web", state, ledger, pace: 250, n: 40 }) };
-        void singleton.col.start();
-      }
-      setReady(true);
-    })();
+    void getRuntime().then(() => { if (!cancelled) setReady(true); });
     const iv = window.setInterval(() => setTick((t) => t + 1), 800);
-    const sv = window.setInterval(() => {
-      if (!singleton) return;
-      try { localStorage.setItem(KEY, JSON.stringify(compactState(singleton.col.s, 250))); } catch { /* storage full or blocked */ }
-    }, 10000);
-    return () => { cancelled = true; window.clearInterval(iv); window.clearInterval(sv); };
+    return () => { cancelled = true; window.clearInterval(iv); };
   }, []);
 
-  const col = singleton?.col, pool = singleton?.pool, s = col?.s;
+  const rt = runtimeNow();
+  const col = rt?.col, pool = rt?.pool, s = col?.s;
   const hyps = s?.hyps ?? [];
   const counts = useMemo(() => {
     const c: Record<string, number> = {};

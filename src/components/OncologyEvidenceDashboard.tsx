@@ -46,7 +46,7 @@ export const OncologyEvidenceDashboard: React.FC<
   >("ALL");
   const [drugSearch, setDrugSearch] = useState<string>("");
 
-  // Review panel state (supports both curated published debates & live Gemini deliberation on any ranked drug)
+  // Review panel state (curated published debates plus a rule-based checklist for any ranked drug)
   const [selectedDebateDrugId, setSelectedDebateDrugId] = useState<string>(
     "tdxd-destiny-breast04"
   );

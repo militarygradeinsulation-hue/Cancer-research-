@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { AutonomousCollectiveWorkspace } from "./components/AutonomousCollectiveWorkspace";
+import { RegimenWorkbench } from "./components/RegimenWorkbench";
 import { ResearchCommandCenter } from "./components/ResearchCommandCenter";
 import { OncologyEvidenceDashboard } from "./components/OncologyEvidenceDashboard";
 import { LiveLabSection } from "./components/LiveLabSection";
 import { ScienceCollectiveSection } from "./components/ScienceCollectiveSection";
+import { ScienceChat } from "./components/ScienceChat";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -50,7 +51,6 @@ class WorkspaceErrorBoundary extends React.Component<
 }
 
 export default function App() {
-  const [isAutonomousActive, setIsAutonomousActive] = useState<boolean>(true);
   const [scanTrigger, setScanTrigger] = useState<number>(0);
 
   return (
@@ -84,13 +84,13 @@ export default function App() {
             href="#experiment-sim"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Cell Experiments
+            Workbench
           </a>
           <a
-            href="#polymathic-lab"
+            href="#science-chat"
             className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Polymathic Lab
+            Science Chat
           </a>
           <a
             href="#research-hive"
@@ -133,10 +133,10 @@ export default function App() {
           <ScienceCollectiveSection />
         </WorkspaceErrorBoundary>
         <WorkspaceErrorBoundary>
-          <AutonomousCollectiveWorkspace
-            isAutonomousActive={isAutonomousActive}
-            onToggleAutonomous={() => setIsAutonomousActive((prev) => !prev)}
-          />
+          <ScienceChat />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary>
+          <RegimenWorkbench />
 
           <div className="border-t border-slate-200 pt-10">
             <ResearchCommandCenter />

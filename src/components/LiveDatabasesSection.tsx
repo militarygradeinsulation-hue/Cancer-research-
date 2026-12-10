@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { lookupGene, searchPubMed, searchTrials } from "../research/publicApis";
 import { ExternalLink, Loader2, RefreshCw, Search } from "lucide-react";
 import {
   CancerTypeProfile,
@@ -61,9 +62,8 @@ export const LiveDatabasesSection: React.FC<LiveDatabasesSectionProps> = ({
         intervention: intr,
         pageSize: "6",
       });
-      const res = await fetch(`/api/trials?${params.toString()}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load clinical trials");
+      void params;
+      const data = await searchTrials(cond, intr, 6);
       setTrials(data.studies || []);
       setTrialsTotal(data.totalCount || 0);
     } catch (err) {
@@ -79,12 +79,7 @@ export const LiveDatabasesSection: React.FC<LiveDatabasesSectionProps> = ({
     setGeneLoading(true);
     setGeneError(null);
     try {
-      const res = await fetch(
-        `/api/genomics?gene=${encodeURIComponent(symbol.trim())}`
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to query genomic locus");
-      setGenomicProfile(data as LiveGenomicProfile);
+      setGenomicProfile(await lookupGene(symbol));
     } catch (err) {
       setGeneError(
         err instanceof Error ? err.message : "Genomic database lookup failed"
@@ -98,11 +93,7 @@ export const LiveDatabasesSection: React.FC<LiveDatabasesSectionProps> = ({
     setPubmedLoading(true);
     setPubmedError(null);
     try {
-      const res = await fetch(
-        `/api/pubmed?q=${encodeURIComponent(q.trim())}&limit=6`
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to query NCBI PubMed");
+      const data = await searchPubMed(q.trim(), 6);
       setArticles(data.articles || []);
       setArticlesTotal(data.totalCount || 0);
     } catch (err) {
@@ -134,10 +125,10 @@ export const LiveDatabasesSection: React.FC<LiveDatabasesSectionProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <h3 className="text-base font-semibold text-slate-900">
-            Real-Time Clinical Trials, Genomic Sequencing & PubMed Evidence Feed
+            Clinical trials, gene annotation and PubMed search
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Live bidirectional queries to ClinicalTrials.gov API v2, MyGene.info + Open Targets GraphQL, and NCBI Entrez E-Utilities
+            Direct queries from your browser to ClinicalTrials.gov API v2, MyGene.info, the Open Targets Platform and NCBI E-utilities. Gene annotation is reference data, not patient sequencing.
           </p>
         </div>
 
@@ -162,7 +153,7 @@ export const LiveDatabasesSection: React.FC<LiveDatabasesSectionProps> = ({
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            Genomic Sequencing ({geneQuery})
+            Gene annotation ({geneQuery})
           </button>
           <button
             type="button"

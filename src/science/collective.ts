@@ -7,7 +7,7 @@ import type { DosingStrategy, TherapeuticAgent } from "../types/oncology";
 import { bh, hash, mean, rng, spearman, type PairedStats, type Rng } from "./math";
 import { AGENTS, CANCERS, ENDPOINT_DIR, ENDPOINT_LABEL, agentById, cancerById, type ArmSpec, type Endpoint, type Job, type TrialResult, type TrialSpec } from "./trial";
 
-export type TeamId = "synergy" | "evolution" | "immuno" | "pharm" | "pancancer" | "frontier" | "validation" | "redteam" | "liaison";
+export type TeamId = "synergy" | "evolution" | "immuno" | "pharm" | "pancancer" | "frontier" | "validation" | "redteam" | "liaison" | "user";
 export interface Team { id: TeamId; name: string; focus: string; color: string }
 export const TEAMS: Team[] = [
   { id: "frontier", name: "Frontier team", focus: "Champion vs challenger trials to beat the best regimen for each cancer", color: "#5cf08a" },
@@ -19,10 +19,11 @@ export const TEAMS: Team[] = [
   { id: "validation", name: "Model validation", focus: "Fact-checks the engine against published phase II/III trials", color: "#ffd24a" },
   { id: "redteam", name: "Red team", focus: "Replication, parameter sensitivity, specificity, safety and multiplicity challenges", color: "#ff5fae" },
   { id: "liaison", name: "Evidence liaison", focus: "Links hypotheses to registered trials and publications in the live ledger", color: "#93a29b" },
+  { id: "user", name: "Your ideas", focus: "Experiments you submit through the Science Chat, uploads or the workbench", color: "#e5ebe7" },
 ];
 
 export type Status = "preregistered" | "testing" | "challenging" | "supported" | "fragile" | "refuted" | "inconclusive";
-export type Kind = "add-on" | "schedule" | "substitution" | "subgroup" | "generalization" | "champion";
+export type Kind = "add-on" | "schedule" | "substitution" | "subgroup" | "generalization" | "champion" | "comparison";
 export interface Challenge { name: string; passed: boolean; detail: string }
 export interface Cite { label: string; url: string }
 export interface Summary { n: number; ep: Record<Endpoint, PairedStats>; sub: TrialResult["sub"] }
@@ -154,7 +155,7 @@ export class Collective {
     await sleep(this.r.int(400));
     while (this.running && gen === this.gen) {
       try {
-        if (team === "redteam") { await sleep(1000); continue; }
+        if (team === "redteam" || team === "user") { await sleep(1000); continue; }
         if (team === "validation") { await this.validationLoop(); continue; }
         if (team === "liaison") { this.liaise(); await sleep(this.opts.pace ? 2500 : 0); if (!this.opts.pace) await sleep(5); continue; }
         const h = this.propose(team);
@@ -274,6 +275,33 @@ export class Collective {
         h0: "Challenger and champion are equivalent.", h1: "Challenger is superior." });
     }
     return null;
+  }
+
+  /** Submit an externally proposed experiment (chat, upload, workbench). It is preregistered and run immediately. */
+  submitIdea(input: { cancerId: string; a: ArmSpec; b: ArmSpec; endpoint?: Endpoint; note?: string; by?: string }): Hyp {
+    const c = cancerById(input.cancerId);
+    if (!c) throw new Error("Unknown cancer " + input.cancerId);
+    for (const id of [...input.a.agentIds, ...input.b.agentIds]) if (!agentById(id)) throw new Error("Unknown agent " + id);
+    if (input.a.agentIds.join() === input.b.agentIds.join() && input.a.strategy === input.b.strategy) throw new Error("Both arms are identical.");
+    const endpoint = input.endpoint ?? "score";
+    const added = input.a.agentIds.filter((x) => !input.b.agentIds.includes(x));
+    const removed = input.b.agentIds.filter((x) => !input.a.agentIds.includes(x));
+    const kind: Kind = !added.length && !removed.length ? "schedule" : added.length === 1 && !removed.length && input.a.strategy === input.b.strategy ? "add-on" : added.length === 1 && removed.length === 1 ? "substitution" : "comparison";
+    const key = sig({ kind, cancerId: c.id, a: input.a, b: input.b, endpoint, subgroupKey: undefined });
+    const prior = this.s.hyps.find((h) => sig(h) === key);
+    if (prior) return prior;
+    this.seen.delete(key);
+    const delta = endpoint === "score" ? 1.5 : endpoint === "pfs" ? 14 : endpoint === "tox" ? 0.1 : endpoint === "res" ? 3 : 3;
+    const better = ENDPOINT_DIR[endpoint] > 0 ? "improves" : "lowers";
+    const h = this.make("user", {
+      kind: kind === "substitution" ? "comparison" : kind, cancerId: c.id, a: input.a, b: input.b, endpoint, delta, focusAgent: added.length === 1 ? added[0] : undefined,
+      observation: input.note ? `Submitted by ${input.by ?? "a user"}: ${input.note.slice(0, 400)}` : `Submitted by ${input.by ?? "a user"}.`,
+      statement: `In ${c.name}, ${regimenLabel(input.a)} ${better} ${ENDPOINT_LABEL[endpoint]} versus ${regimenLabel(input.b)}.`,
+      rationale: added.length ? added.map((id) => agentById(id)!.mechanismSummary).join(" ") : "User-proposed comparison.",
+      h0: "No difference between the regimens on the primary endpoint.", h1: `Arm A ${better} the primary endpoint by at least ${delta}.`,
+    })!;
+    void this.investigate(h).catch((e) => this.emit("user", `${h.id} failed: ${e instanceof Error ? e.message : String(e)}`, h.id));
+    return h;
   }
 
   // ---------- testing ----------
