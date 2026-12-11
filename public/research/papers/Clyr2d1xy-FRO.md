@@ -9,9 +9,9 @@
 
 **Methods.** Preregistered protocol 4fef6c7d compared Cetuximab Sarotalocan + Disulfiram + Copper Gluconate + Mebendazole Polymorph C + Vorinostat / Tazemetostat + Bevacizumab [metronomic fractionated dosing] with Cetuximab Sarotalocan + Disulfiram + Copper Gluconate + Mebendazole Polymorph C + Vorinostat / Tazemetostat + Artesunate [metronomic fractionated dosing] in a paired design: each of 40 virtual patients with Colorectal Adenocarcinoma received both regimens in the OncoMatrix multi-pathway tumor engine. The primary endpoint was composite benefit score (0–100). Results were adjusted for multiplicity across all primary tests run by the collective and then subjected to a red-team battery: independent replication, ±20% parameter perturbation, a safety guard, model-credibility and evidence-grade checks.
 
-**Results.** In the primary cohort the paired mean difference in composite benefit score (0–100) was 1.55 (95% CI 1.44 to 1.66; p=<0.0001; Benjamini–Hochberg q=1.1e-26; standardized effect d_z=4.48). The composite benefit score changed by 1.55 points (95% CI 1.44 to 1.66). Replication in a new cohort (n=60) gave 2.38 (p=0.0024). The hypothesis passed 5 of 6 challenges.
+**Results.** In the primary cohort the paired mean difference in composite benefit score (0–100) was 1.55 (95% CI 1.44 to 1.66; p=<0.0001; Benjamini–Hochberg q=4.34e-26; standardized effect d_z=4.48). The composite benefit score changed by 1.55 points (95% CI 1.44 to 1.66). Replication in a new cohort (n=60) gave 2.38 (p=0.0024). The hypothesis passed 5 of 6 challenges.
 
-**Conclusions.** The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.05). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+**Conclusions.** The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=0.01). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
 
 **Keywords:** Colorectal Adenocarcinoma; Cetuximab Sarotalocan; Disulfiram + Copper Gluconate; Mebendazole Polymorph C; Vorinostat / Tazemetostat; Bevacizumab; metronomic fractionated dosing; in-silico trial; virtual cohort; computational oncology
 
@@ -41,9 +41,9 @@ Null hypothesis (H0): Challenger and champion are equivalent. Alternative (H1): 
 
 ## 3. Results
 
-Primary analysis: the paired mean difference in composite benefit score (0–100) was 1.55 (95% CI 1.44 to 1.66; p=<0.0001; Benjamini–Hochberg q=1.1e-26; standardized effect d_z=4.48).
+Primary analysis: the paired mean difference in composite benefit score (0–100) was 1.55 (95% CI 1.44 to 1.66; p=<0.0001; Benjamini–Hochberg q=4.34e-26; standardized effect d_z=4.48).
 
-Replication (n=60): primary-endpoint difference 2.38 (95% CI 0.87 to 3.88; p=0.0024).
+Replication (n=60): primary-endpoint difference 2.38 (95% CI 0.88 to 3.88; p=0.0024).
 
 Sensitivity runs (benefit on the primary endpoint): 1.46, 3.94, 1.50, 3.43.
 
@@ -77,22 +77,22 @@ Subgroups: composite-score effect 1.48 in TMB-high vs 1.61 in TMB-low (p=0.25); 
 
 ## 5. Model credibility
 
-Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=-0.05; pairwise rank concordance was 47% and outcome agreement 43% (credibility: low). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
+Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=0.01; pairwise rank concordance was 44% and outcome agreement 29% (credibility: low). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
 
-*Engine validation against published trials (run 2026-12-10).*
+*Engine validation against published trials (run 2026-12-11).*
 
 | Trial | Drug | Engine tumor profile | Published standardized effect | Predicted score gain vs untreated |
 | --- | --- | --- | --- | --- |
-| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 11.01 |
-| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.91 |
-| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.32 |
-| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 0.30 |
-| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 2.16 |
-| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 0.50 |
-| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 0.94 |
-| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 0.56 |
-| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 1.37 |
-| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 1.54 |
+| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 8.66 |
+| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.41 |
+| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.86 |
+| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 0.39 |
+| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 0.43 |
+| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 0.94 |
+| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 0.58 |
+| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 0.75 |
+| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 0.19 |
+| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 3.24 |
 
 ## 6. Discussion
 
@@ -115,7 +115,7 @@ Real-world context from the live evidence ledger: RM-1929-101 (LUZERA-301 Ongoin
 
 ## 8. Conclusion
 
-The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.05). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=0.01). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
 
 ## Data and code availability
 
