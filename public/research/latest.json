@@ -1,7 +1,2014 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T09:17:48.940Z",
+  "generatedAt": "2026-12-12T05:57:50.057Z",
   "evidence": [
+    {
+      "id": "doi:10.1007/978-3-032-31709-4_1",
+      "title": "Large Scale Supervised Pretraining For Traumatic Brain Injury Segmentation",
+      "url": "https://doi.org/10.1007/978-3-032-31709-4_1",
+      "date": "2027-02-02",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1007/978-3-032-31709-4_31",
+      "title": "Optimizing Brain Tumor Segmentation with MedNeXt: BraTS 2024 SSA and Pediatrics",
+      "url": "https://doi.org/10.1007/978-3-032-31709-4_31",
+      "date": "2027-02-02",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1007/978-3-032-31709-4_42",
+      "title": "Classifying Histopathologic Glioblastoma Sub-regions with EfficientNet",
+      "url": "https://doi.org/10.1007/978-3-032-31709-4_42",
+      "date": "2027-02-02",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1007/s44164-026-00160-8",
+      "title": "Breast cancer cell motility speed measurement using in vitro assays: a systematic scoping review of current knowledge.",
+      "url": "https://doi.org/10.1007/s44164-026-00160-8",
+      "date": "2026-11-23",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity"
+      ]
+    },
+    {
+      "id": "doi:10.1007/s44164-026-00164-4",
+      "title": "Engineering human biology &lt;i&gt;In vitro&lt;/i&gt;: a comparative assessment of biodesign, manufacturing and validation strategies for next-generation non-animal models and new approach methodologies.",
+      "url": "https://doi.org/10.1007/s44164-026-00164-4",
+      "date": "2026-11-26",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.bioactmat.2026.10.040",
+      "title": "Bioactive mitochondria-targeted nanomedicines for cancer therapy: controlled activation, organelle bioactivity, and translational design.",
+      "url": "https://doi.org/10.1016/j.bioactmat.2026.10.040",
+      "date": "2026-11-20",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.jhsg.2026.101190",
+      "title": "Quantitative Bone SPECT/CT of the Hand and Wrist: Reliability and Clinical Correlates in Radiographically Occult Joint Disease.",
+      "url": "https://doi.org/10.1016/j.jhsg.2026.101190",
+      "date": "2026-11-19",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.tranon.2026.103084",
+      "title": "Pharmacogenomic testing and survival in oesophageal cancer patients, a literature review and results from selected SNPs in the UK MRC OE02 trial.",
+      "url": "https://doi.org/10.1016/j.tranon.2026.103084",
+      "date": "2026-11-16",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.tranon.2026.103118",
+      "title": "ADAMTS2 promotes gastric cancer progression and is associated with epithelial-mesenchymal transition and the tumour microenvironment.",
+      "url": "https://doi.org/10.1016/j.tranon.2026.103118",
+      "date": "2026-11-16",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.tranon.2026.103129",
+      "title": "Exosomal proteomic profiling from specimen-derived blood reveals enriched prognostic biomarkers in colorectal cancer.",
+      "url": "https://doi.org/10.1016/j.tranon.2026.103129",
+      "date": "2026-11-22",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity"
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.tranon.2026.103136",
+      "title": "Blood cancer diagnosis using deep learning a systematic literature review.",
+      "url": "https://doi.org/10.1016/j.tranon.2026.103136",
+      "date": "2026-11-30",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.1039/d6ma01448h",
+      "title": "Photocatalytic activity of UV-assisted hierarchical CuBi 2 O 4 nanorod clusters synthesized via a facile hydrothermal approach",
+      "url": "https://doi.org/10.1039/d6ma01448h",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-12T05:57:50.057Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ]
+    },
+    {
+      "id": "doi:10.12927/cjnl.2016.24984",
+      "title": "Optimizing Registered Nurse Roles in the Delivery of Cancer Survivorship Care within Primary Care Settings",
+      "url": "https://doi.org/10.12927/cjnl.2016.24984",
+      "date": "2106-12-06",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "equity",
+        "heterogeneity",
+        "immunity",
+        "methods",
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.12927/hcq.2008.19491",
+      "title": "CHSRF Knowledge Transfer: Public Reporting: One Piece of the Quality Improvement Puzzle",
+      "url": "https://doi.org/10.12927/hcq.2008.19491",
+      "date": "2088-01-15",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.12927/hcq.2013.19505",
+      "title": "From Policy to Practice: Assessing the Impact of Staging Policies for Recording Cancer Stage across Canada",
+      "url": "https://doi.org/10.12927/hcq.2013.19505",
+      "date": "2088-01-15",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "heterogeneity",
+        "immunity",
+        "methods",
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.14670/hh-25-099",
+      "title": "Electroacupuncture alleviates renal injury in hypertension by regulating the JAK2/STAT3 signaling pathway via m6A methylation of SOCS1.",
+      "url": "https://doi.org/10.14670/hh-25-099",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-12T05:57:50.057Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ]
+    },
+    {
+      "id": "doi:10.1504/ijaac.2028.10081902",
+      "title": "Comparative analysis of differential evolution variants for simulation-based calibration and validation of photovoltaic models",
+      "url": "https://doi.org/10.1504/ijaac.2028.10081902",
+      "date": "2028",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1504/ijaac.2028.10081949",
+      "title": "Lyapunov-based backstepping integral sliding mode control for uncertain process plants: stability analysis and experimental validation",
+      "url": "https://doi.org/10.1504/ijaac.2028.10081949",
+      "date": "2028",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1504/ijil.2028.10079749",
+      "title": "A longitudinal SEM study of positive academic emotions, flow experience, and learning engagement among Chinese university students in English language learning",
+      "url": "https://doi.org/10.1504/ijil.2028.10079749",
+      "date": "2028",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1504/ijims.2028.10076884",
+      "title": "A Hybrid PSO - SVM Algorithm for Enhanced Nodule Classification in CT Scans: Advancing Lung Cancer Diagnosis",
+      "url": "https://doi.org/10.1504/ijims.2028.10076884",
+      "date": "2028",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity",
+        "immunity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.15406/jaccoa.2016.04.00144",
+      "title": "Indispensability and Supremacy of Clinical Examination &amp; Monitoring Over Modern Instrumental Examination &amp; Monitoring in Anesthesia",
+      "url": "https://doi.org/10.15406/jaccoa.2016.04.00144",
+      "date": "2116-02-12",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "equity",
+        "methods",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.15436/2377-1313.18.1785",
+      "title": "Sexual dysfunction and treatment approaches",
+      "url": "https://doi.org/10.15436/2377-1313.18.1785",
+      "date": "2108-08-15",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "equity",
+        "methods",
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.15556/ijsim.03.02.003",
+      "title": "Human capital reporting as a source of reliable information for marketing communication process in a socially responsible company",
+      "url": "https://doi.org/10.15556/ijsim.03.02.003",
+      "date": "2116-07-04",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.15556/ijsim.03.03.003",
+      "title": "Factors affecting “resistance to change”: an explanatory study conducted in the healthcare sector",
+      "url": "https://doi.org/10.15556/ijsim.03.03.003",
+      "date": "2116-12-01",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.15556/ijsim.04.03.003",
+      "title": "Factors affecting “resistance to change”: an explanatory study conducted in the healthcare sector",
+      "url": "https://doi.org/10.15556/ijsim.04.03.003",
+      "date": "2117-01-01",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.1590/2175-8239-jbn-2026-0081en",
+      "title": "IL-6 e catepsina D associadas a vesículas extracelulares urinárias para identificação precoce de doença renal crônica em pacientes de alto risco",
+      "url": "https://doi.org/10.1590/2175-8239-jbn-2026-0081en",
+      "date": "2027-03-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.20431/2349-0381.0303006",
+      "title": "Validation of the Meaning in Life Questionnaire (MLQ) in Chinese University Students and Invariance across Gender",
+      "url": "https://doi.org/10.20431/2349-0381.0303006",
+      "date": "2106",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.21276/ijchmr.2016.2.2.08",
+      "title": "Comparative  Study of Serum Lipid Profile Parameters  for Oral Cancer  and Non Oral Cancer Patients",
+      "url": "https://doi.org/10.21276/ijchmr.2016.2.2.08",
+      "date": "2106-06-20",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "equity",
+        "heterogeneity",
+        "immunity",
+        "methods",
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.23970/ahrqepcmethqualimprcdiff",
+      "title": "Translation of a C. difficile Treatment Clinical Pathway Into Machine-Readable Clinical Decision Support Artifacts Prototyped for Electronic Health Record Integration",
+      "url": "https://doi.org/10.23970/ahrqepcmethqualimprcdiff",
+      "date": "2091-11-21",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "methods",
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.25135/rnp.2607.3975",
+      "title": "Analysis of blood components and the mechanism of anti-pharyngitis and gut microbiota regulation in Ardisia crenata and its relatives",
+      "url": "https://doi.org/10.25135/rnp.2607.3975",
+      "date": "2027-11-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.25135/rnp.2607.3990",
+      "title": "Gastroprotective potential of Bixa orellana: A critical review of extract-specific phytochemistry and preclinical evidence",
+      "url": "https://doi.org/10.25135/rnp.2607.3990",
+      "date": "2027-09-10",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.26650/eor.20192207101715",
+      "title": "The effects of autologous platelet concentrate on the healing of intra-bony defects: a randomized clinical trial",
+      "url": "https://doi.org/10.26650/eor.20192207101715",
+      "date": "2109-01-31",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "equity",
+        "methods",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3346/jkms.2027.42.e1",
+      "title": "A Surgical Mind at War: Anatomical Thought and Operative Practice in the 6th Mobile Army Surgical Hospital, 1951",
+      "url": "https://doi.org/10.3346/jkms.2027.42.e1",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.36255/treatment-management-polycystic-kidney-disease",
+      "title": "Treatment and Management of Polycystic Kidney Disease",
+      "url": "https://doi.org/10.36255/treatment-management-polycystic-kidney-disease",
+      "date": "2042-05-28",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.37360/blacpma.27.26.2.12",
+      "title": "Development history of traditional Chinese medicine herbal preparations and monomers and their roles in cancer treatment",
+      "url": "https://doi.org/10.37360/blacpma.27.26.2.12",
+      "date": "2027-03-30",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.122545",
+      "title": "Inflammation and steatosis differentially modulate antiviral efficacy in chronic hepatitis B with metabolic dysfunction-associated steatotic liver disease",
+      "url": "https://doi.org/10.3748/wjg.122545",
+      "date": "2027-01-28",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "equity",
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.122808",
+      "title": "Helicobacter pylori infection, dining habits, and cohabitation in health examination and household cohorts",
+      "url": "https://doi.org/10.3748/wjg.122808",
+      "date": "2027-01-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.123426",
+      "title": "Bitter side of sweet: A stage-dependent immunometabolic model linking metabolic syndrome and inflammatory bowel disease",
+      "url": "https://doi.org/10.3748/wjg.123426",
+      "date": "2027-01-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "equity",
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.123662",
+      "title": "Steatohepatitic features span molecular subclasses of hepatocellular carcinoma, while intracytoplasmic hyaline bodies associate with mutational status",
+      "url": "https://doi.org/10.3748/wjg.123662",
+      "date": "2027-01-28",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "immunity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.123681",
+      "title": "Small extracellular vesicles as liquid biopsy targets and precision therapeutics for metabolic dysfunction-associated steatotic liver disease",
+      "url": "https://doi.org/10.3748/wjg.123681",
+      "date": "2027-01-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "equity",
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.123932",
+      "title": "Artificial intelligence-driven body composition atlas for predicting clinical outcomes after transarterial chemoembolization in hepatocellular carcinoma: A multicenter study",
+      "url": "https://doi.org/10.3748/wjg.123932",
+      "date": "2027-01-28",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "immunity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.123982",
+      "title": "Autonomic nervous system as a key modulator in stress-related inflammatory bowel disease: Mechanisms and therapeutic implications",
+      "url": "https://doi.org/10.3748/wjg.123982",
+      "date": "2027-01-14",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.124080",
+      "title": "Liver transplantation for intrahepatic cholangiocarcinoma: From contraindication to biology-driven selection",
+      "url": "https://doi.org/10.3748/wjg.124080",
+      "date": "2027-01-21",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.124209",
+      "title": "Diagnostic performance of multiple peripheral blood inflammatory markers for hepatocellular carcinoma and development of a diagnostic nomogram",
+      "url": "https://doi.org/10.3748/wjg.124209",
+      "date": "2027-01-28",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "immunity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.124758",
+      "title": "Serum hepatitis B virus markers reflect intrahepatic covalently closed circular DNA and transcriptional activity across chronic hepatitis B phases",
+      "url": "https://doi.org/10.3748/wjg.124758",
+      "date": "2027-01-28",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.125675",
+      "title": "Risk stratification and surveillance for intraductal papillary mucinous neoplasms of the pancreas",
+      "url": "https://doi.org/10.3748/wjg.125675",
+      "date": "2027-02-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3748/wjg.126097",
+      "title": "Mechanisms and subcellular rewiring underlying the bidirectional structural remodeling of mitochondria-associated endoplasmic reticulum membranes in liver diseases",
+      "url": "https://doi.org/10.3748/wjg.126097",
+      "date": "2027-02-07",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity",
+        "immunity",
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3802/jgo.2027.38.e11",
+      "title": "cfDNA-inferred putative clonal hematopoiesis during first-line platinum-to-PARP inhibitor maintenance in ovarian cancer",
+      "url": "https://doi.org/10.3802/jgo.2027.38.e11",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3802/jgo.2027.38.e15",
+      "title": "Long-term trends and future projections of cervical cancer burden in China, 1990–2023: a Global Burden of Disease 2023 analysis",
+      "url": "https://doi.org/10.3802/jgo.2027.38.e15",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3802/jgo.2027.38.e19",
+      "title": "Clinicopathologic features and outcomes of patients with microsatellite instability-high endometrial cancer treated with pembrolizumab in Japan: the KCOG-G1902S/1903S study",
+      "url": "https://doi.org/10.3802/jgo.2027.38.e19",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3802/jgo.2027.38.e5",
+      "title": "Real-world safety and effectiveness of olaparib maintenance after first-relapse platinum-sensitive ovarian cancer in Japan: a multicenter historical cohort (JGOG3026)",
+      "url": "https://doi.org/10.3802/jgo.2027.38.e5",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.3892/ijmm.2026.6048",
+      "title": "Mitochondria‑associated small RNAs in breast cancer: An asymmetric evidence landscape from metabolic rewiring to immune selection (Review).",
+      "url": "https://doi.org/10.3892/ijmm.2026.6048",
+      "date": "2026-11-13",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity"
+      ]
+    },
+    {
+      "id": "doi:10.3892/ijmm.2026.6062",
+      "title": "Engineered mesenchymal stem cells for premature ovarian insufficiency: Targeted strategies to overcome clinical translation bottlenecks (Review).",
+      "url": "https://doi.org/10.3892/ijmm.2026.6062",
+      "date": "2026-11-27",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "resistance"
+      ]
+    },
+    {
+      "id": "doi:10.3892/mmr.2026.14075",
+      "title": "Pyruvate dehydrogenase kinase 4 in acute kidney injury and the acute kidney injury‑to‑chronic kidney disease transition: A key metabolic regulatory hub and potential therapeutic target (Review).",
+      "url": "https://doi.org/10.3892/mmr.2026.14075",
+      "date": "2026-11-20",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.3892/ol.2026.15955",
+      "title": "Prognostic importance of metabolic tumor volume, total lesion glycolysis and maximum standardized uptake value in metastatic non-small cell lung cancer treated with nivolumab.",
+      "url": "https://doi.org/10.3892/ol.2026.15955",
+      "date": "2026-11-18",
+      "kind": "publication",
+      "sources": [
+        "Europe PMC"
+      ],
+      "trialIds": [],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ]
+    },
+    {
+      "id": "doi:10.3917/spub.pr2.0060",
+      "title": "Postures communicationnelles des spécialistes en médecine générale dans le dépistage familial du cancer colorectal",
+      "url": "https://doi.org/10.3917/spub.pr2.0060",
+      "date": "2030-01-01",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity",
+        "immunity",
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.4268/cjcmm20110225",
+      "title": "Cell continuous extraction-HPLC determination biological affinity of 8 bufadienolides on MGC-803 cells and their correlation with anti-tumor activities",
+      "url": "https://doi.org/10.4268/cjcmm20110225",
+      "date": "2100-01-15",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.47912/jscdm.571",
+      "title": "Title Pending 571",
+      "url": "https://doi.org/10.47912/jscdm.571",
+      "date": "2036-12-07",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "endpoints",
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.52403/ijrr.20260755",
+      "title": "Evolution of Food Science: Bridging Tradition and Innovation",
+      "url": "https://doi.org/10.52403/ijrr.20260755",
+      "date": "2027-07-27",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5267/j.ijdns.2026.17",
+      "title": "Addressing imbalanced medical data classification using integrated balanced random forest with na-ture-inspired metaheuristics",
+      "url": "https://doi.org/10.5267/j.ijdns.2026.17",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.52793/jscr.2027.8(1)-105",
+      "title": "Platelet-Rich Plasma for Vulvovaginal Disorders: An Umbrella Review of Nineteen Systematic, Scoping and Narrative Reviews Published Since 2020",
+      "url": "https://doi.org/10.52793/jscr.2027.8(1)-105",
+      "date": "2027-01-20",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.52793/jscr.2027.8(1)-106",
+      "title": "Organ-Specific Stem-Cell Conditioned Media Attenuate Oxidative Stress-Induced Senescence and DNA Damage in HT22 Hippocampal Neuronal Cells: A Combined SA-β-Galactosidase and γH2A.X Immunofluorescence Study",
+      "url": "https://doi.org/10.52793/jscr.2027.8(1)-106",
+      "date": "2027-01-20",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.52793/jscr.2027.8(1)-107",
+      "title": "Sleep and Regenerative Medicine: A Bidirectional Umbrella Review of Systematic Reviews and Meta-Analyses, with a Proposed Chrono-Regenerative Readiness Framework",
+      "url": "https://doi.org/10.52793/jscr.2027.8(1)-107",
+      "date": "2027-01-20",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "endpoints",
+        "methods",
+        "safety"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5530/phrev.20270006",
+      "title": "Dietary Isoflavonoids and Brain Tumors: Unlocking Neuroprotective Potential, Molecular Mechanisms, and Novel Therapeutic Avenues in Neuro-Oncology",
+      "url": "https://doi.org/10.5530/phrev.20270006",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.56251/yxek7242",
+      "title": "Evolution and Applications of Artificial Intelligence in SAIs",
+      "url": "https://doi.org/10.56251/yxek7242",
+      "date": "2030-10-20",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202024.0003",
+      "title": "Rank-Based Inference for the Accelerated Failure Time Model with Partially Interval-Censored Data",
+      "url": "https://doi.org/10.5705/ss.202024.0003",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202024.0100",
+      "title": "The Population and Personalized Areas Under the Receiving Operating Characteristic Curve",
+      "url": "https://doi.org/10.5705/ss.202024.0100",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202024.0380",
+      "title": "Kernel-Profile Efficient Estimation in Generalized Partially Linear Models with Missing Outcomes in Longitudinal Studies",
+      "url": "https://doi.org/10.5705/ss.202024.0380",
+      "date": "2028",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202025.0243",
+      "title": "Valid Test for Multi-arm Trials with Generalized Linear Models Under Covariate-adaptive Randomization",
+      "url": "https://doi.org/10.5705/ss.202025.0243",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202025.0266",
+      "title": "Network Model Averaging Prediction for Latent Space Models by K-fold Edge Cross-Validation",
+      "url": "https://doi.org/10.5705/ss.202025.0266",
+      "date": "2029",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202025.0305",
+      "title": "Semiparametric Regression Analysis of Clustered Interval-censored Failure Time Data with Random Change Points and Application to Breast Cancer Study",
+      "url": "https://doi.org/10.5705/ss.202025.0305",
+      "date": "2029",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers",
+        "heterogeneity",
+        "immunity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.5705/ss.202026.0022",
+      "title": "Optimal Response-Free Cluster Subsampling for Longitudinal Data Under Measurement Constrains",
+      "url": "https://doi.org/10.5705/ss.202026.0022",
+      "date": "2029",
+      "kind": "publication",
+      "sources": [
+        "Crossref"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "doi:10.7273/000008005",
+      "title": "CELL COMPETITION IN SPONTANEOUS REGRESSION OF DEVIL FACIAL TUMOR DISEASE (DFTD) ASSOCIATED WITH RASL11A-ACTIVATION",
+      "url": "https://doi.org/10.7273/000008005",
+      "date": "2027-01-01",
+      "kind": "publication",
+      "sources": [
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": []
+    },
+    {
+      "id": "NCT01505829",
+      "title": "Diffusion-weighted Imaging Study in Cancer of the Ovary",
+      "url": "https://clinicaltrials.gov/study/NCT01505829",
+      "date": "2020-01-23",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "COMPLETED",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT02198690",
+      "title": "Trial of a Mammography Decision Aid for Women Aged 75 and Older",
+      "url": "https://clinicaltrials.gov/study/NCT02198690",
+      "date": "2023-11-14",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "COMPLETED",
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT02809716",
+      "title": "High Definition Single Cell Analysis in Colorectal Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT02809716",
+      "date": "2023-08-14",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "COMPLETED",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT03007147",
+      "title": "Imatinib Mesylate and Combination Chemotherapy in Treating Patients With Newly Diagnosed Philadelphia Chromosome Positive Acute Lymphoblastic Leukemia",
+      "url": "https://clinicaltrials.gov/study/NCT03007147",
+      "date": "2026-10-05",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT03117751",
+      "title": "Total Therapy XVII for Newly Diagnosed Patients With Acute Lymphoblastic Leukemia and Lymphoma",
+      "url": "https://clinicaltrials.gov/study/NCT03117751",
+      "date": "2026-12-09",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT03807128",
+      "title": "MYeloma Resistance And Clonal Evolution",
+      "url": "https://clinicaltrials.gov/study/NCT03807128",
+      "date": "2026-11-23",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT03964480",
+      "title": "Prospective Observational International Registry of Patients With Newly Diagnosed Peripheral T Cell Lymphoma.",
+      "url": "https://clinicaltrials.gov/study/NCT03964480",
+      "date": "2026-11-16",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04025541",
+      "title": "Analysis of Circulating Tumor Markers in Blood",
+      "url": "https://clinicaltrials.gov/study/NCT04025541",
+      "date": "2026-11-09",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04132895",
+      "title": "ICONIC: Improving Outcomes Through Collaboration in OsteosarComa",
+      "url": "https://clinicaltrials.gov/study/NCT04132895",
+      "date": "2026-12-07",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04176718",
+      "title": "Daratumumab, Carfilzomib, Pomalidomide, Dexamethasone In MM",
+      "url": "https://clinicaltrials.gov/study/NCT04176718",
+      "date": "2026-10-15",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04653740",
+      "title": "Omic Technologies to Track Resistance to Palbociclib in Metastatic Breast Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT04653740",
+      "date": "2026-09-17",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04655378",
+      "title": "Validation of the IgA1 Detection Method With Gradient Glycosylation by Mass Spectrometry as a Potential Marker of Renal Involvement in Pediatric Rheumatoid Purpura",
+      "url": "https://clinicaltrials.gov/study/NCT04655378",
+      "date": "2023-02-08",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "COMPLETED",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04890613",
+      "title": "Study of CX-5461 in Patients With Solid Tumours and BRCA1/2, PALB2 or Homologous Recombination Deficiency (HRD) Mutation",
+      "url": "https://clinicaltrials.gov/study/NCT04890613",
+      "date": "2026-11-18",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ACTIVE_NOT_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT04935684",
+      "title": "Faecal Microbiota Transplantation After Allogeneic Stem Cell Transplantation",
+      "url": "https://clinicaltrials.gov/study/NCT04935684",
+      "date": "2026-09-21",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT05017181",
+      "title": "Novel MRI Assessment of Prostate Cancer VALIDATE-PRO",
+      "url": "https://clinicaltrials.gov/study/NCT05017181",
+      "date": "2022-07-29",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "UNKNOWN",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT05618990",
+      "title": "OPTIMIZATION of ADVANCED MR SEQUENCES",
+      "url": "https://clinicaltrials.gov/study/NCT05618990",
+      "date": "2024-07-10",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "UNKNOWN",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT05845450",
+      "title": "Pre-operative Targeted Treatments in Molecularly Selected Resectable Colorectal Cancer (UNICORN)",
+      "url": "https://clinicaltrials.gov/study/NCT05845450",
+      "date": "2026-09-11",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT06061705",
+      "title": "Identification of Individual Histological and Blood Markers in Patients With Recurrent or Metastatic Upper Aerodigestive Tract Squamous Cell Carcinoma in Response to Immunotherapies",
+      "url": "https://clinicaltrials.gov/study/NCT06061705",
+      "date": "2026-12-11",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "COMPLETED",
+      "firstSeen": "2026-12-12T05:57:50.057Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ]
+    },
+    {
+      "id": "NCT06147960",
+      "title": "Prognostic Role of Inhibitor of Apoptosis Protein Overexpression on Recurrence Rate in Cervical Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT06147960",
+      "date": "2026-06-22",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT06183788",
+      "title": "Antibody-mediated NMDA Receptor Encephalitis: Symptoms, Biomarkers, and Mechanisms of the Prolonged Recovery Stage",
+      "url": "https://clinicaltrials.gov/study/NCT06183788",
+      "date": "2024-05-06",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "UNKNOWN",
+      "firstSeen": "2026-12-11T09:17:48.940Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "methods"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT06355336",
+      "title": "Real World Prostate Cancer Registry",
+      "url": "https://clinicaltrials.gov/study/NCT06355336",
+      "date": "2026-10-26",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07060950",
+      "title": "Analysis of Circulating Tumor Markers in Blood - ALCINA 5",
+      "url": "https://clinicaltrials.gov/study/NCT07060950",
+      "date": "2026-11-06",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07167134",
+      "title": "Evolution of Hypofractionated Stereotactic Irradiation for Radio-Resistant Brain Metastases From D1-3-5 to D1-2-3",
+      "url": "https://clinicaltrials.gov/study/NCT07167134",
+      "date": "2026-12-07",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07265271",
+      "title": "Project for Multi-Omics-Based Early Detection of Hepatocellular Carcinoma (PROMETHEA Study)",
+      "url": "https://clinicaltrials.gov/study/NCT07265271",
+      "date": "2026-07-01",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07277387",
+      "title": "Plasma Host-Microbe Proteomics to Predict Complications in High-risk Febrile Neutropenia",
+      "url": "https://clinicaltrials.gov/study/NCT07277387",
+      "date": "2026-06-15",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07315542",
+      "title": "Diagnostic and Therapeutic Targets in Cartilaginous Tumours",
+      "url": "https://clinicaltrials.gov/study/NCT07315542",
+      "date": "2026-01-05",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07499349",
+      "title": "Establishment of a Phamacokinetik Model for Erwinase Pharmacokinetiks: The Aim of This Sub Study is to Optimize Target Trough Attainment While Minimizing High Exposures That Impose Increased Risk of Side Effects Such as Hyperammonemia",
+      "url": "https://clinicaltrials.gov/study/NCT07499349",
+      "date": "2026-04-15",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07692477",
+      "title": "Molecular Characterization of Tumor-Microenvironment Interactions to Predict Drug Resistance in Gastric and GEJ Adenocarcinoma",
+      "url": "https://clinicaltrials.gov/study/NCT07692477",
+      "date": "2026-11-13",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "NOT_YET_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07718841",
+      "title": "neoAGORA: Exploring Clinical Utility of Serial Liquid Biopsy (ctDNA) in Patients With Early-Stage Breast Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT07718841",
+      "date": "2026-10-08",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07755592",
+      "title": "miRNA Panel for PCa Diagnosis",
+      "url": "https://clinicaltrials.gov/study/NCT07755592",
+      "date": "2026-08-11",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07776353",
+      "title": "Understanding New Cachexia Subtypes Through Observational Epidemiological Research",
+      "url": "https://clinicaltrials.gov/study/NCT07776353",
+      "date": "2026-08-20",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-12T05:57:50.057Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ]
+    },
+    {
+      "id": "NCT07794969",
+      "title": "Pancreatic Cancer Lifestyle Evolution And Resistance",
+      "url": "https://clinicaltrials.gov/study/NCT07794969",
+      "date": "2026-08-31",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "NOT_YET_RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07795528",
+      "title": "Postoperative Circulating Tumor DNA Monitoring in Stage I-III Driver-Mutant Colon Adenocarcinoma",
+      "url": "https://clinicaltrials.gov/study/NCT07795528",
+      "date": "2026-09-02",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07842835",
+      "title": "Registry of an Integrated Longitudinal Multimodal Biospecimen Biobank for Primary CNS Lymphoma in China",
+      "url": "https://clinicaltrials.gov/study/NCT07842835",
+      "date": "2026-11-10",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07851363",
+      "title": "Rapid Diagnosis and Treatment Response Monitoring of Primary CNS Lymphoma Using CSF ctDNA Liquid Biopsy",
+      "url": "https://clinicaltrials.gov/study/NCT07851363",
+      "date": "2026-10-01",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity",
+        "resistance"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07934316",
+      "title": "LIMA1 Immunohistochemistry and Depth of Invasion as Prognostic Biomarkers in Oral Squamous Cell Carcinoma",
+      "url": "https://clinicaltrials.gov/study/NCT07934316",
+      "date": "2026-11-12",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "ENROLLING_BY_INVITATION",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "biomarkers"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
+    {
+      "id": "NCT07941063",
+      "title": "Multimodal Ultrasound for Lymphoma Classification and Treatment Response Prediction",
+      "url": "https://clinicaltrials.gov/study/NCT07941063",
+      "date": "2026-11-17",
+      "kind": "registry",
+      "sources": [
+        "ClinicalTrials.gov"
+      ],
+      "hasResults": false,
+      "status": "RECRUITING",
+      "firstSeen": "2026-12-10T01:28:33.093Z",
+      "lastSeen": "2026-12-12T05:57:50.057Z",
+      "topics": [
+        "heterogeneity"
+      ],
+      "trialIds": [],
+      "retracted": false
+    },
     {
       "id": "doi:10.1007/978-3-032-31709-4_18",
       "title": "Election of Collaborators via Reinforcement Learning for Federated Brain Tumor Segmentation",
@@ -131,69 +2138,6 @@
       ]
     },
     {
-      "id": "doi:10.12927/cjnl.2016.24984",
-      "title": "Optimizing Registered Nurse Roles in the Delivery of Cancer Survivorship Care within Primary Care Settings",
-      "url": "https://doi.org/10.12927/cjnl.2016.24984",
-      "date": "2106-12-06",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "equity",
-        "heterogeneity",
-        "immunity",
-        "methods",
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.12927/hcq.2008.19491",
-      "title": "CHSRF Knowledge Transfer: Public Reporting: One Piece of the Quality Improvement Puzzle",
-      "url": "https://doi.org/10.12927/hcq.2008.19491",
-      "date": "2088-01-15",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.12927/hcq.2013.19505",
-      "title": "From Policy to Practice: Assessing the Impact of Staging Policies for Recording Cancer Stage across Canada",
-      "url": "https://doi.org/10.12927/hcq.2013.19505",
-      "date": "2088-01-15",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "heterogeneity",
-        "immunity",
-        "methods",
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.12927/whp.2014.23756",
       "title": "10.12927/whp.2014.23756",
       "url": "https://doi.org/10.12927/whp.2014.23756",
@@ -274,25 +2218,6 @@
       ]
     },
     {
-      "id": "doi:10.1504/ijims.2028.10076884",
-      "title": "A Hybrid PSO - SVM Algorithm for Enhanced Nodule Classification in CT Scans: Advancing Lung Cancer Diagnosis",
-      "url": "https://doi.org/10.1504/ijims.2028.10076884",
-      "date": "2028",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity",
-        "immunity"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.1515/9781805439011-006",
       "title": "1. Trial, Confession, and Execution of Isobel Inch, John Stewart, Margaret Barclay and Isobel Crawford, for Witchcraft, at Irvine, anno 1618",
       "url": "https://doi.org/10.1515/9781805439011-006",
@@ -306,65 +2231,6 @@
       "lastSeen": "2026-12-11T09:17:48.940Z",
       "topics": [
         "endpoints",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.15406/jaccoa.2016.04.00144",
-      "title": "Indispensability and Supremacy of Clinical Examination &amp; Monitoring Over Modern Instrumental Examination &amp; Monitoring in Anesthesia",
-      "url": "https://doi.org/10.15406/jaccoa.2016.04.00144",
-      "date": "2116-02-12",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "equity",
-        "methods",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.15436/2377-1313.18.1785",
-      "title": "Sexual dysfunction and treatment approaches",
-      "url": "https://doi.org/10.15436/2377-1313.18.1785",
-      "date": "2108-08-15",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "equity",
-        "methods",
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.15556/ijsim.03.02.003",
-      "title": "Human capital reporting as a source of reliable information for marketing communication process in a socially responsible company",
-      "url": "https://doi.org/10.15556/ijsim.03.02.003",
-      "date": "2116-07-04",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods",
         "safety"
       ],
       "trialIds": []
@@ -384,30 +2250,6 @@
       "topics": [
         "safety"
       ]
-    },
-    {
-      "id": "doi:10.21276/ijchmr.2016.2.2.08",
-      "title": "Comparative  Study of Serum Lipid Profile Parameters  for Oral Cancer  and Non Oral Cancer Patients",
-      "url": "https://doi.org/10.21276/ijchmr.2016.2.2.08",
-      "date": "2106-06-20",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "equity",
-        "heterogeneity",
-        "immunity",
-        "methods",
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
     },
     {
       "id": "doi:10.21608/ejmm.2026.522944.2734",
@@ -442,26 +2284,6 @@
       ]
     },
     {
-      "id": "doi:10.23970/ahrqepcmethqualimprcdiff",
-      "title": "Translation of a C. difficile Treatment Clinical Pathway Into Machine-Readable Clinical Decision Support Artifacts Prototyped for Electronic Health Record Integration",
-      "url": "https://doi.org/10.23970/ahrqepcmethqualimprcdiff",
-      "date": "2091-11-21",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "methods",
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.24018/ejmed.2025.7.3.2289",
       "title": "Determining the Optimal Timing for Surgery in Benign Prostatic Hyperplasia",
       "url": "https://doi.org/10.24018/ejmed.2025.7.3.2289",
@@ -494,44 +2316,6 @@
       ]
     },
     {
-      "id": "doi:10.26650/eor.20192207101715",
-      "title": "The effects of autologous platelet concentrate on the healing of intra-bony defects: a randomized clinical trial",
-      "url": "https://doi.org/10.26650/eor.20192207101715",
-      "date": "2109-01-31",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "equity",
-        "methods",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.37360/blacpma.27.26.2.12",
-      "title": "Development history of traditional Chinese medicine herbal preparations and monomers and their roles in cancer treatment",
-      "url": "https://doi.org/10.37360/blacpma.27.26.2.12",
-      "date": "2027-03-30",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "resistance",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.3748/wjg.122397",
       "title": "Surgical safety and efficacy of neoadjuvant immunotherapy plus apatinib and chemotherapy in locally advanced gastric cancer",
       "url": "https://doi.org/10.3748/wjg.122397",
@@ -546,25 +2330,6 @@
       "topics": [
         "endpoints",
         "immunity"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.122545",
-      "title": "Inflammation and steatosis differentially modulate antiviral efficacy in chronic hepatitis B with metabolic dysfunction-associated steatotic liver disease",
-      "url": "https://doi.org/10.3748/wjg.122545",
-      "date": "2027-01-28",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "equity",
-        "methods"
       ],
       "trialIds": []
     },
@@ -617,42 +2382,6 @@
       ]
     },
     {
-      "id": "doi:10.3748/wjg.123426",
-      "title": "Bitter side of sweet: A stage-dependent immunometabolic model linking metabolic syndrome and inflammatory bowel disease",
-      "url": "https://doi.org/10.3748/wjg.123426",
-      "date": "2027-01-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "equity",
-        "heterogeneity"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.123662",
-      "title": "Steatohepatitic features span molecular subclasses of hepatocellular carcinoma, while intracytoplasmic hyaline bodies associate with mutational status",
-      "url": "https://doi.org/10.3748/wjg.123662",
-      "date": "2027-01-28",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "immunity"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.3748/wjg.123673",
       "title": "METTL1-mediated N7-methylguanosine modification promotes glycolysis and H4K5 lactylation-dependent Snail-1 activation in pancreatic adenocarcinoma peritoneal metastasis",
       "url": "https://doi.org/10.3748/wjg.123673",
@@ -667,61 +2396,6 @@
       "topics": [
         "immunity"
       ]
-    },
-    {
-      "id": "doi:10.3748/wjg.123681",
-      "title": "Small extracellular vesicles as liquid biopsy targets and precision therapeutics for metabolic dysfunction-associated steatotic liver disease",
-      "url": "https://doi.org/10.3748/wjg.123681",
-      "date": "2027-01-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "equity",
-        "resistance"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.123932",
-      "title": "Artificial intelligence-driven body composition atlas for predicting clinical outcomes after transarterial chemoembolization in hepatocellular carcinoma: A multicenter study",
-      "url": "https://doi.org/10.3748/wjg.123932",
-      "date": "2027-01-28",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "immunity"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.124209",
-      "title": "Diagnostic performance of multiple peripheral blood inflammatory markers for hepatocellular carcinoma and development of a diagnostic nomogram",
-      "url": "https://doi.org/10.3748/wjg.124209",
-      "date": "2027-01-28",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "immunity"
-      ],
-      "trialIds": []
     },
     {
       "id": "doi:10.3748/wjg.124393",
@@ -754,60 +2428,6 @@
       "topics": [
         "endpoints",
         "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.124758",
-      "title": "Serum hepatitis B virus markers reflect intrahepatic covalently closed circular DNA and transcriptional activity across chronic hepatitis B phases",
-      "url": "https://doi.org/10.3748/wjg.124758",
-      "date": "2027-01-28",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.3748/wjg.125675",
-      "title": "Risk stratification and surveillance for intraductal papillary mucinous neoplasms of the pancreas",
-      "url": "https://doi.org/10.3748/wjg.125675",
-      "date": "2027-02-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "heterogeneity",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3748/wjg.126097",
-      "title": "Mechanisms and subcellular rewiring underlying the bidirectional structural remodeling of mitochondria-associated endoplasmic reticulum membranes in liver diseases",
-      "url": "https://doi.org/10.3748/wjg.126097",
-      "date": "2027-02-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity",
-        "immunity",
-        "resistance"
       ],
       "trialIds": []
     },
@@ -846,54 +2466,6 @@
       ]
     },
     {
-      "id": "doi:10.3802/jgo.2027.38.e11",
-      "title": "cfDNA-inferred putative clonal hematopoiesis during first-line platinum-to-PARP inhibitor maintenance in ovarian cancer",
-      "url": "https://doi.org/10.3802/jgo.2027.38.e11",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.3802/jgo.2027.38.e19",
-      "title": "Clinicopathologic features and outcomes of patients with microsatellite instability-high endometrial cancer treated with pembrolizumab in Japan: the KCOG-G1902S/1903S study",
-      "url": "https://doi.org/10.3802/jgo.2027.38.e19",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.3802/jgo.2027.38.e5",
-      "title": "Real-world safety and effectiveness of olaparib maintenance after first-relapse platinum-sensitive ovarian cancer in Japan: a multicenter historical cohort (JGOG3026)",
-      "url": "https://doi.org/10.3802/jgo.2027.38.e5",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
       "id": "doi:10.3810/pgm.2003.04.suppl26.135",
       "title": "Cholesterol and Coronary Events",
       "url": "https://doi.org/10.3810/pgm.2003.04.suppl26.135",
@@ -908,44 +2480,6 @@
       "topics": [
         "safety"
       ]
-    },
-    {
-      "id": "doi:10.3917/spub.pr2.0060",
-      "title": "Postures communicationnelles des spécialistes en médecine générale dans le dépistage familial du cancer colorectal",
-      "url": "https://doi.org/10.3917/spub.pr2.0060",
-      "date": "2030-01-01",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity",
-        "immunity",
-        "resistance"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.47912/jscdm.571",
-      "title": "Title Pending 571",
-      "url": "https://doi.org/10.47912/jscdm.571",
-      "date": "2036-12-07",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "endpoints",
-        "methods"
-      ],
-      "trialIds": []
     },
     {
       "id": "doi:10.5267/j.ijdns.2026.22",
@@ -964,95 +2498,6 @@
       ]
     },
     {
-      "id": "doi:10.52793/jscr.2027.8(1)-105",
-      "title": "Platelet-Rich Plasma for Vulvovaginal Disorders: An Umbrella Review of Nineteen Systematic, Scoping and Narrative Reviews Published Since 2020",
-      "url": "https://doi.org/10.52793/jscr.2027.8(1)-105",
-      "date": "2027-01-20",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.52793/jscr.2027.8(1)-107",
-      "title": "Sleep and Regenerative Medicine: A Bidirectional Umbrella Review of Systematic Reviews and Meta-Analyses, with a Proposed Chrono-Regenerative Readiness Framework",
-      "url": "https://doi.org/10.52793/jscr.2027.8(1)-107",
-      "date": "2027-01-20",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "methods",
-        "safety"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.5705/ss.202024.0003",
-      "title": "Rank-Based Inference for the Accelerated Failure Time Model with Partially Interval-Censored Data",
-      "url": "https://doi.org/10.5705/ss.202024.0003",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202025.0243",
-      "title": "Valid Test for Multi-arm Trials with Generalized Linear Models Under Covariate-adaptive Randomization",
-      "url": "https://doi.org/10.5705/ss.202025.0243",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202025.0305",
-      "title": "Semiparametric Regression Analysis of Clustered Interval-censored Failure Time Data with Random Change Points and Application to Breast Cancer Study",
-      "url": "https://doi.org/10.5705/ss.202025.0305",
-      "date": "2029",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity",
-        "immunity"
-      ],
-      "trialIds": []
-    },
-    {
       "id": "doi:10.58612/hs427",
       "title": "Academic dissertations and scientific accountability: A critical appraisal of Durable Immunity Against SARS-CoV-2 Omicron: Booster Vaccination and Hybrid Immune Responses",
       "url": "https://doi.org/10.58612/hs427",
@@ -1066,23 +2511,6 @@
       "lastSeen": "2026-12-11T09:17:48.940Z",
       "topics": [
         "immunity"
-      ]
-    },
-    {
-      "id": "NCT02198690",
-      "title": "Trial of a Mammography Decision Aid for Women Aged 75 and Older",
-      "url": "https://clinicaltrials.gov/study/NCT02198690",
-      "date": "2023-11-14",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "COMPLETED",
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
       ]
     },
     {
@@ -1426,23 +2854,6 @@
       ]
     },
     {
-      "id": "NCT06183788",
-      "title": "Antibody-mediated NMDA Receptor Encephalitis: Symptoms, Biomarkers, and Mechanisms of the Prolonged Recovery Stage",
-      "url": "https://clinicaltrials.gov/study/NCT06183788",
-      "date": "2024-05-06",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "UNKNOWN",
-      "firstSeen": "2026-12-11T09:17:48.940Z",
-      "lastSeen": "2026-12-11T09:17:48.940Z",
-      "topics": [
-        "methods"
-      ]
-    },
-    {
       "id": "NCT06451445",
       "title": "A Pan-Canadian, Investigator Initiated Clinical Trial With Focal IRE Directed to Intermediate-Risk Prostate Cancer",
       "url": "https://clinicaltrials.gov/study/NCT06451445",
@@ -1718,54 +3129,6 @@
       ]
     },
     {
-      "id": "doi:10.1007/978-3-032-31709-4_1",
-      "title": "Large Scale Supervised Pretraining For Traumatic Brain Injury Segmentation",
-      "url": "https://doi.org/10.1007/978-3-032-31709-4_1",
-      "date": "2027-02-02",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.1007/978-3-032-31709-4_31",
-      "title": "Optimizing Brain Tumor Segmentation with MedNeXt: BraTS 2024 SSA and Pediatrics",
-      "url": "https://doi.org/10.1007/978-3-032-31709-4_31",
-      "date": "2027-02-02",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.1007/978-3-032-31709-4_42",
-      "title": "Classifying Histopathologic Glioblastoma Sub-regions with EfficientNet",
-      "url": "https://doi.org/10.1007/978-3-032-31709-4_42",
-      "date": "2027-02-02",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
       "id": "doi:10.1007/s40200-026-02100-5",
       "title": "Neurovascular degeneration in diabetic retinopathy: a review of experimental models, diagnosis and therapeutic advances.",
       "url": "https://doi.org/10.1007/s40200-026-02100-5",
@@ -1780,42 +3143,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.1007/s44164-026-00160-8",
-      "title": "Breast cancer cell motility speed measurement using in vitro assays: a systematic scoping review of current knowledge.",
-      "url": "https://doi.org/10.1007/s44164-026-00160-8",
-      "date": "2026-11-23",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.1007/s44164-026-00164-4",
-      "title": "Engineering human biology &lt;i&gt;In vitro&lt;/i&gt;: a comparative assessment of biodesign, manufacturing and validation strategies for next-generation non-animal models and new approach methodologies.",
-      "url": "https://doi.org/10.1007/s44164-026-00164-4",
-      "date": "2026-11-26",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "endpoints"
       ]
     },
     {
@@ -1834,24 +3161,6 @@
       "topics": [
         "heterogeneity",
         "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.1016/j.bioactmat.2026.10.040",
-      "title": "Bioactive mitochondria-targeted nanomedicines for cancer therapy: controlled activation, organelle bioactivity, and translational design.",
-      "url": "https://doi.org/10.1016/j.bioactmat.2026.10.040",
-      "date": "2026-11-20",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "endpoints"
       ]
     },
     {
@@ -1925,23 +3234,6 @@
       ]
     },
     {
-      "id": "doi:10.1016/j.jhsg.2026.101190",
-      "title": "Quantitative Bone SPECT/CT of the Hand and Wrist: Reliability and Clinical Correlates in Radiographically Occult Joint Disease.",
-      "url": "https://doi.org/10.1016/j.jhsg.2026.101190",
-      "date": "2026-11-19",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "doi:10.1016/j.lanepe.2026.101936",
       "title": "Ribociclib plus siremadlin in patients with molecularly selected advanced solid tumors (MegaMOST): a multicentre, open-label, phase 2 platform trial.",
       "url": "https://doi.org/10.1016/j.lanepe.2026.101936",
@@ -1995,23 +3287,6 @@
       ]
     },
     {
-      "id": "doi:10.1016/j.tranon.2026.103084",
-      "title": "Pharmacogenomic testing and survival in oesophageal cancer patients, a literature review and results from selected SNPs in the UK MRC OE02 trial.",
-      "url": "https://doi.org/10.1016/j.tranon.2026.103084",
-      "date": "2026-11-16",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "doi:10.1016/j.tranon.2026.103114",
       "title": "Tumor-associated neutrophil heterogeneity in prostate cancer: functional plasticity, phenotypic states, and therapeutic implications.",
       "url": "https://doi.org/10.1016/j.tranon.2026.103114",
@@ -2047,23 +3322,6 @@
       ]
     },
     {
-      "id": "doi:10.1016/j.tranon.2026.103118",
-      "title": "ADAMTS2 promotes gastric cancer progression and is associated with epithelial-mesenchymal transition and the tumour microenvironment.",
-      "url": "https://doi.org/10.1016/j.tranon.2026.103118",
-      "date": "2026-11-16",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "doi:10.1016/j.tranon.2026.103127",
       "title": "PIRPath: A region-guided weakly supervised pathomics framework for neoadjuvant immunotherapy response prediction across multiple cancer types.",
       "url": "https://doi.org/10.1016/j.tranon.2026.103127",
@@ -2078,41 +3336,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "doi:10.1016/j.tranon.2026.103129",
-      "title": "Exosomal proteomic profiling from specimen-derived blood reveals enriched prognostic biomarkers in colorectal cancer.",
-      "url": "https://doi.org/10.1016/j.tranon.2026.103129",
-      "date": "2026-11-22",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.1016/j.tranon.2026.103136",
-      "title": "Blood cancer diagnosis using deep learning a systematic literature review.",
-      "url": "https://doi.org/10.1016/j.tranon.2026.103136",
-      "date": "2026-11-30",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -2132,118 +3355,6 @@
       ]
     },
     {
-      "id": "doi:10.1504/ijaac.2028.10081902",
-      "title": "Comparative analysis of differential evolution variants for simulation-based calibration and validation of photovoltaic models",
-      "url": "https://doi.org/10.1504/ijaac.2028.10081902",
-      "date": "2028",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.1504/ijaac.2028.10081949",
-      "title": "Lyapunov-based backstepping integral sliding mode control for uncertain process plants: stability analysis and experimental validation",
-      "url": "https://doi.org/10.1504/ijaac.2028.10081949",
-      "date": "2028",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.1504/ijil.2028.10079749",
-      "title": "A longitudinal SEM study of positive academic emotions, flow experience, and learning engagement among Chinese university students in English language learning",
-      "url": "https://doi.org/10.1504/ijil.2028.10079749",
-      "date": "2028",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.15556/ijsim.03.03.003",
-      "title": "Factors affecting “resistance to change”: an explanatory study conducted in the healthcare sector",
-      "url": "https://doi.org/10.15556/ijsim.03.03.003",
-      "date": "2116-12-01",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.15556/ijsim.04.03.003",
-      "title": "Factors affecting “resistance to change”: an explanatory study conducted in the healthcare sector",
-      "url": "https://doi.org/10.15556/ijsim.04.03.003",
-      "date": "2117-01-01",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.1590/2175-8239-jbn-2026-0081en",
-      "title": "IL-6 e catepsina D associadas a vesículas extracelulares urinárias para identificação precoce de doença renal crônica em pacientes de alto risco",
-      "url": "https://doi.org/10.1590/2175-8239-jbn-2026-0081en",
-      "date": "2027-03-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.20431/2349-0381.0303006",
-      "title": "Validation of the Meaning in Life Questionnaire (MLQ) in Chinese University Students and Invariance across Gender",
-      "url": "https://doi.org/10.20431/2349-0381.0303006",
-      "date": "2106",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "doi:10.24200/jogcr.12.2.144",
       "title": "Targeted Molecular Characterization of POLE Hotspot Mutations in Endometrioid Endometrial Carcinoma: An Indonesian Cohort",
       "url": "https://doi.org/10.24200/jogcr.12.2.144",
@@ -2260,102 +3371,6 @@
       ]
     },
     {
-      "id": "doi:10.25135/rnp.2607.3975",
-      "title": "Analysis of blood components and the mechanism of anti-pharyngitis and gut microbiota regulation in Ardisia crenata and its relatives",
-      "url": "https://doi.org/10.25135/rnp.2607.3975",
-      "date": "2027-11-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.25135/rnp.2607.3990",
-      "title": "Gastroprotective potential of Bixa orellana: A critical review of extract-specific phytochemistry and preclinical evidence",
-      "url": "https://doi.org/10.25135/rnp.2607.3990",
-      "date": "2027-09-10",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.3346/jkms.2027.42.e1",
-      "title": "A Surgical Mind at War: Anatomical Thought and Operative Practice in the 6th Mobile Army Surgical Hospital, 1951",
-      "url": "https://doi.org/10.3346/jkms.2027.42.e1",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.36255/treatment-management-polycystic-kidney-disease",
-      "title": "Treatment and Management of Polycystic Kidney Disease",
-      "url": "https://doi.org/10.36255/treatment-management-polycystic-kidney-disease",
-      "date": "2042-05-28",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.3748/wjg.122808",
-      "title": "Helicobacter pylori infection, dining habits, and cohabitation in health examination and household cohorts",
-      "url": "https://doi.org/10.3748/wjg.122808",
-      "date": "2027-01-07",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.3748/wjg.123982",
-      "title": "Autonomic nervous system as a key modulator in stress-related inflammatory bowel disease: Mechanisms and therapeutic implications",
-      "url": "https://doi.org/10.3748/wjg.123982",
-      "date": "2027-01-14",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
       "id": "doi:10.3748/wjg.123996",
       "title": "Clinical advances in later-line therapy for metastatic or refractory colorectal cancer",
       "url": "https://doi.org/10.3748/wjg.123996",
@@ -2369,59 +3384,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "doi:10.3748/wjg.124080",
-      "title": "Liver transplantation for intrahepatic cholangiocarcinoma: From contraindication to biology-driven selection",
-      "url": "https://doi.org/10.3748/wjg.124080",
-      "date": "2027-01-21",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "heterogeneity"
-      ],
-      "trialIds": []
-    },
-    {
-      "id": "doi:10.3802/jgo.2027.38.e15",
-      "title": "Long-term trends and future projections of cervical cancer burden in China, 1990–2023: a Global Burden of Disease 2023 analysis",
-      "url": "https://doi.org/10.3802/jgo.2027.38.e15",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.3892/ijmm.2026.6048",
-      "title": "Mitochondria‑associated small RNAs in breast cancer: An asymmetric evidence landscape from metabolic rewiring to immune selection (Review).",
-      "url": "https://doi.org/10.3892/ijmm.2026.6048",
-      "date": "2026-11-13",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "heterogeneity"
       ]
     },
     {
@@ -2442,25 +3404,6 @@
       ]
     },
     {
-      "id": "doi:10.3892/ijmm.2026.6062",
-      "title": "Engineered mesenchymal stem cells for premature ovarian insufficiency: Targeted strategies to overcome clinical translation bottlenecks (Review).",
-      "url": "https://doi.org/10.3892/ijmm.2026.6062",
-      "date": "2026-11-27",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers",
-        "endpoints",
-        "resistance"
-      ]
-    },
-    {
       "id": "doi:10.3892/ijmm.2026.6067",
       "title": "EPSTI1 in interferon signaling and proteostasis: Model‑specific functions and clinical associations (Review).",
       "url": "https://doi.org/10.3892/ijmm.2026.6067",
@@ -2475,23 +3418,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "doi:10.3892/mmr.2026.14075",
-      "title": "Pyruvate dehydrogenase kinase 4 in acute kidney injury and the acute kidney injury‑to‑chronic kidney disease transition: A key metabolic regulatory hub and potential therapeutic target (Review).",
-      "url": "https://doi.org/10.3892/mmr.2026.14075",
-      "date": "2026-11-20",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -2543,23 +3469,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "doi:10.3892/ol.2026.15955",
-      "title": "Prognostic importance of metabolic tumor volume, total lesion glycolysis and maximum standardized uptake value in metastatic non-small cell lung cancer treated with nivolumab.",
-      "url": "https://doi.org/10.3892/ol.2026.15955",
-      "date": "2026-11-18",
-      "kind": "publication",
-      "sources": [
-        "Europe PMC"
-      ],
-      "trialIds": [],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -2651,22 +3560,6 @@
       ]
     },
     {
-      "id": "doi:10.4268/cjcmm20110225",
-      "title": "Cell continuous extraction-HPLC determination biological affinity of 8 bufadienolides on MGC-803 cells and their correlation with anti-tumor activities",
-      "url": "https://doi.org/10.4268/cjcmm20110225",
-      "date": "2100-01-15",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
       "id": "doi:10.47912/jscdm.507",
       "title": "Title Pending 507",
       "url": "https://doi.org/10.47912/jscdm.507",
@@ -2683,86 +3576,6 @@
       ]
     },
     {
-      "id": "doi:10.52403/ijrr.20260755",
-      "title": "Evolution of Food Science: Bridging Tradition and Innovation",
-      "url": "https://doi.org/10.52403/ijrr.20260755",
-      "date": "2027-07-27",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.5267/j.ijdns.2026.17",
-      "title": "Addressing imbalanced medical data classification using integrated balanced random forest with na-ture-inspired metaheuristics",
-      "url": "https://doi.org/10.5267/j.ijdns.2026.17",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "doi:10.52793/jscr.2027.8(1)-106",
-      "title": "Organ-Specific Stem-Cell Conditioned Media Attenuate Oxidative Stress-Induced Senescence and DNA Damage in HT22 Hippocampal Neuronal Cells: A Combined SA-β-Galactosidase and γH2A.X Immunofluorescence Study",
-      "url": "https://doi.org/10.52793/jscr.2027.8(1)-106",
-      "date": "2027-01-20",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.5530/phrev.20270006",
-      "title": "Dietary Isoflavonoids and Brain Tumors: Unlocking Neuroprotective Potential, Molecular Mechanisms, and Novel Therapeutic Avenues in Neuro-Oncology",
-      "url": "https://doi.org/10.5530/phrev.20270006",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.56251/yxek7242",
-      "title": "Evolution and Applications of Artificial Intelligence in SAIs",
-      "url": "https://doi.org/10.56251/yxek7242",
-      "date": "2030-10-20",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
       "id": "doi:10.5705/ss.202023.0309",
       "title": "New Feature Screening Methods for Massive Interval-censored Failure Time Data",
       "url": "https://doi.org/10.5705/ss.202023.0309",
@@ -2776,86 +3589,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202024.0100",
-      "title": "The Population and Personalized Areas Under the Receiving Operating Characteristic Curve",
-      "url": "https://doi.org/10.5705/ss.202024.0100",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202024.0380",
-      "title": "Kernel-Profile Efficient Estimation in Generalized Partially Linear Models with Missing Outcomes in Longitudinal Studies",
-      "url": "https://doi.org/10.5705/ss.202024.0380",
-      "date": "2028",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202025.0266",
-      "title": "Network Model Averaging Prediction for Latent Space Models by K-fold Edge Cross-Validation",
-      "url": "https://doi.org/10.5705/ss.202025.0266",
-      "date": "2029",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "doi:10.5705/ss.202026.0022",
-      "title": "Optimal Response-Free Cluster Subsampling for Longitudinal Data Under Measurement Constrains",
-      "url": "https://doi.org/10.5705/ss.202026.0022",
-      "date": "2029",
-      "kind": "publication",
-      "sources": [
-        "Crossref"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "doi:10.7273/000008005",
-      "title": "CELL COMPETITION IN SPONTANEOUS REGRESSION OF DEVIL FACIAL TUMOR DISEASE (DFTD) ASSOCIATED WITH RASL11A-ACTIVATION",
-      "url": "https://doi.org/10.7273/000008005",
-      "date": "2027-01-01",
-      "kind": "publication",
-      "sources": [
-        "OpenAlex"
-      ],
-      "retracted": false,
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
       ]
     },
     {
@@ -2910,23 +3643,6 @@
       ]
     },
     {
-      "id": "NCT01505829",
-      "title": "Diffusion-weighted Imaging Study in Cancer of the Ovary",
-      "url": "https://clinicaltrials.gov/study/NCT01505829",
-      "date": "2020-01-23",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "COMPLETED",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "NCT02290782",
       "title": "TARGIT-C(Consolidation) Prospective Phase IV Study of IORT in Patients With Small Breast Cancer",
       "url": "https://clinicaltrials.gov/study/NCT02290782",
@@ -2941,23 +3657,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "NCT02809716",
-      "title": "High Definition Single Cell Analysis in Colorectal Cancer",
-      "url": "https://clinicaltrials.gov/study/NCT02809716",
-      "date": "2023-08-14",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "COMPLETED",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -2978,40 +3677,6 @@
       ]
     },
     {
-      "id": "NCT03007147",
-      "title": "Imatinib Mesylate and Combination Chemotherapy in Treating Patients With Newly Diagnosed Philadelphia Chromosome Positive Acute Lymphoblastic Leukemia",
-      "url": "https://clinicaltrials.gov/study/NCT03007147",
-      "date": "2026-10-05",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT03117751",
-      "title": "Total Therapy XVII for Newly Diagnosed Patients With Acute Lymphoblastic Leukemia and Lymphoma",
-      "url": "https://clinicaltrials.gov/study/NCT03117751",
-      "date": "2026-12-09",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
       "id": "NCT03133546",
       "title": "Osimertinib and Bevacizumab Versus Osimertinib Alone as Second-line Treatment in Stage IIIb-IVb NSCLC With Confirmed EGFRm and T790M",
       "url": "https://clinicaltrials.gov/study/NCT03133546",
@@ -3022,91 +3687,6 @@
       ],
       "hasResults": true,
       "status": "COMPLETED",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT03807128",
-      "title": "MYeloma Resistance And Clonal Evolution",
-      "url": "https://clinicaltrials.gov/study/NCT03807128",
-      "date": "2026-11-23",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT03964480",
-      "title": "Prospective Observational International Registry of Patients With Newly Diagnosed Peripheral T Cell Lymphoma.",
-      "url": "https://clinicaltrials.gov/study/NCT03964480",
-      "date": "2026-11-16",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT04025541",
-      "title": "Analysis of Circulating Tumor Markers in Blood",
-      "url": "https://clinicaltrials.gov/study/NCT04025541",
-      "date": "2026-11-09",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT04132895",
-      "title": "ICONIC: Improving Outcomes Through Collaboration in OsteosarComa",
-      "url": "https://clinicaltrials.gov/study/NCT04132895",
-      "date": "2026-12-07",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT04176718",
-      "title": "Daratumumab, Carfilzomib, Pomalidomide, Dexamethasone In MM",
-      "url": "https://clinicaltrials.gov/study/NCT04176718",
-      "date": "2026-10-15",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
       "firstSeen": "2026-12-10T01:28:33.093Z",
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
@@ -3131,91 +3711,6 @@
       ]
     },
     {
-      "id": "NCT04653740",
-      "title": "Omic Technologies to Track Resistance to Palbociclib in Metastatic Breast Cancer",
-      "url": "https://clinicaltrials.gov/study/NCT04653740",
-      "date": "2026-09-17",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT04655378",
-      "title": "Validation of the IgA1 Detection Method With Gradient Glycosylation by Mass Spectrometry as a Potential Marker of Renal Involvement in Pediatric Rheumatoid Purpura",
-      "url": "https://clinicaltrials.gov/study/NCT04655378",
-      "date": "2023-02-08",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "COMPLETED",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT04890613",
-      "title": "Study of CX-5461 in Patients With Solid Tumours and BRCA1/2, PALB2 or Homologous Recombination Deficiency (HRD) Mutation",
-      "url": "https://clinicaltrials.gov/study/NCT04890613",
-      "date": "2026-11-18",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT04935684",
-      "title": "Faecal Microbiota Transplantation After Allogeneic Stem Cell Transplantation",
-      "url": "https://clinicaltrials.gov/study/NCT04935684",
-      "date": "2026-09-21",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT05017181",
-      "title": "Novel MRI Assessment of Prostate Cancer VALIDATE-PRO",
-      "url": "https://clinicaltrials.gov/study/NCT05017181",
-      "date": "2022-07-29",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "UNKNOWN",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "NCT05112601",
       "title": "Testing Nivolumab With or Without Ipilimumab in Deficient Mismatch Repair System (dMMR) Recurrent Endometrial Carcinoma",
       "url": "https://clinicaltrials.gov/study/NCT05112601",
@@ -3230,23 +3725,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "NCT05618990",
-      "title": "OPTIMIZATION of ADVANCED MR SEQUENCES",
-      "url": "https://clinicaltrials.gov/study/NCT05618990",
-      "date": "2024-07-10",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "UNKNOWN",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -3267,91 +3745,6 @@
       ]
     },
     {
-      "id": "NCT05845450",
-      "title": "Pre-operative Targeted Treatments in Molecularly Selected Resectable Colorectal Cancer (UNICORN)",
-      "url": "https://clinicaltrials.gov/study/NCT05845450",
-      "date": "2026-09-11",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT06147960",
-      "title": "Prognostic Role of Inhibitor of Apoptosis Protein Overexpression on Recurrence Rate in Cervical Cancer",
-      "url": "https://clinicaltrials.gov/study/NCT06147960",
-      "date": "2026-06-22",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT06355336",
-      "title": "Real World Prostate Cancer Registry",
-      "url": "https://clinicaltrials.gov/study/NCT06355336",
-      "date": "2026-10-26",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07060950",
-      "title": "Analysis of Circulating Tumor Markers in Blood - ALCINA 5",
-      "url": "https://clinicaltrials.gov/study/NCT07060950",
-      "date": "2026-11-06",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT07167134",
-      "title": "Evolution of Hypofractionated Stereotactic Irradiation for Radio-Resistant Brain Metastases From D1-3-5 to D1-2-3",
-      "url": "https://clinicaltrials.gov/study/NCT07167134",
-      "date": "2026-12-07",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
       "id": "NCT07195695",
       "title": "Beamion LUNG-3: Adjuvant Zongertinib vs Standard Treatment in People With Completely Resected Stage II-IIIB NSCLC Harboring Activating HER2 TKD Mutations",
       "url": "https://clinicaltrials.gov/study/NCT07195695",
@@ -3369,57 +3762,6 @@
       ]
     },
     {
-      "id": "NCT07265271",
-      "title": "Project for Multi-Omics-Based Early Detection of Hepatocellular Carcinoma (PROMETHEA Study)",
-      "url": "https://clinicaltrials.gov/study/NCT07265271",
-      "date": "2026-07-01",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT07277387",
-      "title": "Plasma Host-Microbe Proteomics to Predict Complications in High-risk Febrile Neutropenia",
-      "url": "https://clinicaltrials.gov/study/NCT07277387",
-      "date": "2026-06-15",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT07315542",
-      "title": "Diagnostic and Therapeutic Targets in Cartilaginous Tumours",
-      "url": "https://clinicaltrials.gov/study/NCT07315542",
-      "date": "2026-01-05",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
       "id": "NCT07450599",
       "title": "A Study to Learn How Well a Combination of Darolutamide and Androgen Deprivation Therapy (ADT) Works as a Treatment Before Surgery for Men Who Have High-risk Localized Prostate Cancer.",
       "url": "https://clinicaltrials.gov/study/NCT07450599",
@@ -3434,74 +3776,6 @@
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
         "endpoints"
-      ]
-    },
-    {
-      "id": "NCT07499349",
-      "title": "Establishment of a Phamacokinetik Model for Erwinase Pharmacokinetiks: The Aim of This Sub Study is to Optimize Target Trough Attainment While Minimizing High Exposures That Impose Increased Risk of Side Effects Such as Hyperammonemia",
-      "url": "https://clinicaltrials.gov/study/NCT07499349",
-      "date": "2026-04-15",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT07692477",
-      "title": "Molecular Characterization of Tumor-Microenvironment Interactions to Predict Drug Resistance in Gastric and GEJ Adenocarcinoma",
-      "url": "https://clinicaltrials.gov/study/NCT07692477",
-      "date": "2026-11-13",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "NOT_YET_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07718841",
-      "title": "neoAGORA: Exploring Clinical Utility of Serial Liquid Biopsy (ctDNA) in Patients With Early-Stage Breast Cancer",
-      "url": "https://clinicaltrials.gov/study/NCT07718841",
-      "date": "2026-10-08",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07755592",
-      "title": "miRNA Panel for PCa Diagnosis",
-      "url": "https://clinicaltrials.gov/study/NCT07755592",
-      "date": "2026-08-11",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
       ]
     },
     {
@@ -3532,111 +3806,6 @@
       ],
       "hasResults": false,
       "status": "ACTIVE_NOT_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07794969",
-      "title": "Pancreatic Cancer Lifestyle Evolution And Resistance",
-      "url": "https://clinicaltrials.gov/study/NCT07794969",
-      "date": "2026-08-31",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "NOT_YET_RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "resistance"
-      ]
-    },
-    {
-      "id": "NCT07795528",
-      "title": "Postoperative Circulating Tumor DNA Monitoring in Stage I-III Driver-Mutant Colon Adenocarcinoma",
-      "url": "https://clinicaltrials.gov/study/NCT07795528",
-      "date": "2026-09-02",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07842835",
-      "title": "Registry of an Integrated Longitudinal Multimodal Biospecimen Biobank for Primary CNS Lymphoma in China",
-      "url": "https://clinicaltrials.gov/study/NCT07842835",
-      "date": "2026-11-10",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity"
-      ]
-    },
-    {
-      "id": "NCT07851363",
-      "title": "Rapid Diagnosis and Treatment Response Monitoring of Primary CNS Lymphoma Using CSF ctDNA Liquid Biopsy",
-      "url": "https://clinicaltrials.gov/study/NCT07851363",
-      "date": "2026-10-01",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "heterogeneity",
-        "resistance"
-      ],
-      "trialIds": [],
-      "retracted": false
-    },
-    {
-      "id": "NCT07934316",
-      "title": "LIMA1 Immunohistochemistry and Depth of Invasion as Prognostic Biomarkers in Oral Squamous Cell Carcinoma",
-      "url": "https://clinicaltrials.gov/study/NCT07934316",
-      "date": "2026-11-12",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "ENROLLING_BY_INVITATION",
-      "firstSeen": "2026-12-10T01:28:33.093Z",
-      "lastSeen": "2026-12-10T01:28:33.093Z",
-      "topics": [
-        "biomarkers"
-      ]
-    },
-    {
-      "id": "NCT07941063",
-      "title": "Multimodal Ultrasound for Lymphoma Classification and Treatment Response Prediction",
-      "url": "https://clinicaltrials.gov/study/NCT07941063",
-      "date": "2026-11-17",
-      "kind": "registry",
-      "sources": [
-        "ClinicalTrials.gov"
-      ],
-      "hasResults": false,
-      "status": "RECRUITING",
       "firstSeen": "2026-12-10T01:28:33.093Z",
       "lastSeen": "2026-12-10T01:28:33.093Z",
       "topics": [
@@ -3681,53 +3850,77 @@
   "runs": [
     {
       "source": "ClinicalTrials.gov",
-      "topic": "equity",
+      "topic": "heterogeneity",
       "status": "ok",
       "count": 12
     },
     {
+      "source": "Crossref",
+      "topic": "heterogeneity",
+      "status": "ok",
+      "count": 10
+    },
+    {
       "source": "OpenAlex",
-      "topic": "equity",
+      "topic": "heterogeneity",
       "status": "ok",
       "count": 10
     },
     {
       "source": "Europe PMC",
-      "topic": "equity",
+      "topic": "heterogeneity",
       "status": "error",
       "count": 0,
-      "message": "Error: HTTP 503"
-    },
-    {
-      "source": "Crossref",
-      "topic": "equity",
-      "status": "ok",
-      "count": 10
+      "message": "TimeoutError: request or parse failed"
     },
     {
       "source": "ClinicalTrials.gov",
-      "topic": "safety",
+      "topic": "resistance",
       "status": "ok",
       "count": 12
     },
     {
       "source": "OpenAlex",
-      "topic": "safety",
+      "topic": "resistance",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "source": "Crossref",
+      "topic": "resistance",
       "status": "ok",
       "count": 10
     },
     {
       "source": "Europe PMC",
-      "topic": "safety",
+      "topic": "resistance",
       "status": "error",
       "count": 0,
-      "message": "Error: HTTP 503"
+      "message": "TimeoutError: request or parse failed"
+    },
+    {
+      "source": "ClinicalTrials.gov",
+      "topic": "biomarkers",
+      "status": "ok",
+      "count": 12
     },
     {
       "source": "Crossref",
-      "topic": "safety",
+      "topic": "biomarkers",
       "status": "ok",
       "count": 10
+    },
+    {
+      "source": "OpenAlex",
+      "topic": "biomarkers",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "source": "Europe PMC",
+      "topic": "biomarkers",
+      "status": "ok",
+      "count": 12
     },
     {
       "source": "ClinicalTrials.gov",
@@ -3736,6 +3929,12 @@
       "count": 2
     },
     {
+      "source": "Crossref",
+      "topic": "methods",
+      "status": "ok",
+      "count": 10
+    },
+    {
       "source": "OpenAlex",
       "topic": "methods",
       "status": "ok",
@@ -3746,38 +3945,7 @@
       "topic": "methods",
       "status": "error",
       "count": 0,
-      "message": "Error: HTTP 503"
-    },
-    {
-      "source": "Crossref",
-      "topic": "methods",
-      "status": "ok",
-      "count": 10
-    },
-    {
-      "source": "ClinicalTrials.gov",
-      "topic": "immunity",
-      "status": "ok",
-      "count": 12
-    },
-    {
-      "source": "OpenAlex",
-      "topic": "immunity",
-      "status": "ok",
-      "count": 10
-    },
-    {
-      "source": "Europe PMC",
-      "topic": "immunity",
-      "status": "error",
-      "count": 0,
-      "message": "Error: HTTP 503"
-    },
-    {
-      "source": "Crossref",
-      "topic": "immunity",
-      "status": "ok",
-      "count": 10
+      "message": "TimeoutError: request or parse failed"
     }
   ],
   "reviews": [
@@ -3812,11 +3980,11 @@
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
     },
@@ -3827,11 +3995,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
     },
@@ -3842,11 +4010,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
     },
@@ -3871,7 +4039,7 @@
     {
       "agent": "Clinical oncology",
       "lens": "heterogeneity",
-      "position": "12 registry records; 0 report posted results.",
+      "position": "13 registry records; 0 report posted results.",
       "challenges": "Biostatistics",
       "question": "Are endpoints and populations comparable? Registry results are not independently verified.",
       "evidenceIds": [
@@ -3899,11 +4067,11 @@
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "severity": "gap"
     },
@@ -3914,11 +4082,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "severity": "gap"
     },
@@ -3929,11 +4097,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "severity": "gap"
     },
@@ -3958,15 +4126,15 @@
     {
       "agent": "Clinical oncology",
       "lens": "resistance",
-      "position": "12 registry records; 1 report posted results.",
+      "position": "13 registry records; 1 report posted results.",
       "challenges": "Biostatistics",
       "question": "Are endpoints and populations comparable? Registry results are not independently verified.",
       "evidenceIds": [
         "NCT03117751",
-        "NCT03133546",
         "NCT03807128",
         "NCT04025541",
-        "NCT04176718"
+        "NCT04176718",
+        "NCT04653740"
       ],
       "severity": "check"
     },
@@ -3982,15 +4150,15 @@
     {
       "agent": "Pharmacology",
       "lens": "resistance",
-      "position": "32 publication records; no validated safety or exposure extraction.",
+      "position": "33 publication records; no validated safety or exposure extraction.",
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "severity": "gap"
     },
@@ -4001,11 +4169,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "severity": "gap"
     },
@@ -4016,11 +4184,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "severity": "gap"
     },
@@ -4073,11 +4241,11 @@
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "severity": "gap"
     },
@@ -4088,11 +4256,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "severity": "gap"
     },
@@ -4103,11 +4271,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "severity": "gap"
     },
@@ -4160,11 +4328,11 @@
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "severity": "gap"
     },
@@ -4175,11 +4343,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "severity": "gap"
     },
@@ -4190,11 +4358,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "severity": "gap"
     },
@@ -4247,11 +4415,11 @@
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "severity": "gap"
     },
@@ -4262,11 +4430,11 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "severity": "gap"
     },
@@ -4277,11 +4445,11 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "severity": "gap"
     },
@@ -4336,9 +4504,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "severity": "gap"
     },
@@ -4351,9 +4519,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "severity": "gap"
     },
@@ -4366,9 +4534,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "severity": "gap"
     },
@@ -4414,14 +4582,14 @@
     {
       "agent": "Pharmacology",
       "lens": "methods",
-      "position": "20 publication records; no validated safety or exposure extraction.",
+      "position": "21 publication records; no validated safety or exposure extraction.",
       "challenges": "Clinical oncology",
       "question": "Do original reports provide adverse event denominators, exposure and discontinuation details?",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
@@ -4433,10 +4601,10 @@
       "challenges": "Evolutionary biology",
       "question": "Were biomarker measurements prospectively specified and replicated?",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
@@ -4448,10 +4616,10 @@
       "challenges": "Immunology",
       "question": "Does a prespecified subgroup or longitudinal analysis support the proposed mechanism?",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "severity": "gap"
@@ -4534,8 +4702,8 @@
       "id": "heterogeneity-all",
       "topic": "heterogeneity",
       "label": "All non-retracted records",
-      "eligible": 44,
-      "total": 44,
+      "eligible": 45,
+      "total": 45,
       "excluded": 0,
       "description": "Baseline inventory; no efficacy inference."
     },
@@ -4544,8 +4712,8 @@
       "topic": "heterogeneity",
       "label": "Publication-only",
       "eligible": 32,
-      "total": 44,
-      "excluded": 12,
+      "total": 45,
+      "excluded": 13,
       "description": "Excludes registries and identified preprints; peer review not established by indexing."
     },
     {
@@ -4553,8 +4721,8 @@
       "topic": "heterogeneity",
       "label": "Registry results posted",
       "eligible": 0,
-      "total": 44,
-      "excluded": 44,
+      "total": 45,
+      "excluded": 45,
       "description": "Counts registry flags only; does not assess endpoints."
     },
     {
@@ -4562,8 +4730,8 @@
       "topic": "heterogeneity",
       "label": "Exact trial ID linkage",
       "eligible": 0,
-      "total": 44,
-      "excluded": 44,
+      "total": 45,
+      "excluded": 45,
       "description": "Counts publications with an explicit registry ID match; not independent validation."
     },
     {
@@ -4571,16 +4739,16 @@
       "topic": "heterogeneity",
       "label": "Multiple index sources",
       "eligible": 0,
-      "total": 44,
-      "excluded": 44,
+      "total": 45,
+      "excluded": 45,
       "description": "Counts metadata coverage, not independent studies."
     },
     {
       "id": "heterogeneity-dated",
       "topic": "heterogeneity",
       "label": "Full date available",
-      "eligible": 39,
-      "total": 44,
+      "eligible": 40,
+      "total": 45,
       "excluded": 5,
       "description": "Tests sensitivity to incomplete date metadata."
     },
@@ -4588,8 +4756,8 @@
       "id": "resistance-all",
       "topic": "resistance",
       "label": "All non-retracted records",
-      "eligible": 44,
-      "total": 44,
+      "eligible": 46,
+      "total": 46,
       "excluded": 0,
       "description": "Baseline inventory; no efficacy inference."
     },
@@ -4597,9 +4765,9 @@
       "id": "resistance-published",
       "topic": "resistance",
       "label": "Publication-only",
-      "eligible": 32,
-      "total": 44,
-      "excluded": 12,
+      "eligible": 33,
+      "total": 46,
+      "excluded": 13,
       "description": "Excludes registries and identified preprints; peer review not established by indexing."
     },
     {
@@ -4607,8 +4775,8 @@
       "topic": "resistance",
       "label": "Registry results posted",
       "eligible": 1,
-      "total": 44,
-      "excluded": 43,
+      "total": 46,
+      "excluded": 45,
       "description": "Counts registry flags only; does not assess endpoints."
     },
     {
@@ -4616,8 +4784,8 @@
       "topic": "resistance",
       "label": "Exact trial ID linkage",
       "eligible": 0,
-      "total": 44,
-      "excluded": 44,
+      "total": 46,
+      "excluded": 46,
       "description": "Counts publications with an explicit registry ID match; not independent validation."
     },
     {
@@ -4625,16 +4793,16 @@
       "topic": "resistance",
       "label": "Multiple index sources",
       "eligible": 0,
-      "total": 44,
-      "excluded": 44,
+      "total": 46,
+      "excluded": 46,
       "description": "Counts metadata coverage, not independent studies."
     },
     {
       "id": "resistance-dated",
       "topic": "resistance",
       "label": "Full date available",
-      "eligible": 44,
-      "total": 44,
+      "eligible": 46,
+      "total": 46,
       "excluded": 0,
       "description": "Tests sensitivity to incomplete date metadata."
     },
@@ -4858,8 +5026,8 @@
       "id": "methods-all",
       "topic": "methods",
       "label": "All non-retracted records",
-      "eligible": 22,
-      "total": 22,
+      "eligible": 23,
+      "total": 23,
       "excluded": 0,
       "description": "Baseline inventory; no efficacy inference."
     },
@@ -4867,8 +5035,8 @@
       "id": "methods-published",
       "topic": "methods",
       "label": "Publication-only",
-      "eligible": 20,
-      "total": 22,
+      "eligible": 21,
+      "total": 23,
       "excluded": 2,
       "description": "Excludes registries and identified preprints; peer review not established by indexing."
     },
@@ -4877,8 +5045,8 @@
       "topic": "methods",
       "label": "Registry results posted",
       "eligible": 0,
-      "total": 22,
-      "excluded": 22,
+      "total": 23,
+      "excluded": 23,
       "description": "Counts registry flags only; does not assess endpoints."
     },
     {
@@ -4886,8 +5054,8 @@
       "topic": "methods",
       "label": "Exact trial ID linkage",
       "eligible": 0,
-      "total": 22,
-      "excluded": 22,
+      "total": 23,
+      "excluded": 23,
       "description": "Counts publications with an explicit registry ID match; not independent validation."
     },
     {
@@ -4895,16 +5063,16 @@
       "topic": "methods",
       "label": "Multiple index sources",
       "eligible": 0,
-      "total": 22,
-      "excluded": 22,
+      "total": 23,
+      "excluded": 23,
       "description": "Counts metadata coverage, not independent studies."
     },
     {
       "id": "methods-dated",
       "topic": "methods",
       "label": "Full date available",
-      "eligible": 22,
-      "total": 22,
+      "eligible": 23,
+      "total": 23,
       "excluded": 0,
       "description": "Tests sensitivity to incomplete date metadata."
     }
@@ -4917,11 +5085,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -4932,11 +5100,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -4947,11 +5115,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -4962,11 +5130,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -4977,11 +5145,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -4992,11 +5160,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
-        "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     },
@@ -5007,11 +5175,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5022,11 +5190,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5037,11 +5205,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5052,11 +5220,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5067,11 +5235,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5082,11 +5250,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123426"
+        "doi:10.1007/978-3-032-31709-4_1",
+        "doi:10.1007/978-3-032-31709-4_31",
+        "doi:10.1007/978-3-032-31709-4_42",
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1016/j.tranon.2026.103129"
       ],
       "state": "unvalidated"
     },
@@ -5097,11 +5265,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5112,11 +5280,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5127,11 +5295,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5142,11 +5310,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5157,11 +5325,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5172,11 +5340,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
+        "doi:10.1039/d6ma01448h",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
         "doi:10.15436/2377-1313.18.1785",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.23970/ahrqepcmethqualimprcdiff"
+        "doi:10.15556/ijsim.03.03.003"
       ],
       "state": "unvalidated"
     },
@@ -5187,11 +5355,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5202,11 +5370,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5217,11 +5385,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5232,11 +5400,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5247,11 +5415,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5262,11 +5430,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
-        "doi:10.1016/j.apjon.2026.101081",
-        "doi:10.1016/j.cnp.2026.100527",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884"
+        "doi:10.1504/ijims.2028.10076884",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.3748/wjg.123662"
       ],
       "state": "unvalidated"
     },
@@ -5277,11 +5445,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5292,11 +5460,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5307,11 +5475,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5322,11 +5490,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5337,11 +5505,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5352,11 +5520,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
-        "doi:10.12927/cjnl.2016.24984",
-        "doi:10.12927/hcq.2013.19505",
-        "doi:10.1504/ijims.2028.10076884",
-        "doi:10.21276/ijchmr.2016.2.2.08",
-        "doi:10.3748/wjg.123662"
+        "doi:10.1007/s44164-026-00160-8",
+        "doi:10.1007/s44164-026-00164-4",
+        "doi:10.1016/j.bioactmat.2026.10.040",
+        "doi:10.1016/j.jhsg.2026.101190",
+        "doi:10.1016/j.tranon.2026.103084"
       ],
       "state": "unvalidated"
     },
@@ -5367,11 +5535,11 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5382,11 +5550,11 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5397,11 +5565,11 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5412,11 +5580,11 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5427,11 +5595,11 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5442,11 +5610,11 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
-        "doi:10.1007/978-3-032-31709-4_18",
-        "doi:10.1039/d6cb00195e",
-        "doi:10.1039/d6ew00799f",
-        "doi:10.1039/d6na00652c",
-        "doi:10.1039/d6pm00423g"
+        "doi:10.12927/cjnl.2016.24984",
+        "doi:10.15406/jaccoa.2016.04.00144",
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.21276/ijchmr.2016.2.2.08",
+        "doi:10.26650/eor.20192207101715"
       ],
       "state": "unvalidated"
     },
@@ -5459,9 +5627,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5474,9 +5642,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5489,9 +5657,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5504,9 +5672,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5519,9 +5687,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5534,9 +5702,9 @@
       "evidenceIds": [
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2013.19505",
-        "doi:10.1515/9781805439011-006",
         "doi:10.15406/jaccoa.2016.04.00144",
-        "doi:10.15436/2377-1313.18.1785"
+        "doi:10.15436/2377-1313.18.1785",
+        "doi:10.15556/ijsim.03.02.003"
       ],
       "state": "unvalidated"
     },
@@ -5547,10 +5715,10 @@
       "question": "Do changes in measurement intervals alter the apparent timing of observed outcomes?",
       "falsifier": "The conclusion is stable across prespecified measurement intervals and independent datasets.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
@@ -5562,10 +5730,10 @@
       "question": "Does stratification of heterogeneous populations change the interpretation of aggregate evidence?",
       "falsifier": "Prespecified strata show consistent estimates with adequate precision in independent data.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
@@ -5577,10 +5745,10 @@
       "question": "How much evidence is lost when studies with incomplete metadata are excluded?",
       "falsifier": "Complete-case and missingness sensitivity analyses show equivalent conclusions within prespecified margins.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
@@ -5592,10 +5760,10 @@
       "question": "Could differences in eligibility or follow-up explain apparent disagreement between studies?",
       "falsifier": "A prespecified comparison with appropriate adjustment and independent replication rules out the proposed explanation.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
@@ -5607,10 +5775,10 @@
       "question": "Are apparently independent reports linked to the same trial or dataset?",
       "falsifier": "Identifier and full-text audit establishes distinct cohorts, protocols and analysis datasets.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
@@ -5622,20 +5790,20 @@
       "question": "Can evidence screening be made more efficient without missing relevant contradictory studies?",
       "falsifier": "A blinded recall audit finds no improvement over the baseline workflow.",
       "evidenceIds": [
-        "doi:10.1039/d6na00727a",
         "doi:10.12927/cjnl.2016.24984",
         "doi:10.12927/hcq.2008.19491",
         "doi:10.12927/hcq.2013.19505",
+        "doi:10.14670/hh-25-099",
         "doi:10.15406/jaccoa.2016.04.00144"
       ],
       "state": "unvalidated"
     }
   ],
   "cycleTopics": [
-    "equity",
-    "safety",
-    "methods",
-    "immunity"
+    "heterogeneity",
+    "resistance",
+    "biomarkers",
+    "methods"
   ],
   "history": [
     {
@@ -5654,6 +5822,15 @@
       "total": 215,
       "succeeded": 12,
       "failed": 4,
+      "scenarios": 48
+    },
+    {
+      "at": "2026-12-12T05:57:50.057Z",
+      "newRecords": 4,
+      "updatedRecords": 69,
+      "total": 219,
+      "succeeded": 13,
+      "failed": 3,
       "scenarios": 48
     }
   ],

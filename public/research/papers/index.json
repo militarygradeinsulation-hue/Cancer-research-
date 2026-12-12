@@ -1,58 +1,106 @@
 [
  {
-  "id": "Clyzna1zl-FRO",
+  "id": "C088kr24-PHA",
   "tier": "preprint",
-  "title": "A challenger that swaps Mebendazole Polymorph C for Trastuzumab Deruxtecan beats the Colorectal Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Replacing Trastuzumab Deruxtecan with ARX788 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
-  "date": "2026-12-10",
-  "file": "Clyzna1zl-FRO.md"
+  "date": "2026-12-12",
+  "file": "C088kr24-PHA.md"
  },
  {
-  "id": "Clyr2d1xy-FRO",
+  "id": "C08axi49-EVO",
   "tier": "preprint",
-  "title": "A challenger that swaps Artesunate for Bevacizumab beats the Colorectal Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-10",
-  "file": "Clyr2d1xy-FRO.md"
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C08axi49-EVO.md"
  },
  {
-  "id": "Crwcw93k-EVO",
-  "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-11",
-  "file": "Crwcw93k-EVO.md"
- },
- {
-  "id": "Crwcpb3e-EVO",
-  "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-11",
-  "file": "Crwcpb3e-EVO.md"
- },
- {
-  "id": "Crwg4r7x-EVO",
+  "id": "C089zs3d-EVO",
   "tier": "preprint",
   "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "nsclc-adeno",
-  "date": "2026-12-11",
-  "file": "Crwg4r7x-EVO.md"
+  "date": "2026-12-12",
+  "file": "C089zs3d-EVO.md"
  },
  {
-  "id": "Crxcccyo-FRO",
+  "id": "C086aj6-EVO",
   "tier": "preprint",
-  "title": "A challenger that swaps Mebendazole Polymorph C for ARX788 beats the Acute Myeloid Leukemia (AML) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "aml-hematologic",
-  "date": "2026-12-11",
-  "file": "Crxcccyo-FRO.md"
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-12",
+  "file": "C086aj6-EVO.md"
  },
  {
-  "id": "Crwtlkma-FRO",
+  "id": "C088kr21-EVO",
   "tier": "preprint",
-  "title": "A challenger that swaps Cetuximab Sarotalocan for Bevacizumab beats the Glioblastoma Multiforme (IDH-Wildtype) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C088kr21-EVO.md"
+ },
+ {
+  "id": "C08fsx90-EVO",
+  "tier": "preprint",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C08fsx90-EVO.md"
+ },
+ {
+  "id": "C08cob63-EVO",
+  "tier": "preprint",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C08cob63-EVO.md"
+ },
+ {
+  "id": "C08e9q7h-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-12",
+  "file": "C08e9q7h-EVO.md"
+ },
+ {
+  "id": "C08vurmv-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-12",
+  "file": "C08vurmv-EVO.md"
+ },
+ {
+  "id": "C08a9o3m-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Osimertinib for Bevacizumab beats the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C08a9o3m-FRO.md"
+ },
+ {
+  "id": "C09s4b11x-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Curcumin Liposomal Phytosome for Cetuximab Sarotalocan beats the Glioblastoma Multiforme (IDH-Wildtype) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "gbm-cns",
-  "date": "2026-12-11",
-  "file": "Crwtlkma-FRO.md"
+  "date": "2026-12-12",
+  "file": "C09s4b11x-FRO.md"
+ },
+ {
+  "id": "C087ud1e-EVO",
+  "tier": "preprint",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to continuous maximum tolerated dose improves the composite score by at least 1.5 points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-12",
+  "file": "C087ud1e-EVO.md"
+ },
+ {
+  "id": "C08vmmmq-FRO",
+  "tier": "preprint",
+  "title": "A challenger that adds Mebendazole Polymorph C beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-12",
+  "file": "C08vmmmq-FRO.md"
  }
 ]
