@@ -1,50 +1,66 @@
 [
  {
-  "id": "Czissz9f-PHA",
+  "id": "Cvznuf9q-PHA",
   "tier": "preprint",
-  "title": "Replacing Trastuzumab Deruxtecan with ARX788 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Replacing Trastuzumab Deruxtecan with Osimertinib in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
-  "date": "2026-12-12",
-  "file": "Czissz9f-PHA.md"
+  "date": "2026-12-13",
+  "file": "Cvznuf9q-PHA.md"
  },
  {
-  "id": "Czimoh35-PHA",
+  "id": "Cvzhgw1h-PHA",
   "tier": "preprint",
   "title": "Replacing Trastuzumab Deruxtecan with MRG002 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
-  "date": "2026-12-12",
-  "file": "Czimoh35-PHA.md"
+  "date": "2026-12-13",
+  "file": "Cvzhgw1h-PHA.md"
  },
  {
-  "id": "Czikxa1i-PHA",
+  "id": "Cvzi4626-PHA",
   "tier": "preprint",
-  "title": "Replacing Trastuzumab Duocarmazine with Mebendazole Polymorph C in the Hepatocellular Carcinoma (HCC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "hcc-liver",
-  "date": "2026-12-12",
-  "file": "Czikxa1i-PHA.md"
+  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "ovarian-cervical-gyne",
+  "date": "2026-12-13",
+  "file": "Cvzi4626-PHA.md"
  },
  {
-  "id": "Czim0c2i-EVO",
+  "id": "Cvzipd30-PHA",
   "tier": "preprint",
-  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "urothelial-nectin4",
-  "date": "2026-12-12",
-  "file": "Czim0c2i-EVO.md"
+  "title": "Replacing Bevacizumab with Artesunate in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-13",
+  "file": "Cvzipd30-PHA.md"
  },
  {
-  "id": "Czin8c3o-EVO",
+  "id": "Cvzipd2y-EVO",
   "tier": "preprint",
   "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "urothelial-nectin4",
-  "date": "2026-12-12",
-  "file": "Czin8c3o-EVO.md"
+  "date": "2026-12-13",
+  "file": "Cvzipd2y-EVO.md"
  },
  {
-  "id": "Czilk820-EVO",
+  "id": "Cvzhvy1v-EVO",
+  "tier": "preprint",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-13",
+  "file": "Cvzhvy1v-EVO.md"
+ },
+ {
+  "id": "Cvznbu97-EVO",
   "tier": "preprint",
   "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "urothelial-nectin4",
-  "date": "2026-12-12",
-  "file": "Czilk820-EVO.md"
+  "date": "2026-12-13",
+  "file": "Cvznbu97-EVO.md"
+ },
+ {
+  "id": "Cw1mmz167-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Disulfiram + Copper Gluconate for Tisotumab Vedotin beats the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-13",
+  "file": "Cw1mmz167-FRO.md"
  }
 ]
