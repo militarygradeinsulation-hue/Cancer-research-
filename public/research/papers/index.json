@@ -1,82 +1,74 @@
 [
  {
-  "id": "Cjj3pk3x-PHA",
+  "id": "Cq15m77p-PHA",
   "tier": "preprint",
-  "title": "Replacing Tisotumab Vedotin with Disulfiram + Copper Gluconate in the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "urothelial-nectin4",
-  "date": "2026-12-15",
-  "file": "Cjj3pk3x-PHA.md"
+  "title": "Replacing Trastuzumab Deruxtecan with MRG002 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-16",
+  "file": "Cq15m77p-PHA.md"
  },
  {
-  "id": "Cjjauue7-EVO",
-  "tier": "preprint",
-  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjauue7-EVO.md"
- },
- {
-  "id": "Cjjghykd-EVO",
-  "tier": "preprint",
-  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjghykd-EVO.md"
- },
- {
-  "id": "Cjja39d6-EVO",
-  "tier": "preprint",
-  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjja39d6-EVO.md"
- },
- {
-  "id": "Cjjb7xen-EVO",
+  "id": "Cq2b3ozu-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjb7xen-EVO.md"
+  "date": "2026-12-16",
+  "file": "Cq2b3ozu-EVO.md"
  },
  {
-  "id": "Cjjg3rk0-EVO",
+  "id": "Cq2b0rzt-EVO",
   "tier": "preprint",
-  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjg3rk0-EVO.md"
+  "date": "2026-12-16",
+  "file": "Cq2b0rzt-EVO.md"
  },
  {
-  "id": "Cjjhd6l5-EVO",
+  "id": "Cq2bdpzz-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjhd6l5-EVO.md"
+  "date": "2026-12-16",
+  "file": "Cq2bdpzz-EVO.md"
  },
  {
-  "id": "Cjjex3iu-FRO",
+  "id": "Cq130532-EVO",
   "tier": "preprint",
-  "title": "A challenger that adds Curcumin Liposomal Phytosome beats the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjjex3iu-FRO.md"
+  "date": "2026-12-16",
+  "file": "Cq130532-EVO.md"
  },
  {
-  "id": "Cjk34zyp-FRO",
+  "id": "Cq11xm18-EVO",
   "tier": "preprint",
-  "title": "A challenger that swaps Disulfiram + Copper Gluconate for Disitamab Vedotin beats the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "urothelial-nectin4",
-  "date": "2026-12-15",
-  "file": "Cjk34zyp-FRO.md"
- },
- {
-  "id": "Cjj9wmcy-FRO",
-  "tier": "preprint",
-  "title": "A challenger that moves to continuous maximum tolerated dose beats the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-15",
-  "file": "Cjj9wmcy-FRO.md"
+  "date": "2026-12-16",
+  "file": "Cq11xm18-EVO.md"
+ },
+ {
+  "id": "Cq133t35-EVO",
+  "tier": "preprint",
+  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to metronomic fractionated dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "ovarian-cervical-gyne",
+  "date": "2026-12-16",
+  "file": "Cq133t35-EVO.md"
+ },
+ {
+  "id": "Cq12l72b-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-16",
+  "file": "Cq12l72b-EVO.md"
+ },
+ {
+  "id": "Cq2as4zl-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Disulfiram + Copper Gluconate for Bevacizumab beats the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "ovarian-cervical-gyne",
+  "date": "2026-12-16",
+  "file": "Cq2as4zl-FRO.md"
  }
 ]
