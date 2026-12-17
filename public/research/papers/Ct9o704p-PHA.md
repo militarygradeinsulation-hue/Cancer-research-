@@ -1,0 +1,141 @@
+# Replacing Bevacizumab with Curcumin Liposomal Phytosome in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge
+
+**OncoMatrix Autonomous Research Collective (in-silico agents); human review pending**  
+2026-12-17 · Computational finding · Not peer reviewed
+
+## Abstract
+
+**Background.** Bevacizumab carries the highest modeled toxicity load (0.18) in the Non-Small Cell Lung Adenocarcinoma champion; Curcumin Liposomal Phytosome has pathway-profile cosine similarity 0.59 at load 0.04. We tested whether replacing Bevacizumab with Curcumin Liposomal Phytosome in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points.
+
+**Methods.** Preregistered protocol aca74fa5 compared Cetuximab Sarotalocan + Metformin + Curcumin Liposomal Phytosome + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose] with Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose] in a paired design: each of 40 virtual patients with Non-Small Cell Lung Adenocarcinoma received both regimens in the OncoMatrix multi-pathway tumor engine. The primary endpoint was peak CTCAE toxicity grade. Results were adjusted for multiplicity across all primary tests run by the collective and then subjected to a red-team battery: independent replication, ±20% parameter perturbation, a safety guard, model-credibility and evidence-grade checks.
+
+**Results.** In the primary cohort the paired mean difference in peak CTCAE toxicity grade was -0.35 (95% CI -0.35 to -0.35; p=<0.0001; Benjamini–Hochberg q=0; standardized effect d_z=0.00). The composite benefit score changed by -2.31 points (95% CI -2.55 to -2.07). Replication in a new cohort (n=60) gave -0.35 (p=<0.0001). The hypothesis passed 6 of 6 challenges.
+
+**Conclusions.** Within the model, the effect is statistically robust, replicable and insensitive to moderate parameter error. It is a computational hypothesis for laboratory and clinical investigation, not evidence of clinical benefit.
+
+**Keywords:** Non-Small Cell Lung Adenocarcinoma; Cetuximab Sarotalocan; Metformin; Curcumin Liposomal Phytosome; Vorinostat / Tazemetostat; Mebendazole Polymorph C; continuous maximum tolerated dose; in-silico trial; virtual cohort; computational oncology
+
+## 1. Introduction
+
+Non-Small Cell Lung Adenocarcinoma (Thoracic / Pulmonary) is driven in the engine by EGFR, KRAS, TP53, STK11, ALK, with a modeled intrinsic growth rate of 0.026 per day, resistance mutation rate 0.000022, baseline hypoxia 32% and TMB 9.4 mutations/Mb.
+
+Observation that prompted this study: Bevacizumab carries the highest modeled toxicity load (0.18) in the Non-Small Cell Lung Adenocarcinoma champion; Curcumin Liposomal Phytosome has pathway-profile cosine similarity 0.59 at load 0.04.
+
+Mechanistic rationale: Similar pathway coverage at lower toxicity load could widen the therapeutic window.
+
+Null hypothesis (H0): The substitution does not lower toxicity, or it loses efficacy beyond the non-inferiority margin. Alternative (H1): Toxicity falls and efficacy is non-inferior (margin 3 points).
+
+## 2. Methods
+
+2.1 Computational model. Each virtual patient was simulated over 365 days with the OncoMatrix engine (runOncologySimulation, fast-screening mode with a 12-member internal Monte Carlo cohort). The engine combines multi-pathway logistic tumor kinetics, Chou–Talalay pairwise combination indices [1], Goldie–Coldman resistant-clone emergence [2], adaptive and evolutionary dosing schedules [3], population pharmacokinetics and organ-specific CTCAE toxicity.
+
+2.2 Virtual cohort. Patients were drawn from seeded distributions: age N(63, 11) years, weight N(76, 15) kg, height N(170, 9) cm, eGFR declining with age, CYP3A4 phenotype (70% normal, 15% intermediate, 8% poor, 7% ultra-rapid), log-normal tumor volume (median 32 cm³), log-normal TMB centered on the tumor profile, hypoxia N(profile, 9)% and 0–4 prior lines. Seed: 1379968964.
+
+2.3 Design. Paired (crossover in silico) comparison: every virtual patient received both regimens, removing between-patient variance from the contrast. Arm A: Cetuximab Sarotalocan + Metformin + Curcumin Liposomal Phytosome + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose]. Arm B: Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose].
+
+2.4 Endpoints. Primary: peak CTCAE toxicity grade. The composite benefit score is 0.5 × PFS (scaled to 0–100 over 365 days) + 0.3 × tumor burden response index (50 − 25·ln(final/initial volume), bounded 0–100) + 0.2 × complete reversal probability − 30 per CTCAE grade above 2. Preregistered minimal important difference: 0.1; non-inferiority margin on the composite score: 3 points.
+
+2.5 Statistics. Two-sided paired t-test (α=0.05) with t-based 95% confidence intervals; standardized effect d_z. False discovery rate was controlled with the Benjamini–Hochberg procedure across all primary tests of the collective (q<0.10 required) [4]. The protocol hash aca74fa5 was fixed before data generation.
+
+2.6 Adversarial challenges. A separate red team ran: (a) independent replication with a new seed and 1.5× sample size; (b) sensitivity analysis in four runs with agent EC50, toxicity load, immunogenicity and half-life and tumor growth and mutation rates perturbed log-normally (σ=0.2), requiring a positive effect in ≥3/4; a safety guard (mean peak toxicity increase ≤0.35 grade); model credibility, from the engine's agreement with published phase II/III trials, following the spirit of ASME V&V 40 [5]; and an evidence-grade check excluding agents with only preclinical or hypothetical parameters.
+
+## 3. Results
+
+Primary analysis: the paired mean difference in peak CTCAE toxicity grade was -0.35 (95% CI -0.35 to -0.35; p=<0.0001; Benjamini–Hochberg q=0; standardized effect d_z=0.00).
+
+Replication (n=60): primary-endpoint difference -0.35 (95% CI -0.35 to -0.35; p=<0.0001).
+
+Sensitivity runs (benefit on the primary endpoint): 0.84, 0.17, 0.62, 0.37.
+
+Subgroups: composite-score effect -2.30 in TMB-high vs -2.33 in TMB-low (p=0.90); -2.61 in high-hypoxia vs -1.98 in low-hypoxia (p=0.0063).
+
+*Primary cohort (n=40, paired). A = Cetuximab Sarotalocan + Metformin + Curcumin Liposomal Phytosome + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose]; B = Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose].*
+
+| Endpoint | A mean (SD) | B mean (SD) | Difference A−B | 95% CI | p | d_z |
+| --- | --- | --- | --- | --- | --- | --- |
+| composite benefit score (0–100) | 68.99 (9.39) | 71.30 (8.72) | -2.31 | -2.55 to -2.07 | <0.0001 | -3.03 |
+| progression-free survival (days, 365-day horizon) | 356.88 (51.39) | 357.45 (47.75) | -0.57 | -1.74 to 0.59 | 0.32 | -0.16 |
+| tumor burden response index (50 = stable) | 67.02 (15.15) | 74.76 (14.29) | -7.74 | -8.22 to -7.26 | <0.0001 | -5.14 |
+| complete reversal probability (%) | 0.00 (0.00) | 0.00 (0.00) | 0.00 | 0.00 to 0.00 | 1.0 | 0.00 |
+| peak CTCAE toxicity grade (primary) | 1.63 (0.02) | 1.98 (0.02) | -0.35 | -0.35 to -0.35 | <0.0001 | 0.00 |
+| resistant clone fraction at day 365 (%) | 2.10 (0.76) | 2.82 (1.05) | -0.72 | -0.81 to -0.62 | <0.0001 | -2.43 |
+
+## 4. Adversarial challenge
+
+6 of 6 challenges were passed.
+
+*Red-team challenge battery.*
+
+| Challenge | Result | Detail |
+| --- | --- | --- |
+| Independent replication | Passed | New cohort (n=60, new seed): effect 0.35, p=0.0. |
+| Parameter sensitivity | Passed | Effect stayed positive in 4/4 runs with drug and tumor parameters perturbed ±20% (log-normal). |
+| Multiplicity control | Passed | Benjamini–Hochberg q=0 across 470 primary tests. |
+| Safety guard | Passed | Largest increase in mean peak toxicity grade across primary and replication: -0.35 (limit 0.35). |
+| Model credibility | Passed | Engine-vs-trial validation: Spearman ρ=0.36, sign agreement 71% (moderate). |
+| Evidence grade | Passed | All agents have phase II/III, repurposed-clinical or regulatory evidence entries. |
+
+## 5. Model credibility
+
+Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=0.36; pairwise rank concordance was 64% and outcome agreement 71% (credibility: moderate). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
+
+*Engine validation against published trials (run 2026-12-17).*
+
+| Trial | Drug | Engine tumor profile | Published standardized effect | Predicted score gain vs untreated |
+| --- | --- | --- | --- | --- |
+| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 9.52 |
+| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.57 |
+| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.00 |
+| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 0.67 |
+| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 0.57 |
+| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 0.21 |
+| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 1.79 |
+| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 0.38 |
+| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 0.26 |
+| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 1.52 |
+
+## 6. Discussion
+
+The effect survived replication, parameter perturbation and multiplicity control, which reduces the chance that it is a statistical artifact or an artifact of one parameter set. It remains a property of the model; external validity depends on how well the engine's pathway weights, pharmacokinetics and resistance dynamics reflect human tumors.
+
+Agents involved: Cetuximab Sarotalocan (Akalux® — 690 nm NIR-PIT) (Phase II/III Clinical; Non-classical Near-Infrared Photoimmunotherapy (PMDA conditional early approval 2020): inactive systemically until illuminated by non-thermal 690 nm laser light, causing rapid membrane rupture and dendritic T-cell activation.) Metformin (Mitochondrial Complex I / AMPK Pill) (Repurposed Clinical; Inhibits OXPHOS Complex I, activates AMPK energy sensor to suppress mTORC1 and systemic insulin/IGF-1 signaling, and depletes hypoxic cancer stem cell subpopulations.) Curcumin Liposomal Phytosome (Curcuma longa) (Phase II/III Clinical; Nano-phospholipid formulated diferuloylmethane suppressing constitutive IKKβ/NF-κB and IL-6/STAT3 inflammatory loops while downregulating MDR1 drug-efflux transporters.) Vorinostat / Tazemetostat (HDAC-EZH2 Epigenetic Pill) (FDA Approved; Restores silenced tumor suppressor transcription (p21, BIM), upregulates MHC-I antigen presentation, and reverses mesenchymal drug-tolerant persister chromatin states.) Mebendazole Polymorph C (Microtubule / Hedgehog Pill) (Phase II/III Clinical; BBB-permeable benzimidazole that depolymerizes mitotic spindles, inhibits Smoothened/Wnt stemness signaling, and suppresses tumor neovascularization.) Bevacizumab (Anti-VEGF-A Vascular Normalizer) (FDA Approved; Neutralizes VEGF-A, prunes tortuous hypoxic neovasculature, reduces interstitial fluid pressure, and enhances intratumoral drug & T-cell perfusion.)
+
+Real-world context from the live evidence ledger: RM-1929-101 (LUZERA-301 Ongoing) (NCT02422979): Cetuximab Sarotalocan (Akalux®), Unresectable Locally Recurrent Head & Neck Squamous Carcinoma. Head Neck 2021 (PMID 34176759) | Effects of combination bevacizumab plus microwave ablation on inflammatory factors and immune function in hepatocellular carcinoma [doi:10.3748/wjg.124503] | HAIC vs. TACE Combined With Sintilimab and Bevacizumab for Intermediate HCC (Beyond Up-To-Seven) [NCT07594340] | Pegylated Liposomal Doxorubicin Hydrochloride With Atezolizumab and/or Bevacizumab in Treating Patients With Recurrent Ovarian, Fallopian Tube, or Primary Peritoneal Cancer [NCT02839707] | Testing the Addition of an Antiangiogenic Drug (Bevacizumab) to Chemotherapy (Carboplatin and Paclitaxel) Combined With Immunotherapy (Pembrolizumab) for pMMR, TP53 Mutated Endometrial Cancer [NCT07198074] | Significant response to tislelizumab plus bevacizumab in a patient with microsatellite instability-high colon cancer: A case report and review of literature [doi:10.3748/wjg.124393] | Osimertinib and Bevacizumab Versus Osimertinib Alone as Second-line Treatment in Stage IIIb-IVb NSCLC With Confirmed EGFRm and T790M [NCT03133546]
+
+## 7. Limitations
+
+
+
+- All data are simulated; no patient, animal or laboratory experiment was performed.
+- Paired in-silico design removes between-patient noise that real trials face; effect sizes are not comparable to clinical hazard ratios.
+- Engine parameters for several agents are literature-informed estimates, not fitted to individual-patient data.
+- Virtual cohort distributions are generic and not matched to any trial population.
+- Mapped validation indications are approximate (see Section 5).
+- Automated hypothesis generation can favor artifacts of the scoring function; the composite score is a modeling convention, not a validated clinical endpoint.
+
+## 8. Conclusion
+
+Within the model, the effect is statistically robust, replicable and insensitive to moderate parameter error. It is a computational hypothesis for laboratory and clinical investigation, not evidence of clinical benefit.
+
+## Data and code availability
+
+Protocol aca74fa5, seed 1379968964, hypothesis Ct9o704p-PHA (scheduled autonomous run). Code: https://github.com/militarygradeinsulation-hue/Cancer-research- (src/science). Every number in this manuscript can be regenerated with runTrial() using the stated seed.
+
+## Declarations
+
+Generated automatically by the OncoMatrix Autonomous Research Collective. Not peer reviewed. Not medical advice. Requires review by qualified oncologists, pharmacologists and statisticians before any use.
+
+## References
+
+1. Chou TC, Talalay P. Quantitative analysis of dose-effect relationships: the combined effects of multiple drugs or enzyme inhibitors. Adv Enzyme Regul. 1984;22:27-55.
+2. Goldie JH, Coldman AJ. A mathematic model for relating the drug sensitivity of tumors to their spontaneous mutation rate. Cancer Treat Rep. 1979;63(11-12):1727-1733.
+3. Gatenby RA, Silva AS, Gillies RJ, Frieden BR. Adaptive therapy. Cancer Res. 2009;69(11):4894-4903.
+4. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300.
+5. American Society of Mechanical Engineers. V&V 40-2018: Assessing credibility of computational modeling through verification and validation: application to medical devices. ASME; 2018.
+6. RM-1929-101 (LUZERA-301 Ongoing) (NCT02422979): Cetuximab Sarotalocan (Akalux®), Unresectable Locally Recurrent Head & Neck Squamous Carcinoma. Head Neck 2021 (PMID 34176759). https://pubmed.ncbi.nlm.nih.gov/34176759/
+7. Effects of combination bevacizumab plus microwave ablation on inflammatory factors and immune function in hepatocellular carcinoma [doi:10.3748/wjg.124503]. https://doi.org/10.3748/wjg.124503
+8. HAIC vs. TACE Combined With Sintilimab and Bevacizumab for Intermediate HCC (Beyond Up-To-Seven) [NCT07594340]. https://clinicaltrials.gov/study/NCT07594340
+9. Pegylated Liposomal Doxorubicin Hydrochloride With Atezolizumab and/or Bevacizumab in Treating Patients With Recurrent Ovarian, Fallopian Tube, or Primary Peritoneal Cancer [NCT02839707]. https://clinicaltrials.gov/study/NCT02839707
+10. Testing the Addition of an Antiangiogenic Drug (Bevacizumab) to Chemotherapy (Carboplatin and Paclitaxel) Combined With Immunotherapy (Pembrolizumab) for pMMR, TP53 Mutated Endometrial Cancer [NCT07198074]. https://clinicaltrials.gov/study/NCT07198074
+11. Significant response to tislelizumab plus bevacizumab in a patient with microsatellite instability-high colon cancer: A case report and review of literature [doi:10.3748/wjg.124393]. https://doi.org/10.3748/wjg.124393
+12. Osimertinib and Bevacizumab Versus Osimertinib Alone as Second-line Treatment in Stage IIIb-IVb NSCLC With Confirmed EGFRm and T790M [NCT03133546]. https://clinicaltrials.gov/study/NCT03133546
