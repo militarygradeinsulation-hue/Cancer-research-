@@ -1,26 +1,26 @@
 [
  {
-  "id": "Clbzkx6u-PHA",
+  "id": "C495xr6o-PHA",
   "tier": "preprint",
-  "title": "Replacing Trastuzumab Deruxtecan with MRG002 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
   "date": "2026-12-17",
-  "file": "Clbzkx6u-PHA.md"
+  "file": "C495xr6o-PHA.md"
  },
  {
-  "id": "Clbtlcb-EVO",
+  "id": "C48zssh-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Deruxtecan with ARX788 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-17",
+  "file": "C48zssh-PHA.md"
+ },
+ {
+  "id": "C496xr7p-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-17",
-  "file": "Clbtlcb-EVO.md"
- },
- {
-  "id": "Clbzw673-EVO",
-  "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-17",
-  "file": "Clbzw673-EVO.md"
+  "file": "C496xr7p-EVO.md"
  }
 ]
