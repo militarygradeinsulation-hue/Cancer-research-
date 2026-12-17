@@ -1,58 +1,26 @@
 [
  {
-  "id": "Ct9pra6e-PHA",
-  "tier": "finding",
-  "title": "Replacing Trastuzumab Deruxtecan with MRG002 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge",
+  "id": "Clbzkx6u-PHA",
+  "tier": "preprint",
+  "title": "Replacing Trastuzumab Deruxtecan with MRG002 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
   "date": "2026-12-17",
-  "file": "Ct9pra6e-PHA.md"
+  "file": "Clbzkx6u-PHA.md"
  },
  {
-  "id": "Ct9p3x5p-PHA",
-  "tier": "finding",
-  "title": "Replacing Trastuzumab Deruxtecan with ARX788 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-17",
-  "file": "Ct9p3x5p-PHA.md"
- },
- {
-  "id": "Ct9o704p-PHA",
-  "tier": "finding",
-  "title": "Replacing Bevacizumab with Curcumin Liposomal Phytosome in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-17",
-  "file": "Ct9o704p-PHA.md"
- },
- {
-  "id": "Ct9kd0h-PHA",
-  "tier": "finding",
-  "title": "Replacing Trastuzumab Deruxtecan with Osimertinib in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-17",
-  "file": "Ct9kd0h-PHA.md"
- },
- {
-  "id": "Ct9mqq36-PHA",
-  "tier": "finding",
-  "title": "Replacing Datopotamab Deruxtecan with ARX788 in the Triple-Negative Breast Carcinoma (TNBC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge",
-  "cancerId": "tnbc-breast",
-  "date": "2026-12-17",
-  "file": "Ct9mqq36-PHA.md"
- },
- {
-  "id": "Ct9lnd1z-EVO",
-  "tier": "finding",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-17",
-  "file": "Ct9lnd1z-EVO.md"
- },
- {
-  "id": "Ct9ryu8n-EVO",
-  "tier": "finding",
-  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge",
+  "id": "Clbtlcb-EVO",
+  "tier": "preprint",
+  "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-17",
-  "file": "Ct9ryu8n-EVO.md"
+  "file": "Clbtlcb-EVO.md"
+ },
+ {
+  "id": "Clbzw673-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-17",
+  "file": "Clbzw673-EVO.md"
  }
 ]
