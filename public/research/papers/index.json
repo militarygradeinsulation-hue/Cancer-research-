@@ -1,26 +1,10 @@
 [
  {
-  "id": "C495xr6o-PHA",
-  "tier": "preprint",
-  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-17",
-  "file": "C495xr6o-PHA.md"
- },
- {
-  "id": "C48zssh-PHA",
-  "tier": "preprint",
-  "title": "Replacing Trastuzumab Deruxtecan with ARX788 in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-17",
-  "file": "C48zssh-PHA.md"
- },
- {
-  "id": "C496xr7p-EVO",
+  "id": "Ck0t4c59-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-17",
-  "file": "C496xr7p-EVO.md"
+  "date": "2026-12-18",
+  "file": "Ck0t4c59-EVO.md"
  }
 ]
