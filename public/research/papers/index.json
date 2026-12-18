@@ -1,10 +1,34 @@
 [
  {
-  "id": "Ck0t4c59-EVO",
+  "id": "Czvbny5f-PHA",
+  "tier": "preprint",
+  "title": "Replacing Vorinostat / Tazemetostat with Curcumin Liposomal Phytosome in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-18",
+  "file": "Czvbny5f-PHA.md"
+ },
+ {
+  "id": "Czvgqycb-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-18",
-  "file": "Ck0t4c59-EVO.md"
+  "file": "Czvgqycb-EVO.md"
+ },
+ {
+  "id": "Czvls8hi-FRO",
+  "tier": "preprint",
+  "title": "A challenger that adds Artesunate beats the Pancreatic Ductal Adenocarcinoma (PDAC) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "pdac-pancreatic",
+  "date": "2026-12-18",
+  "file": "Czvls8hi-FRO.md"
+ },
+ {
+  "id": "Czwe43z7-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Trastuzumab Duocarmazine for MRG002 beats the Pancreatic Ductal Adenocarcinoma (PDAC) champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "pdac-pancreatic",
+  "date": "2026-12-18",
+  "file": "Czwe43z7-FRO.md"
  }
 ]
