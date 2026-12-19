@@ -1,26 +1,26 @@
 [
  {
-  "id": "Ce8v16o-EVO",
+  "id": "Cxipb3r-PHA",
+  "tier": "preprint",
+  "title": "Replacing Bevacizumab with Curcumin Liposomal Phytosome in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-19",
+  "file": "Cxipb3r-PHA.md"
+ },
+ {
+  "id": "Cxit1b5w-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-19",
-  "file": "Ce8v16o-EVO.md"
+  "file": "Cxit1b5w-EVO.md"
  },
  {
-  "id": "Cz5t8s10l-EVO",
+  "id": "Cxjsyzva-FRO",
   "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
+  "title": "A challenger that swaps Alpelisib / Paxalisib for Vorinostat / Tazemetostat beats the Metastatic Cutaneous Melanoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "melanoma-braf",
   "date": "2026-12-19",
-  "file": "Cz5t8s10l-EVO.md"
- },
- {
-  "id": "Cz5s5zzz-FRO",
-  "tier": "preprint",
-  "title": "A challenger that swaps Artesunate for Bevacizumab beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-19",
-  "file": "Cz5s5zzz-FRO.md"
+  "file": "Cxjsyzva-FRO.md"
  }
 ]
