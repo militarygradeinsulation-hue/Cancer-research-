@@ -1,26 +1,34 @@
 [
  {
-  "id": "Cjjh3z4b-PHA",
+  "id": "Cz48xu47-PHA",
   "tier": "preprint",
-  "title": "Replacing Vorinostat / Tazemetostat with Metformin in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "crc-colorectal",
-  "date": "2026-12-18",
-  "file": "Cjjh3z4b-PHA.md"
+  "date": "2026-12-19",
+  "file": "Cz48xu47-PHA.md"
  },
  {
-  "id": "Cjjerzs-PHA",
-  "tier": "preprint",
-  "title": "Replacing Bevacizumab with Artesunate in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-18",
-  "file": "Cjjerzs-PHA.md"
- },
- {
-  "id": "Cjjf2x17-EVO",
+  "id": "Cz48h63q-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-18",
-  "file": "Cjjf2x17-EVO.md"
+  "date": "2026-12-19",
+  "file": "Cz48h63q-EVO.md"
+ },
+ {
+  "id": "Cz5t8s10l-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-19",
+  "file": "Cz5t8s10l-EVO.md"
+ },
+ {
+  "id": "Cz5s5zzz-FRO",
+  "tier": "preprint",
+  "title": "A challenger that swaps Artesunate for Bevacizumab beats the Non-Small Cell Lung Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-19",
+  "file": "Cz5s5zzz-FRO.md"
  }
 ]
