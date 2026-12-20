@@ -1,26 +1,18 @@
 [
  {
-  "id": "Cxipb3r-PHA",
+  "id": "Ce7ckn4c-PHA",
   "tier": "preprint",
-  "title": "Replacing Bevacizumab with Curcumin Liposomal Phytosome in the Non-Small Cell Lung Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2026-12-19",
-  "file": "Cxipb3r-PHA.md"
+  "title": "Replacing Vorinostat / Tazemetostat with Curcumin Liposomal Phytosome in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-20",
+  "file": "Ce7ckn4c-PHA.md"
  },
  {
-  "id": "Cxit1b5w-EVO",
+  "id": "Ce7d6k5a-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-19",
-  "file": "Cxit1b5w-EVO.md"
- },
- {
-  "id": "Cxjsyzva-FRO",
-  "tier": "preprint",
-  "title": "A challenger that swaps Alpelisib / Paxalisib for Vorinostat / Tazemetostat beats the Metastatic Cutaneous Melanoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "melanoma-braf",
-  "date": "2026-12-19",
-  "file": "Cxjsyzva-FRO.md"
+  "date": "2026-12-20",
+  "file": "Ce7d6k5a-EVO.md"
  }
 ]
