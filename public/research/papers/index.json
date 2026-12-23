@@ -1,10 +1,26 @@
 [
  {
-  "id": "Cqm7bx7l-EVO",
+  "id": "C7b0z62y-PHA",
+  "tier": "preprint",
+  "title": "Replacing Vorinostat / Tazemetostat with Curcumin Liposomal Phytosome in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
+  "date": "2026-12-23",
+  "file": "C7b0z62y-PHA.md"
+ },
+ {
+  "id": "C7b35c59-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-23",
-  "file": "Cqm7bx7l-EVO.md"
+  "file": "C7b35c59-EVO.md"
+ },
+ {
+  "id": "C7b18035-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-23",
+  "file": "C7b18035-EVO.md"
  }
 ]
