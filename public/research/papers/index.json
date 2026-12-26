@@ -1,10 +1,18 @@
 [
  {
-  "id": "C1j35f6n-EVO",
+  "id": "Ce8p5r2t-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-26",
-  "file": "C1j35f6n-EVO.md"
+  "file": "Ce8p5r2t-EVO.md"
+ },
+ {
+  "id": "Ce8ogl1x-EVO",
+  "tier": "preprint",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "nsclc-adeno",
+  "date": "2026-12-26",
+  "file": "Ce8ogl1x-EVO.md"
  }
 ]
