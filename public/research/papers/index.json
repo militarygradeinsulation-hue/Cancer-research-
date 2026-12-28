@@ -1,10 +1,18 @@
 [
  {
-  "id": "C6h0cx2j-EVO",
+  "id": "Cjzxs03s-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-27",
-  "file": "C6h0cx2j-EVO.md"
+  "date": "2026-12-28",
+  "file": "Cjzxs03s-EVO.md"
+ },
+ {
+  "id": "Cjzzpu6d-EVO",
+  "tier": "preprint",
+  "title": "Switching the Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "urothelial-nectin4",
+  "date": "2026-12-28",
+  "file": "Cjzzpu6d-EVO.md"
  }
 ]
