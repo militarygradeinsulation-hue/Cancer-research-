@@ -7,11 +7,11 @@
 
 **Background.** The Non-Small Cell Lung Adenocarcinoma champion runs on continuous maximum tolerated dose; the cancer's modeled resistance mutation rate is 2.2e-5 per division. We tested whether switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points.
 
-**Methods.** Preregistered protocol 6c353380 compared Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [adaptive (Gatenby) dosing] with Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose] in a paired design: each of 40 virtual patients with Non-Small Cell Lung Adenocarcinoma received both regimens in the OncoMatrix multi-pathway tumor engine. The primary endpoint was resistant clone fraction at day 365 (%). Results were adjusted for multiplicity across all primary tests run by the collective and then subjected to a red-team battery: independent replication, ±20% parameter perturbation, a safety guard, model-credibility and evidence-grade checks.
+**Methods.** Preregistered protocol 57467318 compared Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [adaptive (Gatenby) dosing] with Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose] in a paired design: each of 40 virtual patients with Non-Small Cell Lung Adenocarcinoma received both regimens in the OncoMatrix multi-pathway tumor engine. The primary endpoint was resistant clone fraction at day 365 (%). Results were adjusted for multiplicity across all primary tests run by the collective and then subjected to a red-team battery: independent replication, ±20% parameter perturbation, a safety guard, model-credibility and evidence-grade checks.
 
-**Results.** In the primary cohort the paired mean difference in resistant clone fraction at day 365 (%) was -3.21 (95% CI -3.59 to -2.84; p=<0.0001; Benjamini–Hochberg q=8.95e-19; standardized effect d_z=-2.72). The composite benefit score changed by -27.96 points (95% CI -36.37 to -19.55). Replication in a new cohort (n=60) gave -2.74 (p=<0.0001). The hypothesis passed 5 of 6 challenges.
+**Results.** In the primary cohort the paired mean difference in resistant clone fraction at day 365 (%) was -3.12 (95% CI -3.51 to -2.73; p=<0.0001; Benjamini–Hochberg q=7.65e-18; standardized effect d_z=-2.56). The composite benefit score changed by -34.32 points (95% CI -41.11 to -27.53). Replication in a new cohort (n=60) gave -2.89 (p=<0.0001). The hypothesis passed 5 of 6 challenges.
 
-**Conclusions.** The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.26). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+**Conclusions.** The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.08). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
 
 **Keywords:** Non-Small Cell Lung Adenocarcinoma; Cetuximab Sarotalocan; Metformin; Bevacizumab; Vorinostat / Tazemetostat; Mebendazole Polymorph C; adaptive (Gatenby) dosing; in-silico trial; virtual cohort; computational oncology
 
@@ -29,36 +29,36 @@ Null hypothesis (H0): Schedule has no effect. Alternative (H1): adaptive (Gatenb
 
 2.1 Computational model. Each virtual patient was simulated over 365 days with the OncoMatrix engine (runOncologySimulation, fast-screening mode with a 12-member internal Monte Carlo cohort). The engine combines multi-pathway logistic tumor kinetics, Chou–Talalay pairwise combination indices [1], Goldie–Coldman resistant-clone emergence [2], adaptive and evolutionary dosing schedules [3], population pharmacokinetics and organ-specific CTCAE toxicity.
 
-2.2 Virtual cohort. Patients were drawn from seeded distributions: age N(63, 11) years, weight N(76, 15) kg, height N(170, 9) cm, eGFR declining with age, CYP3A4 phenotype (70% normal, 15% intermediate, 8% poor, 7% ultra-rapid), log-normal tumor volume (median 32 cm³), log-normal TMB centered on the tumor profile, hypoxia N(profile, 9)% and 0–4 prior lines. Seed: 1025253644.
+2.2 Virtual cohort. Patients were drawn from seeded distributions: age N(63, 11) years, weight N(76, 15) kg, height N(170, 9) cm, eGFR declining with age, CYP3A4 phenotype (70% normal, 15% intermediate, 8% poor, 7% ultra-rapid), log-normal tumor volume (median 32 cm³), log-normal TMB centered on the tumor profile, hypoxia N(profile, 9)% and 0–4 prior lines. Seed: 1138645446.
 
 2.3 Design. Paired (crossover in silico) comparison: every virtual patient received both regimens, removing between-patient variance from the contrast. Arm A: Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [adaptive (Gatenby) dosing]. Arm B: Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose].
 
 2.4 Endpoints. Primary: resistant clone fraction at day 365 (%). The composite benefit score is 0.5 × PFS (scaled to 0–100 over 365 days) + 0.3 × tumor burden response index (50 − 25·ln(final/initial volume), bounded 0–100) + 0.2 × complete reversal probability − 30 per CTCAE grade above 2. Preregistered minimal important difference: 3.
 
-2.5 Statistics. Two-sided paired t-test (α=0.05) with t-based 95% confidence intervals; standardized effect d_z. False discovery rate was controlled with the Benjamini–Hochberg procedure across all primary tests of the collective (q<0.10 required) [4]. The protocol hash 6c353380 was fixed before data generation.
+2.5 Statistics. Two-sided paired t-test (α=0.05) with t-based 95% confidence intervals; standardized effect d_z. False discovery rate was controlled with the Benjamini–Hochberg procedure across all primary tests of the collective (q<0.10 required) [4]. The protocol hash 57467318 was fixed before data generation.
 
 2.6 Adversarial challenges. A separate red team ran: (a) independent replication with a new seed and 1.5× sample size; (b) sensitivity analysis in four runs with agent EC50, toxicity load, immunogenicity and half-life and tumor growth and mutation rates perturbed log-normally (σ=0.2), requiring a positive effect in ≥3/4; a safety guard (mean peak toxicity increase ≤0.35 grade); model credibility, from the engine's agreement with published phase II/III trials, following the spirit of ASME V&V 40 [5]; and an evidence-grade check excluding agents with only preclinical or hypothetical parameters.
 
 ## 3. Results
 
-Primary analysis: the paired mean difference in resistant clone fraction at day 365 (%) was -3.21 (95% CI -3.59 to -2.84; p=<0.0001; Benjamini–Hochberg q=8.95e-19; standardized effect d_z=-2.72).
+Primary analysis: the paired mean difference in resistant clone fraction at day 365 (%) was -3.12 (95% CI -3.51 to -2.73; p=<0.0001; Benjamini–Hochberg q=7.65e-18; standardized effect d_z=-2.56).
 
-Replication (n=60): primary-endpoint difference -2.74 (95% CI -2.95 to -2.53; p=<0.0001).
+Replication (n=60): primary-endpoint difference -2.89 (95% CI -3.15 to -2.62; p=<0.0001).
 
-Sensitivity runs (benefit on the primary endpoint): 3.13, 3.71, 3.84, 2.88.
+Sensitivity runs (benefit on the primary endpoint): 2.95, 3.48, 3.75, 2.58.
 
-Subgroups: composite-score effect -32.13 in TMB-high vs -23.78 in TMB-low (p=0.32); -24.37 in high-hypoxia vs -31.54 in low-hypoxia (p=0.40).
+Subgroups: composite-score effect -42.09 in TMB-high vs -26.54 in TMB-low (p=0.019); -34.38 in high-hypoxia vs -34.26 in low-hypoxia (p=0.99).
 
 *Primary cohort (n=40, paired). A = Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [adaptive (Gatenby) dosing]; B = Cetuximab Sarotalocan + Metformin + Bevacizumab + Vorinostat / Tazemetostat + Mebendazole Polymorph C [continuous maximum tolerated dose].*
 
 | Endpoint | A mean (SD) | B mean (SD) | Difference A−B | 95% CI | p | d_z |
 | --- | --- | --- | --- | --- | --- | --- |
-| composite benefit score (0–100) | 39.82 (20.18) | 67.78 (16.70) | -27.96 | -36.37 to -19.55 | <0.0001 | -1.06 |
-| progression-free survival (days, 365-day horizon) | 158.57 (146.26) | 339.77 (89.75) | -181.20 | -234.77 to -127.63 | <0.0001 | -1.08 |
-| tumor burden response index (50 = stable) | 60.33 (10.51) | 71.03 (20.32) | -10.70 | -15.34 to -6.07 | <0.0001 | -0.74 |
+| composite benefit score (0–100) | 38.07 (17.86) | 72.39 (4.90) | -34.32 | -41.11 to -27.53 | <0.0001 | -1.62 |
+| progression-free survival (days, 365-day horizon) | 139.13 (133.66) | 365.00 (0.00) | -225.88 | -268.62 to -183.13 | <0.0001 | -1.69 |
+| tumor burden response index (50 = stable) | 63.38 (7.63) | 74.71 (16.37) | -11.33 | -15.28 to -7.37 | <0.0001 | -0.92 |
 | complete reversal probability (%) | 0.00 (0.00) | 0.00 (0.00) | 0.00 | 0.00 to 0.00 | 1.0 | 0.00 |
-| peak CTCAE toxicity grade | 1.85 (0.12) | 1.98 (0.02) | -0.13 | -0.17 to -0.09 | <0.0001 | -1.08 |
-| resistant clone fraction at day 365 (%) (primary) | 0.00 (0.02) | 3.21 (1.18) | -3.21 | -3.59 to -2.84 | <0.0001 | -2.72 |
+| peak CTCAE toxicity grade | 1.85 (0.08) | 1.97 (0.01) | -0.12 | -0.15 to -0.09 | <0.0001 | -1.45 |
+| resistant clone fraction at day 365 (%) (primary) | 0.00 (0.00) | 3.12 (1.22) | -3.12 | -3.51 to -2.73 | <0.0001 | -2.56 |
 
 ## 4. Adversarial challenge
 
@@ -68,31 +68,31 @@ Subgroups: composite-score effect -32.13 in TMB-high vs -23.78 in TMB-low (p=0.3
 
 | Challenge | Result | Detail |
 | --- | --- | --- |
-| Independent replication | Passed | New cohort (n=60, new seed): effect 2.74, p=9.5e-34. |
+| Independent replication | Passed | New cohort (n=60, new seed): effect 2.89, p=6.3e-30. |
 | Parameter sensitivity | Passed | Effect stayed positive in 4/4 runs with drug and tumor parameters perturbed ±20% (log-normal). |
-| Multiplicity control | Passed | Benjamini–Hochberg q=4.53e-19 across 499 primary tests. |
-| Safety guard | Passed | Largest increase in mean peak toxicity grade across primary and replication: -0.13 (limit 0.35). |
-| Model credibility | Failed | Engine-vs-trial validation: Spearman ρ=-0.26, sign agreement 14% (low). |
+| Multiplicity control | Passed | Benjamini–Hochberg q=4.03e-18 across 489 primary tests. |
+| Safety guard | Passed | Largest increase in mean peak toxicity grade across primary and replication: -0.12 (limit 0.35). |
+| Model credibility | Failed | Engine-vs-trial validation: Spearman ρ=-0.08, sign agreement 43% (low). |
 | Evidence grade | Passed | All agents have phase II/III, repurposed-clinical or regulatory evidence entries. |
 
 ## 5. Model credibility
 
-Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=-0.26; pairwise rank concordance was 38% and outcome agreement 14% (credibility: low). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
+Across 10 published trials, engine predictions correlated with published standardized effects with Spearman ρ=-0.08; pairwise rank concordance was 42% and outcome agreement 43% (credibility: low). Approximate mappings: HER2-low and HR+ breast cancers are run on the engine's triple-negative breast profile, and cervical cancer on the combined ovarian/cervical profile. Observed effects are standardized published magnitudes; predictions are paired score gains vs no treatment.
 
 *Engine validation against published trials (run 2026-12-30).*
 
 | Trial | Drug | Engine tumor profile | Published standardized effect | Predicted score gain vs untreated |
 | --- | --- | --- | --- | --- |
-| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 13.97 |
-| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.64 |
-| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.80 |
-| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 0.71 |
-| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 0.49 |
-| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 1.16 |
-| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 0.75 |
-| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 3.21 |
-| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 1.26 |
-| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 3.71 |
+| EV-302 / KEYNOTE-A39 | Enfortumab Vedotin + Pembrolizumab | Advanced Urothelial Carcinoma (Nectin-4+ / HER2+) | 53 | 16.36 |
+| DESTINY-Breast04 | Trastuzumab Deruxtecan (T-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 36 | 0.25 |
+| FLAURA | Osimertinib | Non-Small Cell Lung Adenocarcinoma | 20 | 0.68 |
+| ASCENT | Sacituzumab Govitecan | Triple-Negative Breast Carcinoma (TNBC) | 52 | 1.14 |
+| MIRASOL | Mirvetuximab Soravtansine | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 33 | 0.66 |
+| KATHERINE & GATSBY | Trastuzumab Emtansine (T-DM1) | Triple-Negative Breast Carcinoma (TNBC) | 34 | 0.30 |
+| innovaTV 301 | Tisotumab Vedotin | FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma | 30 | 1.18 |
+| TROPION-Breast01 | Datopotamab Deruxtecan (Dato-DXd) | Triple-Negative Breast Carcinoma (TNBC) | 24 | 0.73 |
+| CodeBreaK 200 | Sotorasib | Non-Small Cell Lung Adenocarcinoma | 19 | 1.02 |
+| IMpassion131 (Confirmatory) | Atezolizumab + Paclitaxel | Triple-Negative Breast Carcinoma (TNBC) | 8 | 2.73 |
 
 ## 6. Discussion
 
@@ -115,11 +115,11 @@ Real-world context from the live evidence ledger: RM-1929-101 (LUZERA-301 Ongoin
 
 ## 8. Conclusion
 
-The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.26). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
+The effect is robust within the model, but the engine's agreement with published trial results is currently low (Spearman ρ=-0.08). The result is hypothesis-generating only and must not be interpreted as a predicted clinical benefit.
 
 ## Data and code availability
 
-Protocol 6c353380, seed 1025253644, hypothesis Crdog97e-EVO (scheduled autonomous run). Code: https://github.com/militarygradeinsulation-hue/Cancer-research- (src/science). Every number in this manuscript can be regenerated with runTrial() using the stated seed.
+Protocol 57467318, seed 1138645446, hypothesis C43g7h59-EVO (scheduled autonomous run). Code: https://github.com/militarygradeinsulation-hue/Cancer-research- (src/science). Every number in this manuscript can be regenerated with runTrial() using the stated seed.
 
 ## Declarations
 
