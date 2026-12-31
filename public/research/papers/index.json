@@ -1,19 +1,27 @@
 [
  {
-  "id": "Cjhxkvv-EVO",
+  "id": "Cw9f1p54-PHA",
+  "tier": "preprint",
+  "title": "Replacing Datopotamab Deruxtecan with Disulfiram + Copper Gluconate in the Hepatocellular Carcinoma (HCC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "hcc-liver",
+  "date": "2026-12-31",
+  "file": "Cw9f1p54-PHA.md"
+ },
+ {
+  "id": "Cw9dpw3u-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2026-12-31",
-  "file": "Cjhxkvv-EVO.md"
+  "file": "Cw9dpw3u-EVO.md"
  },
  {
-  "id": "Cji39u6g-EVO",
+  "id": "Cw9gsu6u-EVO",
   "tier": "preprint",
   "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "nsclc-adeno",
   "date": "2026-12-31",
-  "file": "Cji39u6g-EVO.md"
+  "file": "Cw9gsu6u-EVO.md"
  },
  {
   "id": "Cjn1xi13k-FRO",
