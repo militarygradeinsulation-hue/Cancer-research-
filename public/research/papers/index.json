@@ -1,34 +1,18 @@
 [
  {
-  "id": "Cw9f1p54-PHA",
-  "tier": "preprint",
-  "title": "Replacing Datopotamab Deruxtecan with Disulfiram + Copper Gluconate in the Hepatocellular Carcinoma (HCC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "hcc-liver",
-  "date": "2026-12-31",
-  "file": "Cw9f1p54-PHA.md"
- },
- {
-  "id": "Cw9dpw3u-EVO",
+  "id": "C9t1i36g-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
-  "date": "2026-12-31",
-  "file": "Cw9dpw3u-EVO.md"
+  "date": "2027-01-01",
+  "file": "C9t1i36g-EVO.md"
  },
  {
-  "id": "Cw9gsu6u-EVO",
+  "id": "C9t3728t-EVO",
   "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to sequential evolutionary-trap dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "nsclc-adeno",
-  "date": "2026-12-31",
-  "file": "Cw9gsu6u-EVO.md"
- },
- {
-  "id": "Cjn1xi13k-FRO",
-  "tier": "preprint",
-  "title": "A challenger that swaps Artesunate for Vorinostat / Tazemetostat beats the Colorectal Adenocarcinoma champion by at least 1.5 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "crc-colorectal",
-  "date": "2026-12-31",
-  "file": "Cjn1xi13k-FRO.md"
+  "date": "2027-01-01",
+  "file": "C9t3728t-EVO.md"
  }
 ]
