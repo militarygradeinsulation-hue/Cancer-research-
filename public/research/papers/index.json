@@ -1,26 +1,18 @@
 [
  {
-  "id": "C20ilq2t-PHA",
+  "id": "Crdqx71t-PHA",
   "tier": "preprint",
-  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the Triple-Negative Breast Carcinoma (TNBC) champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "tnbc-breast",
+  "title": "Replacing Vorinostat / Tazemetostat with Artesunate in the Colorectal Adenocarcinoma champion lowers peak toxicity grade without losing more than 3 composite-score points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
+  "cancerId": "crc-colorectal",
   "date": "2027-01-02",
-  "file": "C20ilq2t-PHA.md"
+  "file": "Crdqx71t-PHA.md"
  },
  {
-  "id": "C20kr55s-EVO",
+  "id": "Crdq8do-EVO",
   "tier": "preprint",
   "title": "Switching the FRα+ Ovarian & Tissue Factor+ Cervical Carcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
   "cancerId": "ovarian-cervical-gyne",
   "date": "2027-01-02",
-  "file": "C20kr55s-EVO.md"
- },
- {
-  "id": "C20gxun-EVO",
-  "tier": "preprint",
-  "title": "Switching the Non-Small Cell Lung Adenocarcinoma champion to adaptive (Gatenby) dosing lowers the resistant clone fraction by at least 3 percentage points: a preregistered in-silico paired trial with adversarial challenge (model-limited preprint)",
-  "cancerId": "nsclc-adeno",
-  "date": "2027-01-02",
-  "file": "C20gxun-EVO.md"
+  "file": "Crdq8do-EVO.md"
  }
 ]
